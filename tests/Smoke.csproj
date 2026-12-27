@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityChat/Concentus.dll" />
+    <Compile Include="../src/Playback.cs" />
+    <Compile Include="../src/ServerRules.cs" />
+    <Compile Include="../src/Release.cs" />
+    <Compile Include="../src/Diagnostics.cs" />
+    <Compile Include="../src/Speech.cs" />
+    <Compile Include="../src/Shout.cs" />
+    <Compile Include="../src/Acoustics.cs" />
+  </ItemGroup>
+</Project>

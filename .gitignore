@@ -1,0 +1,9 @@
+obj/
+dist/
+bin/
+__pycache__/
+*.cfg
+*.log
+*.csv
+.env
+SaltyProximityChatLogs/

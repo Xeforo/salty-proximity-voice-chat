@@ -1,0 +1,21 @@
+## 0.7.0
+
+- First Thunderstore package. Includes a dedicated server mode with optional maximum range and world-wide call settings.
+- Clients show the received rules in the audio and controls tabs. Voice still uses Steam peer-to-peer connections.
+- Servers without the plugin keep the existing client-side behaviour.
+
+## 0.6.2
+
+- Default to open mic, 60 m radius, full volume up to 3 m, 400% input gain and a voice activation threshold of −41 dBFS.
+
+## 0.6.1
+
+- Added automatic microphone leveling, listening volume up to 300% and clearer speech through walls.
+
+## 0.6.0
+
+- Added stereo voice positioning, separate left and right reflections and an in-game stereo test.
+
+## 0.5.0
+
+- Added world-wide calls, negotiated voice range and smoother distance fading.

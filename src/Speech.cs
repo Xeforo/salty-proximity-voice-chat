@@ -1,0 +1,124 @@
+using System;
+
+namespace SaltyProximityChat
+{
+    internal enum Mode { Hold, Toggle, Voice, Open }
+
+    // Work on the 10 ms block already captured for Opus, before quantization.
+    // Raw level controls the noise floor; the voice gate uses manual gain only.
+    internal sealed class MicLeveler
+    {
+        float current;
+        internal float InputRms { get; private set; }
+        internal float OutputRms { get; private set; }
+        internal int Peak { get; private set; }
+        internal int Over { get; private set; }
+        internal float Multiplier => current;
+        internal void Reset() => current = 0;
+
+        internal void Process(float[] input, short[] pcm, float gain, bool automatic)
+        {
+            int stride = input.Length / pcm.Length;
+            double energy = 0;
+            float peak = 0;
+            for (int i = 0, k = 0; i < pcm.Length; i++)
+            {
+                float sum = 0;
+                for (int c = 0; c < stride; c++) sum += input[k++];
+                float sample = input[i] = sum / stride;
+                energy += sample * sample;
+                peak = Math.Max(peak, Math.Abs(sample));
+            }
+            InputRms = (float)Math.Sqrt(energy / pcm.Length);
+            float target = gain;
+            if (automatic)
+            {
+                // Avoid lifting a quiet open mic to speech level. Fade the boost
+                // in between -52 and -42 dBFS, capped at 8x extra and 12x total.
+                float activity = Math.Min(1, Math.Max(0, (InputRms - .0025f) / .005f));
+                float ceiling = Math.Min(12, gain * 8);
+                float desired = Math.Min(ceiling, .15f / Math.Max(.0001f, InputRms));
+                target += activity * (desired - gain);
+                float safe = .88f / Math.Max(.0001f, peak);
+                if (current > 0)
+                {
+                    float speed = target < current ? .45f : current < gain ? .09f : .16f;
+                    target = current + (target - current) * speed;
+                }
+                target = Math.Min(target, safe);
+            }
+            if (!automatic || current == 0) current = target;
+            // Reach peak protection before the first large sample. Ramp normal
+            // changes over the entire block so gain steps don't click.
+            int ramp = pcm.Length;
+            if (target < current && current * peak > .88f)
+                for (int i = 0; i < pcm.Length; i++)
+                    if (Math.Abs(input[i]) * current > .88f) { ramp = i + 1; break; }
+            float step = (target - current) / ramp;
+            Peak = Over = 0;
+            energy = 0;
+            for (int i = 0; i < pcm.Length; i++)
+            {
+                current = i + 1 >= ramp ? target : current + step;
+                float sample = input[i] * current;
+                if (Math.Abs(sample) >= 1) Over++;
+                pcm[i] = (short)(Acoustics.Limit(sample) * 32767);
+                int value = Math.Abs((int)pcm[i]);
+                energy += value * value;
+                Peak = Math.Max(Peak, value);
+            }
+            OutputRms = (float)Math.Sqrt(energy / pcm.Length);
+        }
+    }
+
+    // Called once per 10 ms frame, including when several frames arrive in one Update.
+    internal sealed class Speech
+    {
+        int remaining;
+        internal float Level { get; private set; } = -80;
+        internal bool Open { get; private set; }
+        internal void Reset() { remaining = 0; Level = -80; Open = false; }
+        internal bool Evaluate(double rms, bool gated, float threshold, int tailMs)
+        {
+            float db = (float)(20 * Math.Log10(Math.Max(.0001, rms)));
+            Level = Math.Max(db, Level - 2f);
+            if (!gated) return Open = true;
+            if (db >= threshold - (Open ? 3 : 0))
+            {
+                remaining = tailMs / 10;
+                return Open = true;
+            }
+            if (remaining <= 0) return Open = false;
+            remaining--;
+            return Open = true;
+        }
+
+        internal static bool WantsMic(Mode mode, bool pressed, bool switched, bool allowed, bool muted, int listeners)
+            => allowed && !muted && listeners > 0 && (mode == Mode.Hold ? pressed : mode == Mode.Toggle ? switched : mode == Mode.Voice || mode == Mode.Open);
+    }
+
+    // Measure a short room-noise sample locally. A single loud click should not raise the threshold.
+    internal sealed class Calibration
+    {
+        readonly int[] histogram = new int[81];
+        int frames;
+        internal int Remaining => 250 - frames;
+        internal void Add(double rms)
+        {
+            if (Remaining <= 0) return;
+            int db = (int)Math.Round(20 * Math.Log10(Math.Max(.0001, Math.Min(rms, 1))));
+            histogram[db + 80]++;
+            frames++;
+        }
+        internal int Threshold()
+        {
+            int count = 0;
+            for (int i = 0; i < histogram.Length; i++)
+            {
+                count += histogram[i];
+                if (count >= frames * .9) return Math.Max(-60, Math.Min(-20, i - 80 + 10));
+            }
+            return -42;
+        }
+    }
+}
