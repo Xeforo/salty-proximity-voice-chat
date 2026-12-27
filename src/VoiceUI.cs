@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     public sealed partial class Plugin
     {

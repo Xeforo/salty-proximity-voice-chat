@@ -1,3 +1,8 @@
+## 0.7.1
+
+- Renamed the mod, DLL and package to SaltyProximityVoiceChat. Remove the old plugin before upgrading; existing settings and server rules remain compatible.
+- Licensed the project under AGPL-3.0-only. Concentus retains its own license.
+
 ## 0.7.0
 
 - First Thunderstore package. Includes a dedicated server mode with optional maximum range and world-wide call settings.

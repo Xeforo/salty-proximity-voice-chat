@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using Concentus.Structs;
 using Concentus.Enums;
-using SaltyProximityChat;
+using SaltyProximityVoiceChat;
 
 ServerTests.Run();
 var encoder = OpusEncoder.Create(24000, 1, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);

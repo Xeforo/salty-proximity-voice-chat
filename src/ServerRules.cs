@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     // Only the two settings below go through the game's authenticated server
     // connection. Voice data continues to travel directly between Steam players.
     internal sealed class ServerRules
     {
+        // These are wire identifiers shared with 0.7.0, independent of the display name.
         const string Request = "SaltyProximityChat.RequestRules.v1";
         const string Reply = "SaltyProximityChat.Rules.v1";
         readonly Dictionary<ZRpc, float> clients = new Dictionary<ZRpc, float>();

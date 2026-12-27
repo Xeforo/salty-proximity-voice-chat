@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024" role="img" aria-labelledby="title">
-  <title id="title">Salty Proximity Chat — Northern horn</title>
+  <title id="title">SaltyProximityVoiceChat — Northern horn</title>
   <defs>
     <radialGradient id="sky" cx="60%" cy="40%" r="72%">
       <stop stop-color="#147987"/><stop offset=".62" stop-color="#0a3545"/><stop offset="1" stop-color="#03131f"/>

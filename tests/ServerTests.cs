@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SaltyProximityChat;
+using SaltyProximityVoiceChat;
 
 // Paired game RPC endpoints, including the no-handler behaviour of vanilla Valheim.
 class ZRpc

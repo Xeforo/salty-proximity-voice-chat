@@ -2,7 +2,7 @@ using System;
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     public sealed partial class Plugin
     {

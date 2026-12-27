@@ -1,6 +1,6 @@
 using System;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     // Perceptual tuning, not measured transmission coefficients. One unit = one metre.
     internal static class Acoustics

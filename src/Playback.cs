@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     // One producer on the game thread, one consumer on Unity's mixer thread.
     public sealed class Playback : MonoBehaviour

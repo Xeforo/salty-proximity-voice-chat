@@ -7,9 +7,10 @@ using BepInEx.Configuration;
 using Steamworks;
 using UnityEngine;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
-    [BepInPlugin("salty.proximitychat", "Salty Proximity Chat", Release.Version)]
+    // Keep the original GUID so BepInEx reuses existing client and server settings.
+    [BepInPlugin("salty.proximitychat", "SaltyProximityVoiceChat", Release.Version)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
         const int Channel = 27413;
@@ -89,7 +90,7 @@ namespace SaltyProximityChat
             {
                 try
                 {
-                    log = new Diagnostics(Path.Combine(Paths.BepInExRootPath, "SaltyProximityChatLogs"));
+                    log = new Diagnostics(Path.Combine(Paths.BepInExRootPath, "SaltyProximityVoiceChatLogs"));
                     AudioSettings.GetDSPBufferSize(out int length, out int blocks);
                     log.Log("config", 0, (int)(radius * 100), (int)(volume * 100), buffer, AudioSettings.outputSampleRate,
                         length, blocks, Release.Version + "/" + Application.unityVersion + "/" + Application.platform + "/" + key);

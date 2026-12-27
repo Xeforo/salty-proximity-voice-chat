@@ -4,7 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityChat/Concentus.dll" />
+    <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityVoiceChat/Concentus.dll" />
     <Compile Include="../src/Playback.cs" />
     <Compile Include="../src/ServerRules.cs" />
     <Compile Include="../src/Release.cs" />

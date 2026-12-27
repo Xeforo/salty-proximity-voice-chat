@@ -1,6 +1,6 @@
 using System;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     // Separate packet types keep an ordinary microphone frame from being interpreted
     // as a world-wide call. Coordinates only travel in an explicit shout.

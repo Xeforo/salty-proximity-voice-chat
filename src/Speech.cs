@@ -1,6 +1,6 @@
 using System;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     internal enum Mode { Hold, Toggle, Voice, Open }
 

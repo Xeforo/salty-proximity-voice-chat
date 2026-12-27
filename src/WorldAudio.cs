@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     // Physics is only accessed on the game thread. No per-query array allocation.
     internal sealed class WorldAudio

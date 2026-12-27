@@ -1,29 +1,31 @@
-# Salty Proximity Chat 0.7.0
+# SaltyProximityVoiceChat 0.7.1
 
-<img src="https://raw.githubusercontent.com/Xeforo/SaltyProximityChat/main/thunderstore/icon.png" width="128" alt="Северный рог со звуковыми волнами">
+<img src="https://raw.githubusercontent.com/Xeforo/salty-proximity-voice-chat/main/thunderstore/icon.png" width="128" alt="Северный рог со звуковыми волнами">
 
-[Скачать мод](https://github.com/Xeforo/SaltyProximityChat/releases/latest) · [English guide](thunderstore/README.md) · [История версий](thunderstore/CHANGELOG.md)
+[Скачать мод](https://github.com/Xeforo/salty-proximity-voice-chat/releases/latest) · [English guide](thunderstore/README.md) · [История версий](thunderstore/CHANGELOG.md)
 
 Голосовой чат для Steam-версии Valheim с BepInEx 5. Мод нужен каждому участнику разговора. На выделенный сервер устанавливать его не требуется. Хост, который сам играет, ставит мод как обычный клиент. Поддерживаются игроки, для которых Valheim сообщает Steam ID. Для первой проверки отключите кроссплей.
 
 **В новом профиле микрофон открыт.** Когда рядом есть слушатели с модом, звук передаётся автоматически в радиусе до 60 м. **F9** отключает микрофон. Изменить режим можно в **F8 → Микрофон**. Обновление сохраняет ранее заданные настройки.
 
-Голосовые пакеты 0.7.0 совместимы с 0.5.0 и 0.6.x. Для применения правил выделенного сервера обновите всех участников до 0.7.0. С 0.4.0 связи не будет.
+Голосовые пакеты 0.7.1 совместимы с 0.5.0, 0.6.x и 0.7.0. Для применения правил выделенного сервера нужны клиенты версии 0.7.0 или новее. С 0.4.0 связи не будет.
 
 ## Установка
 
-1. Закройте игру. Установите BepInExPack Valheim через r2modman.
-2. Откройте настройки профиля → Browse profile folder. Распакуйте `SaltyProximityChat.zip` прямо в корень профиля. При ручной установке BepInEx распакуйте в папку игры.
-3. Проверьте, что в `BepInEx/plugins/SaltyProximityChat/` лежат `SaltyProximityChat.dll` и `Concentus.dll`. Запустите игру через Start modded.
+**Обновление с 0.7.0 и старше:** закройте игру или сервер, удалите старую копию `SaltyProximityChat` через менеджер или уберите её папку из `BepInEx/plugins`. Не оставляйте обе DLL мода одновременно. Сохраните `BepInEx/config/salty.proximitychat.cfg`: новая версия использует тот же файл. Анализатор читает также старые журналы.
 
-Вместо ручной распаковки можно импортировать архив `SaltyProximityChat-0.7.0-Thunderstore.zip` через **Settings → Import local mod** в r2modman. Удалите прежнюю ручную копию плагина перед переходом на установку через менеджер. Сохраните файл настроек.
+1. Закройте игру. Установите BepInExPack Valheim через r2modman.
+2. Откройте настройки профиля → Browse profile folder. Распакуйте `SaltyProximityVoiceChat.zip` прямо в корень профиля. При ручной установке BepInEx распакуйте в папку игры.
+3. Проверьте, что в `BepInEx/plugins/SaltyProximityVoiceChat/` лежат `SaltyProximityVoiceChat.dll` и `Concentus.dll`. Запустите игру через Start modded.
+
+Вместо ручной распаковки можно импортировать архив `SaltyProximityVoiceChat-0.7.1-Thunderstore.zip` через **Settings → Import local mod** в r2modman. Удалите прежнюю ручную копию плагина перед переходом на установку через менеджер. Сохраните файл настроек.
 
 ## Выделенный сервер (экспериментально)
 
 Голос передаётся между игроками через Steam. Серверный мод нужен, только если администратор хочет задать общие правила. Игроки без мода смогут войти в мир, но слышать и передавать речь через мод не смогут. Установка только на сервер не добавляет голосовой чат клиентам.
 
 1. Остановите сервер и установите [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). На Linux используйте `start_server_bepinex.sh` из комплекта, сохранив параметры запуска своего мира.
-2. Распакуйте `SaltyProximityChat.zip` в каталог с `valheim_server.x86_64` или `valheim_server.exe`. Скопируйте обе DLL. Первый запуск создаст `BepInEx/config/salty.proximitychat.cfg`. В `BepInEx/LogOutput.log` найдите `Dedicated server: MaxRadius=`.
+2. Распакуйте `SaltyProximityVoiceChat.zip` в каталог с `valheim_server.x86_64` или `valheim_server.exe`. Скопируйте обе DLL. Первый запуск создаст `BepInEx/config/salty.proximitychat.cfg`. В `BepInEx/LogOutput.log` найдите `Dedicated server: MaxRadius=`.
 3. Остановите сервер, задайте параметры в секции `[Server]` и запустите снова:
 
 ```ini
@@ -102,7 +104,7 @@ AllowShout = true
 
 ## Журналы тестирования
 
-Запись включена по умолчанию. На каждый запуск создаётся папка `BepInEx/SaltyProximityChatLogs/<дата-время UTC>-<код>/` внутри профиля. `summary.txt` содержит счётчики за запуск, `events-*.csv` — подробные события. После теста закройте игру обычным способом, сохраните папку целиком с каждого компьютера. Если папки нет, проверьте `BepInEx/LogOutput.log` на наличие `Salty Proximity Chat`, `Voice diagnostics` и ошибок загрузки. Отключение: `Enabled = false` в секции `[Diagnostics]` файла настроек мода.
+Запись включена по умолчанию. На каждый запуск создаётся папка `BepInEx/SaltyProximityVoiceChatLogs/<дата-время UTC>-<код>/` внутри профиля. `summary.txt` содержит счётчики за запуск, `events-*.csv` — подробные события. После теста закройте игру обычным способом, сохраните папку целиком с каждого компьютера. Если папки нет, проверьте `BepInEx/LogOutput.log` на наличие `SaltyProximityVoiceChat`, `Voice diagnostics` и ошибок загрузки. Отключение: `Enabled = false` в секции `[Diagnostics]` файла настроек мода.
 
 Для воспроизводимого теста запустите оба клиента с одинаковой версией мода и подождите 10 секунд рядом. Встаньте в трёх метрах друг от друга. Произнесите фразу тихо, затем обычным голосом с выравниванием и без него. Сравните открытую и закрытую дверь при неизменном расстоянии. Затем проверьте затухание на границе радиуса и B на расстоянии нескольких сотен метров. Запишите примерное время замеченных задержек и обрывов.
 
@@ -144,7 +146,7 @@ AllowShout = true
 
 ## Сборка и тест
 
-Linux, .NET SDK 8, Python 3.9+, curl, unzip. `./build.sh` использует стандартные пути Steam и профиля Default; для других путей задайте `MANAGED` (каталог valheim_Data/Managed) и `BEPINEX_CORE` (каталог BepInEx/core). Скрипт загружает исходники [Concentus](https://github.com/lostromb/concentus) по фиксированному коммиту, проверяет SHA-256 и создаёт ручной архив `dist/SaltyProximityChat.zip` и отдельный `dist/SaltyProximityChat-<версия>-Thunderstore.zip`. Условия распространения кодека: [LICENSE-Concentus.txt](LICENSE-Concentus.txt).
+Linux, .NET SDK 8, Python 3.9+, curl, unzip. `./build.sh` использует стандартные пути Steam и профиля Default; для других путей задайте `MANAGED` (каталог valheim_Data/Managed) и `BEPINEX_CORE` (каталог BepInEx/core). Скрипт загружает исходники [Concentus](https://github.com/lostromb/concentus) по фиксированному коммиту, проверяет SHA-256 и создаёт ручной архив `dist/SaltyProximityVoiceChat.zip` и отдельный `dist/SaltyProximityVoiceChat-<версия>-Thunderstore.zip`. Условия распространения кодека: [LICENSE-Concentus.txt](LICENSE-Concentus.txt).
 
 `dotnet run --project tests/Smoke.csproj` после сборки проверяет кодек, буфер, стереомикшер, регистрацию событий и обмен серверными настройками на синтетических данных вне Unity. Микрофон, пространственный звук и сеть требуют проверки в игре.
 
@@ -153,4 +155,8 @@ Linux, .NET SDK 8, Python 3.9+, curl, unzip. `./build.sh` использует �
 1. Перед выпуском синхронизируйте версию в `src/Release.cs` и `thunderstore/manifest.json`, обновите `thunderstore/CHANGELOG.md` и соберите проект.
 2. Проверьте [манифест](https://thunderstore.io/tools/manifest-v1-validator/) и [описание](https://thunderstore.io/tools/markdown-preview/). Протестируйте именно архив `*-Thunderstore.zip` через **Import local mod** в чистом профиле с BepInEx.
 3. Войдите в Thunderstore, [создайте команду](https://thunderstore.io/teams/) и на [странице публикации](https://thunderstore.io/package/create/) выберите ZIP, свою команду и сообщество Valheim. Подходящие категории: `Mods`, `Audio`, `Client-side`, `Server-side`, `AI Generated`. Код и иконка созданы с помощью ИИ. Пакет не содержит NSFW-материалов.
-4. Для обновлений используйте ту же команду, неизменное имя `SaltyProximityChat` и более высокий номер версии. [Руководство Thunderstore](https://wiki.thunderstore.io/mods/your-first-upload).
+4. Для обновлений используйте ту же команду, неизменное имя `SaltyProximityVoiceChat` и более высокий номер версии. [Руководство Thunderstore](https://wiki.thunderstore.io/mods/your-first-upload).
+
+## Лицензия
+
+SaltyProximityVoiceChat распространяется на условиях [GNU Affero General Public License версии 3](https://github.com/Xeforo/salty-proximity-voice-chat/blob/main/LICENSE) (`AGPL-3.0-only`). [Исходный код версии 0.7.1 и скрипты сборки](https://github.com/Xeforo/salty-proximity-voice-chat/tree/v0.7.1). Полный текст лицензии включён в архивы. Для Concentus действует отдельная лицензия `LICENSE-Concentus.txt`.

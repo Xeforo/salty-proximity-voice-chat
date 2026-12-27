@@ -5,7 +5,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     // Single producer (Update), single consumer (writer). No formatting or file I/O
     // on hot paths. Mixer counters are sampled by Update, never queued by the mixer.
@@ -89,7 +89,7 @@ namespace SaltyProximityChat
         void Summary(bool done)
         {
             File.WriteAllText(Path.Combine(folder, "summary.txt"),
-                $"Salty Proximity Chat {Release.Version} | UTC {utc:O} | elapsed_s={Since(origin) / 1000000} | closed={done}\n" +
+                $"SaltyProximityVoiceChat {Release.Version} | UTC {utc:O} | elapsed_s={Since(origin) / 1000000} | closed={done}\n" +
                 $"records={total} log_drops={lostRecords} errors={errors} parts_written={part}\n" +
                 $"capture_frames={captured} capture_skipped_samples_48k={skipped} input_peak={peakInput}\n" +
                 $"tx_accepted={sent} tx_failed={failed} rx={received} decoded={decoded} sequence_gaps={missing} concealed={concealed}\n" +
@@ -100,7 +100,7 @@ namespace SaltyProximityChat
         StreamWriter Open()
         {
             var output = new StreamWriter(FileName(++part), false, new UTF8Encoding(false), 65536);
-            output.WriteLine("# SaltyProximityChat,1," + utc.ToString("O", CultureInfo.InvariantCulture));
+            output.WriteLine("# SaltyProximityVoiceChat,1," + utc.ToString("O", CultureInfo.InvariantCulture));
             output.WriteLine("us,event,peer,a,b,c,d,e,f,detail");
             if (part > 2) File.Delete(FileName(part - 2));
             return output;

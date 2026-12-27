@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read one or two local Salty Proximity Chat session directories. Python 3.9+."""
+"""Read one or two local SaltyProximityVoiceChat session directories. Python 3.9+."""
 import argparse
 import csv
 import math
@@ -36,7 +36,7 @@ def read(folder):
     for path in files:
         with path.open(encoding='utf-8-sig', newline='') as stream:
             header = stream.readline().strip().split(',')
-            if header[:2] != ['# SaltyProximityChat', '1']:
+            if len(header) < 3 or header[0] not in ('# SaltyProximityVoiceChat', '# SaltyProximityChat') or header[1] != '1':
                 raise SystemExit(f'Неизвестный формат: {path}')
             start = datetime.fromisoformat(header[2][:26])
             rows = csv.reader(stream)

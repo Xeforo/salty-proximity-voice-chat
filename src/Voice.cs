@@ -3,7 +3,7 @@ using Concentus.Enums;
 using Concentus.Structs;
 using UnityEngine;
 
-namespace SaltyProximityChat
+namespace SaltyProximityVoiceChat
 {
     internal sealed class MicrophoneInput
     {

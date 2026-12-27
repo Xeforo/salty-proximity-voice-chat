@@ -6,7 +6,7 @@ core=${BEPINEX_CORE:-$HOME/.config/r2modmanPlus-local/Valheim/profiles/Default/B
 sdk=$(dotnet --list-sdks | tail -1)
 csc=${sdk#*[}
 csc=${csc%]}/${sdk%% *}/Roslyn/bincore/csc.dll
-out=dist/BepInEx/plugins/SaltyProximityChat
+out=dist/BepInEx/plugins/SaltyProximityVoiceChat
 mkdir -p "$out" obj
 commit=0043b77835c7e9d75aacb426fdb39f4ce5c5cc89
 if [[ ! -f obj/source.zip ]]; then
@@ -22,7 +22,7 @@ refs=()
 for dll in mscorlib System System.Core System.Runtime netstandard UnityEngine UnityEngine.{AudioModule,CoreModule,InputLegacyModule,IMGUIModule,TextRenderingModule,UI,UIModule,PhysicsModule,TextCoreFontEngineModule,TextCoreTextEngineModule} Unity.TextMeshPro assembly_valheim assembly_utils Splatform com.rlabrecque.steamworks.net; do
   refs+=("-r:$managed/$dll.dll")
 done
-dotnet "$csc" -nologo -nostdlib -target:library -optimize+ -deterministic -out:"$out/SaltyProximityChat.dll" \
+dotnet "$csc" -nologo -nostdlib -target:library -optimize+ -deterministic -out:"$out/SaltyProximityVoiceChat.dll" \
   "${refs[@]}" -r:"$core/BepInEx.dll" -r:"$out/Concentus.dll" src/*.cs
-cp LICENSE-Concentus.txt README.md "$out/"
+cp LICENSE LICENSE-Concentus.txt README.md "$out/"
 python3 package.py
