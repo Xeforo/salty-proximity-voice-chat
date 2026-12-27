@@ -1,0 +1,85 @@
+Mic	Mikrofon
+Sound	Hang
+Players	Játékosok
+Controls	Vezérlők
+Hold	Nyomva tartás
+Toggle	Váltás
+Voice	Hangaktiválás
+Open	Mindig bekapcsolva
+HoldHint	Beszéd közben tartsa lenyomva a gombot.
+ToggleHint	Nyomja meg egyszer a beszélgetéshez és még egyszer a leállításhoz.
+VoiceHint	Ha a játékosok a közelben vannak, csak a küszöb feletti hangok kerülnek elküldésre.
+OpenHint	Az összes hangot akkor küldi el, amikor a hallgatók a közelben vannak.
+On	Engedélyezve
+Off	Letiltva
+Title	Hangcsevegés
+Done	Mentés és bezárás
+Source	Beviteli eszköz
+Default	Alapértelmezett mikrofon
+Gain	Mikrofon erősítés
+Level	A mikrofon hangerejének automatikus beállítása
+Threshold	Hangküszöb
+Tail	Beszéd utáni késés
+Limit	Küszöb
+Stop	Állítsa le a tesztet
+Test	Teszt mikrofon
+Quiet	Maradj csendben
+Calibrate	Állítsa be a küszöböt a szobazaj segítségével
+Left	Balra
+Front	Elöl
+Right	Jobbra
+Back	mögött
+Volume	Más játékosok hangja
+Near	Teljes hangerő max
+Range	Beszédtávolság
+Buffer	Audio puffer
+Walls	Tompítás a falak mellett
+Reflections	Hangvisszaverődések
+Stereo	Sztereó teszt mikrofonnal
+Speak	Mondj néhány szót
+Room	Beltéri visszhangok
+Headphones	Viseljen fejhallgatót. Hangja 2 másodpercenként irányt vált.
+Unmute	Némítás feloldása
+Mute	Némítás
+Far	Messze
+Disconnected	Lekapcsolva
+Call	Világhívás
+Outside	Hatótávon kívül
+Speaking	Beszéd
+Connected	Csatlakozva
+Empty	Még nincs más Steam játékos ezen a világon.
+Saved	A hangerő és a némítás beállításait a rendszer minden játékoshoz külön-külön menti.
+Talk	Beszélj
+Settings	Hangbeállítások
+MuteMic	Mikrofon némítása
+MuteAll	Más játékosok némítása
+Broadcast	Hívja az összes játékost (tartsa lenyomva 10 másodpercig)
+Press	Nyomj meg egy gombot…
+Hud	Mikrofon jelző
+Markers	Jelölők megjelenítése a beszélő játékosok felett
+EnableMic	Mikrofon engedélyezése
+EnableAll	Más játékosok némításának feloldása
+Nearby	a közelben
+World	Ebben a világban
+Error	Mikrofon hiba. Ellenőrizze a beviteli eszközt.
+Local	Helyi teszt. Az átvitel blokkolva.
+Server	Szerverkorlát
+Allowed	Egy hívás percenként hozzávetőleges koordinátákkal.
+Privacy	Egy hívás percenként. Megosztja a hozzávetőleges koordinátákat.
+Voices	Hangok
+Muted	Mikrofon elnémítva
+Signal	Nincs mikrofon jel
+Blocked	A szerver letiltja a hívásokat
+Wait	Idő a következő hívásig
+Nobody	Nincsenek hallgatók ezen a világon
+Again	Nyomja meg újra a híváshoz
+Alone	Nincsenek hallgatók a közelben
+Sending	te beszélsz
+Waiting	Hangbevitelre vár
+Deaf	A bejövő hangok elnémítva
+Conflict	Ez a billentyűparancs már használatban van hangos csevegéshez.
+Result	A küszöbérték a helyiség zaján alapul
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

@@ -18,7 +18,10 @@ unzip -qo obj/source.zip "$codec/*.cs" -d obj
 dotnet "$csc" -nologo -nostdlib -target:library -optimize+ -deterministic -define:PARITY \
   -r:"$managed/mscorlib.dll" -r:"$managed/System.dll" -r:"$managed/System.Core.dll" \
   -out:"$out/Concentus.dll" -recurse:"obj/$codec/*.cs"
-refs=()
+refs=(-r:"$managed/assembly_guiutils.dll")
+for file in locales/*.tsv; do
+  refs+=("-resource:$file,voice.$(basename "$file" .tsv)")
+done
 for dll in mscorlib System System.Core System.Runtime netstandard UnityEngine UnityEngine.{AudioModule,CoreModule,InputLegacyModule,IMGUIModule,TextRenderingModule,UI,UIModule,PhysicsModule,TextCoreFontEngineModule,TextCoreTextEngineModule} Unity.TextMeshPro assembly_valheim assembly_utils Splatform com.rlabrecque.steamworks.net; do
   refs+=("-r:$managed/$dll.dll")
 done

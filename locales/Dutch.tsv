@@ -1,0 +1,85 @@
+Mic	Microfoon
+Sound	Geluid
+Players	Spelers
+Controls	Controles
+Hold	Ingedrukt houden
+Toggle	Schakel
+Voice	Stemactivering
+Open	Altijd aan
+HoldHint	Houd de toets ingedrukt terwijl u spreekt.
+ToggleHint	Druk één keer om te praten en nogmaals om te stoppen.
+VoiceHint	Als spelers in de buurt zijn, worden alleen geluiden boven de drempel verzonden.
+OpenHint	Alle audio wordt verzonden terwijl luisteraars in de buurt zijn.
+On	Ingeschakeld
+Off	Uitgeschakeld
+Title	Voicechat
+Done	Opslaan en sluiten
+Source	Invoerapparaat
+Default	Standaard microfoon
+Gain	Microfoonversterking
+Level	Pas automatisch het volume van mijn microfoon aan
+Threshold	Stemdrempel
+Tail	Vertraging na toespraak
+Limit	Drempel
+Stop	Stop met testen
+Test	Microfoon testen
+Quiet	Blijf stil
+Calibrate	Stel de drempel in met behulp van kamergeluid
+Left	Links
+Front	Vooraan
+Right	Rechts
+Back	Achter
+Volume	Stemmen van andere spelers
+Near	Volledig volume tot
+Range	Spreekafstand
+Buffer	Audiobuffer
+Walls	Demping door muren
+Reflections	Geluidsreflecties
+Stereo	Stereotest met microfoon
+Speak	Zeg een paar woorden
+Room	Echo's binnenshuis
+Headphones	Draag een koptelefoon. Je stem verandert elke 2 seconden van richting.
+Unmute	Dempen opheffen
+Mute	Dempen
+Far	Ver weg
+Disconnected	Verbinding verbroken
+Call	Wereld oproep
+Outside	Buiten bereik
+Speaking	Spreken
+Connected	Verbonden
+Empty	Er zijn nog geen andere Steam-spelers in deze wereld.
+Saved	Uw keuzes voor volume en dempen worden voor elke speler afzonderlijk opgeslagen.
+Talk	Praat
+Settings	Steminstellingen
+MuteMic	Microfoon dempen
+MuteAll	Demp andere spelers
+Broadcast	Roep alle spelers op (maximaal 10 seconden ingedrukt houden)
+Press	Druk op een toets…
+Hud	Microfoon-indicator
+Markers	Toon markeringen boven spelers die aan het woord zijn
+EnableMic	Microfoon inschakelen
+EnableAll	Schakel het dempen van andere spelers uit
+Nearby	In de buurt
+World	In deze wereld
+Error	Microfoonfout. Controleer het invoerapparaat.
+Local	Lokale test. Transmissie geblokkeerd.
+Server	Serverlimiet
+Allowed	Eén oproep per minuut met geschatte coördinaten.
+Privacy	Eén oproep per minuut. Deelt geschatte coördinaten.
+Voices	Stemmen
+Muted	Microfoon gedempt
+Signal	Geen microfoonsignaal
+Blocked	Oproepen uitgeschakeld door server
+Wait	Tijd tot het volgende gesprek
+Nobody	Geen luisteraars in deze wereld
+Again	Druk nogmaals om te bellen
+Alone	Geen luisteraars in de buurt
+Sending	Jij bent aan het woord
+Waiting	Wachten op spraakinvoer
+Deaf	Inkomende stemmen gedempt
+Conflict	Deze sneltoets wordt al gebruikt voor voicechat.
+Result	Drempel gebaseerd op kamergeluid
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

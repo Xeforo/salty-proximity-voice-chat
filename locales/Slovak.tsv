@@ -1,0 +1,85 @@
+Mic	Mikrofón
+Sound	Zvuk
+Players	Hráči
+Controls	Ovládacie prvky
+Hold	Podržať
+Toggle	Prepnúť
+Voice	Hlasová aktivácia
+Open	Vždy zapnuté
+HoldHint	Počas hovorenia podržte kláves.
+ToggleHint	Jedným stlačením hovoríte a ďalším stlačením zastavíte.
+VoiceHint	Keď sú hráči nablízku, odosielajú sa iba zvuky nad prahovou hodnotou.
+OpenHint	Všetok zvuk sa odosiela, keď sú poslucháči nablízku.
+On	Povolené
+Off	Zakázané
+Title	Hlasový rozhovor
+Done	Uložiť a zavrieť
+Source	Vstupné zariadenie
+Default	Predvolený mikrofón
+Gain	Zosilnenie mikrofónu
+Level	Automaticky upraviť hlasitosť mikrofónu
+Threshold	Hlasový prah
+Tail	Oneskorenie po prejave
+Limit	Prahová hodnota
+Stop	Zastaviť test
+Test	Testovací mikrofón
+Quiet	Zostaň ticho
+Calibrate	Nastavte prah pomocou hluku v miestnosti
+Left	Vľavo
+Front	Vpredu
+Right	Vpravo
+Back	vzadu
+Volume	Hlasy ostatných hráčov
+Near	Plná hlasitosť až
+Range	Hovoriaca vzdialenosť
+Buffer	Audio buffer
+Walls	Tlmenie stenami
+Reflections	Odrazy zvuku
+Stereo	Stereo test s mikrofónom
+Speak	Povedz pár slov
+Room	Vnútorné ozveny
+Headphones	Noste slúchadlá. Váš hlas mení smer každé 2 sekundy.
+Unmute	Zapnúť zvuk
+Mute	Stlmiť
+Far	Ďaleko
+Disconnected	Odpojené
+Call	Svetový hovor
+Outside	Mimo dosahu
+Speaking	Rozprávanie
+Connected	Pripojené
+Empty	V tomto svete zatiaľ nie sú žiadni iní hráči Steam.
+Saved	Vaše voľby hlasitosti a stlmenia sú uložené samostatne pre každého hráča.
+Talk	Hovorte
+Settings	Nastavenia hlasu
+MuteMic	Stlmiť mikrofón
+MuteAll	Stlmiť ostatných hráčov
+Broadcast	Zavolajte všetkým hráčom (podržte až 10 sekúnd)
+Press	Stlačte kláves…
+Hud	Indikátor mikrofónu
+Markers	Ukážte značky nad hráčmi, ktorí hovoria
+EnableMic	Povoliť mikrofón
+EnableAll	Zrušte ignorovanie ostatných hráčov
+Nearby	Neďaleko
+World	V tomto svete
+Error	Chyba mikrofónu. Skontrolujte vstupné zariadenie.
+Local	Miestny test. Prenos zablokovaný.
+Server	Limit servera
+Allowed	Jeden hovor za minútu s približnými súradnicami.
+Privacy	Jeden hovor za minútu. Zdieľa približné súradnice.
+Voices	Hlasy
+Muted	Mikrofón je stlmený
+Signal	Žiadny signál mikrofónu
+Blocked	Hovory sú zakázané serverom
+Wait	Čas do ďalšieho hovoru
+Nobody	Na tomto svete nie sú žiadni poslucháči
+Again	Opätovným stlačením zavoláte
+Alone	V blízkosti nie sú žiadni poslucháči
+Sending	ty hovoríš
+Waiting	Čaká sa na hlasový vstup
+Deaf	Prichádzajúce hlasy sú stlmené
+Conflict	Táto klávesová skratka sa už používa na hlasový rozhovor.
+Result	Prah na základe hluku v miestnosti
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

@@ -1,14 +1,20 @@
-# SaltyProximityVoiceChat 0.7.1
+# SaltyProximityVoiceChat 0.8.0
 
 <img src="https://raw.githubusercontent.com/Xeforo/salty-proximity-voice-chat/main/thunderstore/icon.png" width="128" alt="Северный рог со звуковыми волнами">
 
-[Скачать мод](https://github.com/Xeforo/salty-proximity-voice-chat/releases/latest) · [English guide](thunderstore/README.md) · [История версий](thunderstore/CHANGELOG.md)
+[Инструкции на 36 языках / Languages](docs/README.md) · [Скачать мод](https://github.com/Xeforo/salty-proximity-voice-chat/releases/latest) · [English guide](thunderstore/README.md) · [История версий](thunderstore/CHANGELOG.md)
 
 Голосовой чат для Steam-версии Valheim с BepInEx 5. Мод нужен каждому участнику разговора. На выделенный сервер устанавливать его не требуется. Хост, который сам играет, ставит мод как обычный клиент. Поддерживаются игроки, для которых Valheim сообщает Steam ID. Для первой проверки отключите кроссплей.
 
 **В новом профиле микрофон открыт.** Когда рядом есть слушатели с модом, звук передаётся автоматически в радиусе до 60 м. **F9** отключает микрофон. Изменить режим можно в **F8 → Микрофон**. Обновление сохраняет ранее заданные настройки.
 
-Голосовые пакеты 0.7.1 совместимы с 0.5.0, 0.6.x и 0.7.0. Для применения правил выделенного сервера нужны клиенты версии 0.7.0 или новее. С 0.4.0 связи не будет.
+Голосовые пакеты 0.8.0 совместимы с 0.5.0, 0.6.x и 0.7.x. Для применения правил выделенного сервера нужны клиенты версии 0.7.0 или новее. С 0.4.0 связи не будет.
+
+## Язык интерфейса и инструкции
+
+Мод использует язык Valheim. Измените язык в настройках игры. Если игра запросит перезапуск, перезапустите её. Для неизвестных языков используется английский. Названия устройств и коды клавиш остаются системными. В обоих архивах есть `docs/README.md` со списком руководств. Большинство переводов выполнено с помощью машинного перевода. Абенаки — экспериментальный вариант с краткими подписями и двуязычной инструкцией.
+
+Для исправлений отредактируйте `locales/<имя языка Valheim>.tsv` и соответствующий файл в `docs/`. Сохраните ключи в первом столбце, табуляцию и кодировку UTF-8. Переводы встраиваются в DLL при сборке, сетевой перевод в игре не используется.
 
 ## Установка
 
@@ -18,7 +24,7 @@
 2. Откройте настройки профиля → Browse profile folder. Распакуйте `SaltyProximityVoiceChat.zip` прямо в корень профиля. При ручной установке BepInEx распакуйте в папку игры.
 3. Проверьте, что в `BepInEx/plugins/SaltyProximityVoiceChat/` лежат `SaltyProximityVoiceChat.dll` и `Concentus.dll`. Запустите игру через Start modded.
 
-Вместо ручной распаковки можно импортировать архив `SaltyProximityVoiceChat-0.7.1-Thunderstore.zip` через **Settings → Import local mod** в r2modman. Удалите прежнюю ручную копию плагина перед переходом на установку через менеджер. Сохраните файл настроек.
+Вместо ручной распаковки можно импортировать архив `SaltyProximityVoiceChat-0.8.0-Thunderstore.zip` через **Settings → Import local mod** в r2modman. Удалите прежнюю ручную копию плагина перед переходом на установку через менеджер. Сохраните файл настроек.
 
 ## Выделенный сервер (экспериментально)
 
@@ -159,4 +165,4 @@ Linux, .NET SDK 8, Python 3.9+, curl, unzip. `./build.sh` использует �
 
 ## Лицензия
 
-SaltyProximityVoiceChat распространяется на условиях [GNU Affero General Public License версии 3](https://github.com/Xeforo/salty-proximity-voice-chat/blob/main/LICENSE) (`AGPL-3.0-only`). [Исходный код версии 0.7.1 и скрипты сборки](https://github.com/Xeforo/salty-proximity-voice-chat/tree/v0.7.1). Полный текст лицензии включён в архивы. Для Concentus действует отдельная лицензия `LICENSE-Concentus.txt`.
+SaltyProximityVoiceChat распространяется на условиях [GNU Affero General Public License версии 3](https://github.com/Xeforo/salty-proximity-voice-chat/blob/main/LICENSE) (`AGPL-3.0-only`). [Исходный код версии 0.8.0 и скрипты сборки](https://github.com/Xeforo/salty-proximity-voice-chat/tree/v0.8.0). Полный текст лицензии включён в архивы. Для Concentus действует отдельная лицензия `LICENSE-Concentus.txt`.

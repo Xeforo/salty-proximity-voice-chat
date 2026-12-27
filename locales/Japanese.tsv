@@ -1,0 +1,85 @@
+Mic	マイク
+Sound	サウンド
+Players	プレイヤー
+Controls	コントロール
+Hold	押して話す
+Toggle	トグル
+Voice	音声アクティベーション
+Open	常時オン
+HoldHint	キーを押したまま話します。
+ToggleHint	1 回押すと通話し、もう一度押すと停止します。
+VoiceHint	プレーヤーが近くにいる場合、しきい値を超える音のみが送信されます。
+OpenHint	すべての音声は、リスナーが近くにいるときに送信されます。
+On	有効
+Off	無効
+Title	ボイスチャット
+Done	保存して閉じる
+Source	入力デバイス
+Default	デフォルトのマイク
+Gain	マイクゲイン
+Level	マイクの音量を自動的に調整する
+Threshold	音声閾値
+Tail	スピーチ後の遅れ
+Limit	しきい値
+Stop	テストの停止
+Test	テストマイク
+Quiet	黙ってろ
+Calibrate	室内騒音を使用してしきい値を設定する
+Left	左
+Front	前方
+Right	右
+Back	後方
+Volume	他のプレイヤーの声
+Near	音量が下がり始める距離
+Range	通話距離
+Buffer	オーディオバッファ
+Walls	壁による消音
+Reflections	音の反射
+Stereo	マイクを使ったステレオテスト
+Speak	一言言ってください
+Room	屋内エコー
+Headphones	ヘッドフォンを着用してください。声の方向は 2 秒ごとに変わります。
+Unmute	ミュート解除
+Mute	ミュート
+Far	遠く離れたところ
+Disconnected	切断されました
+Call	ワールドコール
+Outside	範囲外
+Speaking	発話中
+Connected	接続済み
+Empty	この世界にはまだ Steam プレイヤーは他にいません。
+Saved	音量とミュートの選択は、プレーヤーごとに個別に保存されます。
+Talk	話す
+Settings	音声設定
+MuteMic	マイクをミュートする
+MuteAll	他のプレイヤーをミュートする
+Broadcast	すべてのプレイヤーにコールします (最大 10 秒間押し続けます)
+Press	キーを押してください…
+Hud	マイクインジケーター
+Markers	発言しているプレイヤーの上にマーカーを表示します
+EnableMic	マイクを有効にする
+EnableAll	他のプレイヤーのミュートを解除する
+Nearby	近くの
+World	この世界で
+Error	マイクエラー。入力デバイスを確認してください。
+Local	ローカルテスト。送信がブロックされました。
+Server	サーバー制限
+Allowed	おおよその座標を含む 1 分あたり 1 回の呼び出し。
+Privacy	1 分に 1 回の通話。おおよその座標を共有します。
+Voices	声
+Muted	マイクがミュートされました
+Signal	マイク信号がありません
+Blocked	サーバーによって通話が無効になっています
+Wait	次の呼びかけまで
+Nobody	この世界にはリスナーはいない
+Again	もう一度押すと電話をかけます
+Alone	近くにリスナーがいません
+Sending	あなたは話しています
+Waiting	音声入力待ち
+Deaf	入ってくる声はミュートされます
+Conflict	このキーボード ショートカットはすでにボイスチャットに使用されています。
+Result	室内騒音に基づく閾値
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

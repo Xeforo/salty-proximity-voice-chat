@@ -1,0 +1,85 @@
+Mic	Hljóðnemi
+Sound	Hljóð
+Players	Leikmenn
+Controls	Stýringar
+Hold	Haltu til að tala
+Toggle	Skipta
+Voice	Raddvirkjun
+Open	Alltaf á
+HoldHint	Haltu takkanum inni á meðan þú talar.
+ToggleHint	Ýttu einu sinni til að tala og aftur til að hætta.
+VoiceHint	Þegar leikmenn eru nálægt eru aðeins hljóð yfir viðmiðunarmörkum send.
+OpenHint	Allt hljóð er sent á meðan hlustendur eru nálægt.
+On	Virkt
+Off	Óvirkt
+Title	Talspjall
+Done	Vista og loka
+Source	Inntakstæki
+Default	Sjálfgefinn hljóðnemi
+Gain	Hljóðnemaaukning
+Level	Stilla hljóðstyrk hljóðnemans sjálfkrafa
+Threshold	Raddþröskuldur
+Tail	Töf eftir ræðu
+Limit	Þröskuldur
+Stop	Hættu prófi
+Test	Prófa hljóðnema
+Quiet	Vertu hljóður
+Calibrate	Stilltu þröskuld með því að nota herbergishávaða
+Left	Vinstri
+Front	Fyrir framan
+Right	Hægri
+Back	Fyrir aftan
+Volume	Raddir annarra leikmanna
+Near	Fullt hljóðstyrk upp að
+Range	Talfjarlægð
+Buffer	Hljóð biðminni
+Walls	Dempað við veggi
+Reflections	Hljóðendurkast
+Stereo	Stereo próf með hljóðnema
+Speak	Segðu nokkur orð
+Room	Bergmál innanhúss
+Headphones	Notaðu heyrnartól. Rödd þín breytir um stefnu á 2 sekúndna fresti.
+Unmute	Kveikja á hljóði
+Mute	Þagga
+Far	Langt í burtu
+Disconnected	Ótengdur
+Call	Heimskall
+Outside	Utan sviðs
+Speaking	Talandi
+Connected	Tengdur
+Empty	Það eru engir aðrir Steam leikmenn í þessum heimi ennþá.
+Saved	Hljóðstyrks- og hljóðleysisvalkostirnir þínir eru vistaðir sérstaklega fyrir hvern spilara.
+Talk	Talaðu
+Settings	Raddstillingar
+MuteMic	Slökkva á hljóðnema
+MuteAll	Þagga aðra leikmenn
+Broadcast	Hringdu í alla leikmenn (haltu í allt að 10 sekúndur)
+Press	Ýttu á takka…
+Hud	Hljóðnemavísir
+Markers	Sýndu merki fyrir ofan leikmenn sem eru að tala
+EnableMic	Virkja hljóðnema
+EnableAll	Kveiktu á hljóði í öðrum spilurum
+Nearby	Nálægt
+World	Í þessum heimi
+Error	Hljóðnema villa. Athugaðu inntakstækið.
+Local	Staðbundið próf. Lokað fyrir sendingu.
+Server	Takmörk netþjóns
+Allowed	Eitt símtal á mínútu með áætluðum hnitum.
+Privacy	Eitt símtal á mínútu. Deilir áætluðum hnitum.
+Voices	Raddir
+Muted	Hljóðnemi slökktur
+Signal	Ekkert hljóðnemamerki
+Blocked	Símtöl slökkt af netþjóni
+Wait	Tími til næsta símtals
+Nobody	Engir hlustendur í þessum heimi
+Again	Ýttu aftur til að hringja
+Alone	Engir hlustendur nálægt
+Sending	Þú ert að tala
+Waiting	Bíður eftir raddinntak
+Deaf	Innkomnar raddir þaggaðar
+Conflict	Þessi flýtilykill er þegar í notkun fyrir talspjall.
+Result	Þröskuldur byggður á hávaða í herbergi
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

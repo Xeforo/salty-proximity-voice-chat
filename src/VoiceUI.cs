@@ -13,10 +13,12 @@ namespace SaltyProximityVoiceChat
         static readonly Color Ember = new Color(1, .45f, .24f);
         static readonly Color Sage = new Color(.59f, .91f, .64f);
         static readonly Color Shade = new Color(.073f, .049f, .032f, .92f);
-        static readonly string[] Tabs = { "Микрофон", "Звук", "Игроки", "Управление" };
-        static readonly string[] Modes = { "Удержание", "Переключатель", "По голосу", "Открытый" };
-        static readonly string[] Hints = { "Удерживай клавишу, пока говоришь.", "Нажми для начала разговора и ещё раз для завершения.",
-            "Микрофон слушает рядом с игроками. Передача начинается выше порога.", "Весь звук передаётся, пока рядом есть слушатели." };
+        readonly VoiceLanguage language = new VoiceLanguage();
+        string T(string key) => language[key];
+        float languageCheck;
+        static readonly string[] Tabs = { "Mic", "Sound", "Players", "Controls" };
+        static readonly string[] Modes = { "Hold", "Toggle", "Voice", "Open" };
+        static readonly string[] Hints = { "HoldHint", "ToggleHint", "VoiceHint", "OpenHint" };
         GameObject uiRoot, shortcut, shade, card, page, hud;
         TMP_FontAsset font;
         Sprite wood, buttonFace;
@@ -63,7 +65,7 @@ namespace SaltyProximityVoiceChat
             label.fontSize = size;
             label.enableAutoSizing = true;
             label.fontSizeMax = size;
-            label.fontSizeMin = Mathf.Min(15, size);
+            label.fontSizeMin = Mathf.Min(12, size);
             label.overflowMode = TextOverflowModes.Ellipsis;
             label.alignment = center ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
             label.color = Bone;
@@ -124,11 +126,23 @@ namespace SaltyProximityVoiceChat
         {
             Text(page.transform, name, 12, y, 485, 44);
             var label = ButtonAt(page.transform, "", 541, y, 207, 42, toggle);
-            refresh.Add(() => { label.text = read() ? "Включено" : "Выключено"; label.color = read() ? Gold : Bone; });
+            refresh.Add(() => { label.text = read() ? T("On") : T("Off"); label.color = read() ? Gold : Bone; });
         }
 
         bool CanShowShortcut() => Menu.instance && Menu.instance.m_menuDialog.gameObject.activeInHierarchy &&
             Menu.instance.m_settingsButton && Menu.instance.m_settingsButton.isActiveAndEnabled && Menu.instance.m_settingsButton.interactable;
+
+        void CheckLanguage()
+        {
+            languageCheck = Time.realtimeSinceStartup + .5f;
+            if (!language.Select(Localization.instance?.GetSelectedLanguage()) || !uiRoot) return;
+            // Recreate labels using the current menu font, including its fallback fonts.
+            uiRoot.SetActive(false);
+            Destroy(uiRoot);
+            badges.Clear(); refresh.Clear(); note = null;
+            CreateUI();
+            if (optionsOpen) { shade.SetActive(true); BuildPage(); }
+        }
 
         void CreateUI()
         {
@@ -151,12 +165,12 @@ namespace SaltyProximityVoiceChat
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             shortcutText = ButtonAt(uiRoot.transform, "", 38, 40, 264, 52, OpenOptions);
             shortcut = shortcutText.transform.parent.gameObject;
-            hud = Paint(uiRoot.transform, 0, 0, 322, 44, Shade).gameObject;
+            hud = Paint(uiRoot.transform, 0, 0, 452, 48, Shade).gameObject;
             var anchor = (RectTransform)hud.transform;
             anchor.anchorMin = anchor.anchorMax = anchor.pivot = new Vector2(.5f, 0);
             anchor.anchoredPosition = new Vector2(0, 107);
-            Paint(anchor, 0, 0, 322, 2, Gold);
-            hudText = Text(anchor, "", 8, 1, 306, 42, 19, true);
+            Paint(anchor, 0, 0, 452, 2, Gold);
+            hudText = Text(anchor, "", 8, 1, 436, 46, 19, true);
             shade = Paint(uiRoot.transform, 0, 0, 0, 0, new Color(.015f, .01f, .008f, .68f)).gameObject;
             shade.GetComponent<Image>().raycastTarget = true;
             var cover = (RectTransform)shade.transform;
@@ -167,17 +181,18 @@ namespace SaltyProximityVoiceChat
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
             panel.anchoredPosition = Vector2.zero;
             Paint(panel, 39, 38, 802, 628, new Color(.06f,.035f,.017f,.65f));
-            Text(panel, "Голосовой чат", 63, 48, 480, 59, 37).color = Gold;
+            Text(panel, T("Title"), 63, 48, 451, 59, 37).color = Gold;
             info = Text(panel, "", 525, 54, 277, 43, 19, true);
             Paint(panel, 63, 109, 754, 2, Gold);
             footer = Text(panel, "", 63, 599, 540, 46, 18);
-            ButtonAt(panel, "Готово", 623, 597, 187, 48, CloseOptions).color = Gold;
+            ButtonAt(panel, T("Done"), 623, 597, 187, 48, CloseOptions).color = Gold;
             shade.SetActive(false);
         }
 
         void OpenOptions()
         {
             if (optionsOpen || !Menu.instance || uiFault) return;
+            CheckLanguage();
             if (!uiRoot) CreateUI();
             openedMenu = !Menu.instance.m_root.gameObject.activeSelf;
             if (openedMenu) Menu.instance.Show();
@@ -225,7 +240,7 @@ namespace SaltyProximityVoiceChat
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int index = i;
-                var heading = ButtonAt(page.transform, Tabs[i], i * 191, 0, 185, 48, () =>
+                var heading = ButtonAt(page.transform, T(Tabs[i]), i * 191, 0, 185, 48, () =>
                 {
                     StopTest(); binding = -1; note = null; tab = index; BuildPage();
                 });
@@ -244,22 +259,22 @@ namespace SaltyProximityVoiceChat
         void MicrophonePage()
         {
             var root = page.transform;
-            Text(root, "Источник", 12, 65, 155, 44);
+            Text(root, T("Source"), 12, 65, 155, 44);
             ButtonAt(root, "<", 166, 65, 47, 44, () => CycleDevice(-1));
-            ButtonAt(root, string.IsNullOrEmpty(device) ? "Системный микрофон" : device, 218, 65, 477, 44, () => CycleDevice(1));
+            ButtonAt(root, string.IsNullOrEmpty(device) ? T("Default") : device, 218, 65, 477, 44, () => CycleDevice(1));
             ButtonAt(root, ">", 700, 65, 47, 44, () => CycleDevice(1));
             for (int i = 0; i < Modes.Length; i++)
             {
                 var choice = (Mode)i;
-                var label = ButtonAt(root, Modes[i], i * 186 + 10, 121, 181, 42, () =>
+                var label = ButtonAt(root, T(Modes[i]), i * 186 + 10, 121, 181, 42, () =>
                 { StopTest(); mode = choice; mic?.Speech.Reset(); BuildPage(); });
                 if (mode == choice) label.color = Gold;
             }
-            Text(root, Hints[(int)mode], 12, 167, 736, 34, 17, true);
-            SliderAt("Мой микрофон", 196, 10, 400, 5, gain * 100, "%", x => gain = x / 100);
-            Switch("Выравнивать мой голос", 237, () => autoLevel, () => autoLevel = !autoLevel);
-            SliderAt("Порог голоса", 278, -65, -10, 1, threshold, " дБ", x => threshold = x);
-            SliderAt("После фразы", 319, 50, 1000, 50, tail, " мс", x => tail = (int)x);
+            Text(root, T(Hints[(int)mode]), 12, 167, 736, 32, 17, true);
+            SliderAt(T("Gain"), 196, 10, 400, 5, gain * 100, "%", x => gain = x / 100);
+            Switch(T("Level"), 237, () => autoLevel, () => autoLevel = !autoLevel);
+            SliderAt(T("Threshold"), 278, -65, -10, 1, threshold, " " + T("Db"), x => threshold = x);
+            SliderAt(T("Tail"), 319, 50, 1000, 50, tail, " " + T("Ms"), x => tail = (int)x);
             Paint(root, 12, 371, 572, 14, Shade);
             var meter = Paint(root, 12, 371, 1, 14, Sage);
             var marker = Paint(root, 12, 365, 3, 26, Gold);
@@ -285,10 +300,10 @@ namespace SaltyProximityVoiceChat
                 meter.rectTransform.sizeDelta = new Vector2(572 * Mathf.InverseLerp(-70, 0, db), 14);
                 meter.color = db > -3 ? Ember : db >= threshold ? Sage : Bone;
                 marker.rectTransform.anchoredPosition = new Vector2(12 + 572 * Mathf.InverseLerp(-70, 0, threshold), -365);
-                level.text = testing ? Mathf.RoundToInt(db) + " дБ" : "Порог: " + threshold + " дБ";
-                test.text = testing ? "Остановить проверку" : "Проверить микрофон";
+                level.text = testing ? Mathf.RoundToInt(db) + " " + T("Db") : T("Limit") + ": " + threshold + " " + T("Db");
+                test.text = testing ? T("Stop") : T("Test");
                 test.color = testing ? Ember : Gold;
-                calibrate.text = sampling ? "Сохраняй тишину  ·  " + (mic.Calibration.Remaining * .01f).ToString("0.0") + " с" : "Подобрать порог по шуму комнаты";
+                calibrate.text = sampling ? T("Quiet") + " · " + (mic.Calibration.Remaining * .01f).ToString("0.0") + " " + T("Seconds") : T("Calibrate");
             });
         }
 
@@ -304,19 +319,19 @@ namespace SaltyProximityVoiceChat
         }
 
         float previewStart;
-        static readonly string[] Directions = { "Слева", "Спереди", "Справа", "Сзади" };
+        static readonly string[] Directions = { "Left", "Front", "Right", "Back" };
         int PreviewStep => (int)((Time.realtimeSinceStartup - previewStart) / 2) % 4;
 
         void SoundPage()
         {
-            SliderAt("Голоса других игроков", 68, 0, 300, 5, volume * 100, "%", x => volume = x / 100);
-            var near = SliderAt("Без затухания до", 172, 0, radius - 1, 1, fullRange, " м", x => fullRange = x);
-            SliderAt("Радиус разговора", 120, 3, 60, 1, radius, " м", x =>
+            SliderAt(T("Volume"), 68, 0, 300, 5, volume * 100, "%", x => volume = x / 100);
+            var near = SliderAt(T("Near"), 172, 0, radius - 1, 1, fullRange, " " + T("Meters"), x => fullRange = x);
+            SliderAt(T("Range"), 120, 3, 60, 1, radius, " " + T("Meters"), x =>
             { radius = x; near.maxValue = x - 1; fullRange = near.value; });
-            SliderAt("Буфер звука", 224, 10, 80, 10, buffer, " мс", x => buffer = (int)x);
-            SliderAt("Глушить за стенами", 276, 0, 100, 5, walls ? wallStrength * 100 : 0, "%",
+            SliderAt(T("Buffer"), 224, 10, 80, 10, buffer, " " + T("Ms"), x => buffer = (int)x);
+            SliderAt(T("Walls"), 276, 0, 100, 5, walls ? wallStrength * 100 : 0, "%",
                 x => { walls = x > 0; wallStrength = x / 100; });
-            SliderAt("Отражения звука", 328, 0, 100, 5, reverb ? roomMix * 100 : 0, "%",
+            SliderAt(T("Reflections"), 328, 0, 100, 5, reverb ? roomMix * 100 : 0, "%",
                 x => { reverb = x > 0; roomMix = x / 100; });
             var preview = ButtonAt(page.transform, "", 12, 395, 348, 49, () =>
             {
@@ -327,10 +342,10 @@ namespace SaltyProximityVoiceChat
             var hint = Text(page.transform, "", 374, 383, 374, 72, 17, true);
             refresh.Add(() =>
             {
-                preview.text = testing ? "Остановить проверку" : "Стереотест с микрофоном";
+                preview.text = testing ? T("Stop") : T("Stereo");
                 preview.color = testing ? Ember : Gold;
-                hint.text = testing ? Directions[PreviewStep] + "   ·   Скажи пару слов\nОтражения как в доме" :
-                    "Надень наушники. Голос будет\nменять направление каждые 2 с.";
+                hint.text = testing ? T(Directions[PreviewStep]) + " · " + T("Speak") + "\n" + T("Room") :
+                    T("Headphones");
             });
         }
 
@@ -350,38 +365,38 @@ namespace SaltyProximityVoiceChat
                 var status = Text(root, "", 12, y + 34, 400, 22, 15);
                 refresh.Add(() =>
                 {
-                    mute.text = peer.Muted.Value ? "Включить" : "Заглушить";
+                    mute.text = peer.Muted.Value ? T("Unmute") : T("Mute");
                     mute.color = peer.Muted.Value ? Ember : Bone;
                     bool speaking = Speaking(peer);
                     status.color = speaking ? Sage : Gold;
-                    status.text = (float.IsInfinity(peer.Distance) ? "Далеко" : Mathf.RoundToInt(peer.Distance) + " м") + "   ·   " +
-                        (peer.ReadyUntil <= Time.realtimeSinceStartup ? "Нет связи" : Calling(peer) ? "Дальний зов" : peer.Gain == 0 ? "Вне радиуса" : speaking ? "Говорит" : "На связи");
+                    status.text = (float.IsInfinity(peer.Distance) ? T("Far") : Mathf.RoundToInt(peer.Distance) + " " + T("Meters")) + "   ·   " +
+                        (peer.ReadyUntil <= Time.realtimeSinceStartup ? T("Disconnected") : Calling(peer) ? T("Call") : peer.Gain == 0 ? T("Outside") : speaking ? T("Speaking") : T("Connected"));
                 });
             }
-            if (peers.Count == 0) Text(root, "В этом мире пока нет других игроков Steam.", 20, 130, 720, 140, 23, true);
+            if (peers.Count == 0) Text(root, T("Empty"), 20, 130, 720, 140, 23, true);
             if (playersPage > 0) ButtonAt(root, "<", 12, 400, 67, 45, () => { playersPage--; BuildPage(); });
             if (peers.Count > (playersPage + 1) * 5) ButtonAt(root, ">", 681, 400, 67, 45, () => { playersPage++; BuildPage(); });
-            Text(root, "Громкость и отключение сохраняются для каждого игрока.", 83, 395, 593, 55, 17, true);
+            Text(root, T("Saved"), 83, 395, 593, 55, 17, true);
         }
 
         void ControlsPage()
         {
-            string[] names = { "Говорить", "Настройки голоса", "Отключить свой микрофон", "Отключить входящие голоса", "Дальний зов всем · удерживать до 10 с" };
+            string[] names = { T("Talk"), T("Settings"), T("MuteMic"), T("MuteAll"), T("Broadcast") };
             for (int i = 0; i < keys.Length; i++)
             {
                 int slot = i, y = 59 + i * 46;
                 Text(page.transform, names[i], 12, y, 450, 41);
-                ButtonAt(page.transform, binding == i ? "Нажми клавишу…" : keys[i].Value.ToString(), 499, y, 249, 41, () =>
+                ButtonAt(page.transform, binding == i ? T("Press") : keys[i].Value.ToString(), 499, y, 249, 41, () =>
                 { binding = slot; bindFrame = Time.frameCount; note = null; BuildPage(); });
             }
-            Switch("Индикатор микрофона", 294, () => showHud, () => showHud = !showHud);
-            Switch("Метки над говорящими", 343, () => markers, () => markers = !markers);
+            Switch(T("Hud"), 294, () => showHud, () => showHud = !showHud);
+            Switch(T("Markers"), 343, () => markers, () => markers = !markers);
             var mute = ButtonAt(page.transform, "", 12, 399, 355, 47, SetMute);
             var incoming = ButtonAt(page.transform, "", 380, 399, 368, 47, SetDeaf);
             refresh.Add(() =>
             {
-                mute.text = muted ? "Включить микрофон" : "Отключить микрофон";
-                incoming.text = deaf ? "Включить голоса" : "Отключить голоса";
+                mute.text = muted ? T("EnableMic") : T("MuteMic");
+                incoming.text = deaf ? T("EnableAll") : T("MuteAll");
             });
         }
 
@@ -403,6 +418,7 @@ namespace SaltyProximityVoiceChat
 
         void UpdateUI()
         {
+            if (!uiRoot || Time.realtimeSinceStartup >= languageCheck) CheckLanguage();
             if (!uiRoot) CreateUI();
             bool show = !optionsOpen && CanShowShortcut();
             if (shortcut.activeSelf != show) shortcut.SetActive(show);
@@ -416,26 +432,27 @@ namespace SaltyProximityVoiceChat
             if (now >= refreshAt)
             {
                 refreshAt = now + .06f;
-                if (show) shortcutText.text = "Голосовой чат   [" + menuKey.Value + "]";
+                if (show) shortcutText.text = T("Title") + "   [" + menuKey.Value + "]";
                 if (optionsOpen)
                 {
-                    info.text = "Рядом: " + listeners + "   ·   В мире: " + worldListeners;
-                    footer.text = micFailed ? "Ошибка микрофона. Проверь источник." : testing ? "Локальная проверка   ·   Передача заблокирована" :
+                    info.text = T("Nearby") + ": " + listeners + " · " + T("World") + ": " + worldListeners;
+                    footer.text = micFailed ? T("Error") : testing ? T("Local") :
                         note ?? (rules.Received && (tab == 1 || tab == 3) ?
-                            "Сервер: до " + rules.Radius + " м · Зов " + (rules.AllowShout ? "раз в минуту, с координатами" : "отключён") :
-                            tab == 3 ? "Зов раз в минуту. Передаёт примерные координаты." :
-                            "Микрофон: " + (muted ? "выкл." : Modes[(int)mode]) + "   ·   Голоса: " + (deaf ? "выкл." : "вкл."));
+                            T("Server") + ": " + rules.Radius + " " + T("Meters") + " · " + T("Call") + ": " + (rules.AllowShout ? T("Allowed") : T("Off")) :
+                            tab == 3 ? T("Privacy") :
+                            T("Mic") + ": " + (muted ? T("Off") : T(Modes[(int)mode])) + " · " + T("Voices") + ": " + T(deaf ? "Off" : "On"));
                     footer.color = micFailed || note != null ? Ember : Gold;
                     foreach (var update in refresh) update();
                 }
                 if (display)
                 {
-                    hudText.text = muted ? "Микрофон выключен" : micFailed ? "Нет сигнала микрофона" :
-                        shout.Active ? "Дальний зов   ·   Всем: " + worldListeners + "   ·   " + Mathf.CeilToInt(shout.EndsAt - now) + " с" :
-                        callKey && !rules.AllowShout ? "Зов отключён сервером" :
-                        callKey && now < shout.ReadyAt ? "Следующий зов через " + Mathf.CeilToInt(shout.ReadyAt - now) + " с" + (held ? " · Рядом: " + listeners : "") :
-                        callKey && worldListeners == 0 ? "В мире нет слушателей" : callKey ? "Нажми ещё раз для зова" : noOne ? "Нет слушателей рядом" :
-                        held ? (mic.Speech.Open ? "Говоришь" : "Ожидание голоса") + "   ·   " + listeners + " рядом" + (deaf ? "   ·   Без звука" : "") : "Входящие голоса выключены";
+                    string nearby = " · " + T("Nearby") + ": " + listeners;
+                    hudText.text = muted ? T("Muted") : micFailed ? T("Signal") :
+                        shout.Active ? T("Call") + " · " + T("World") + ": " + worldListeners + " · " + Mathf.CeilToInt(shout.EndsAt - now) + " " + T("Seconds") :
+                        callKey && !rules.AllowShout ? T("Blocked") :
+                        callKey && now < shout.ReadyAt ? T("Wait") + ": " + Mathf.CeilToInt(shout.ReadyAt - now) + " " + T("Seconds") + (held ? nearby : "") :
+                        callKey && worldListeners == 0 ? T("Nobody") : callKey ? T("Again") : noOne ? T("Alone") :
+                        held ? T(mic.Speech.Open ? "Sending" : "Waiting") + nearby + (deaf ? " · " + T("Deaf") : "") : T("Deaf");
                     hudText.color = muted || micFailed ? Ember : shout.Active || callKey ? Gold : held && mic.Speech.Open ? Sage : Gold;
                 }
             }

@@ -1,0 +1,85 @@
+Mic	Mikrofon
+Sound	Dźwięk
+Players	Gracze
+Controls	Sterowanie
+Hold	Przytrzymaj
+Toggle	Przełącz
+Voice	Aktywacja głosem
+Open	Zawsze włączone
+HoldHint	Przytrzymaj klawisz podczas mówienia.
+ToggleHint	Naciśnij raz, aby mówić i ponownie, aby zatrzymać.
+VoiceHint	Kiedy gracze znajdują się w pobliżu, wysyłane są tylko dźwięki powyżej progu.
+OpenHint	Cały dźwięk jest wysyłany, gdy słuchacze znajdują się w pobliżu.
+On	Włączone
+Off	Wyłączone
+Title	Czat głosowy
+Done	Zapisz i zamknij
+Source	Urządzenie wejściowe
+Default	Domyślny mikrofon
+Gain	Wzmocnienie mikrofonu
+Level	Automatycznie dostosuj głośność mojego mikrofonu
+Threshold	Próg głosu
+Tail	Opóźnienie po przemówieniu
+Limit	Próg
+Stop	Zatrzymaj test
+Test	Mikrofon testowy
+Quiet	Zachowaj ciszę
+Calibrate	Ustaw próg na podstawie szumu pomieszczenia
+Left	Po lewej
+Front	Z przodu
+Right	Po prawej
+Back	Z tyłu
+Volume	Głosy innych graczy
+Near	Pełna głośność do
+Range	Odległość mówienia
+Buffer	Bufor audio
+Walls	Stłumienie przez ściany
+Reflections	Odbicia dźwiękowe
+Stereo	Test stereo z mikrofonem
+Speak	Powiedz kilka słów
+Room	Echa w pomieszczeniach
+Headphones	Noś słuchawki. Twój głos zmienia kierunek co 2 sekundy.
+Unmute	Wyłącz wyciszenie
+Mute	Wycisz
+Far	Daleko
+Disconnected	Rozłączony
+Call	Dalekie wołanie
+Outside	Poza zasięgiem
+Speaking	Mówienie
+Connected	Połączono
+Empty	Na tym świecie nie ma jeszcze innych graczy Steam.
+Saved	Twoje ustawienia głośności i wyciszenia są zapisywane osobno dla każdego odtwarzacza.
+Talk	Rozmawiaj
+Settings	Ustawienia głosu
+MuteMic	Wyciszenie mikrofonu
+MuteAll	Wycisz innych graczy
+Broadcast	Zadzwoń do wszystkich graczy (przytrzymaj do 10 sekund)
+Press	Naciśnij klawisz…
+Hud	Wskaźnik mikrofonu
+Markers	Pokaż znaczniki nad mówiącymi graczami
+EnableMic	Włącz mikrofon
+EnableAll	Wyłącz wyciszenie innych graczy
+Nearby	W pobliżu
+World	W tym świecie
+Error	Błąd mikrofonu. Sprawdź urządzenie wejściowe.
+Local	Test lokalny. Transmisja zablokowana.
+Server	Limit serwera
+Allowed	Jedno połączenie na minutę z przybliżonymi współrzędnymi.
+Privacy	Jedno połączenie na minutę. Udostępnia przybliżone współrzędne.
+Voices	Głosy
+Muted	Mikrofon wyciszony
+Signal	Brak sygnału mikrofonu
+Blocked	Połączenia wyłączone przez serwer
+Wait	Czas do następnego połączenia
+Nobody	Nie ma słuchaczy na tym świecie
+Again	Naciśnij ponownie, aby zadzwonić
+Alone	Brak słuchaczy w pobliżu
+Sending	Mówisz
+Waiting	Oczekiwanie na wprowadzenie głosu
+Deaf	Przychodzące głosy są wyciszone
+Conflict	Ten skrót klawiaturowy jest już używany w przypadku czatu głosowego.
+Result	Próg oparty na hałasie w pomieszczeniu
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

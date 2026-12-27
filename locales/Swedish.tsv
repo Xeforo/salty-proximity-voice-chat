@@ -1,0 +1,85 @@
+Mic	Mikrofon
+Sound	Ljud
+Players	Spelare
+Controls	Kontroller
+Hold	Håll för att prata
+Toggle	Växla
+Voice	Röstaktivering
+Open	Alltid på
+HoldHint	Håll ned tangenten medan du talar.
+ToggleHint	Tryck en gång för att prata och igen för att stoppa.
+VoiceHint	När spelare är i närheten skickas endast ljud över tröskeln.
+OpenHint	Allt ljud skickas medan lyssnarna är i närheten.
+On	Aktiverad
+Off	Inaktiverad
+Title	Röstchatt
+Done	Spara och stäng
+Source	Inmatningsenhet
+Default	Standardmikrofon
+Gain	Mikrofonförstärkning
+Level	Justera min mikrofonvolym automatiskt
+Threshold	Rösttröskel
+Tail	Fördröjning efter tal
+Limit	Tröskel
+Stop	Stoppa testet
+Test	Testa mikrofonen
+Quiet	Var tyst
+Calibrate	Ställ in tröskeln med hjälp av rumsljud
+Left	Vänster
+Front	Framför
+Right	Höger
+Back	Bakom
+Volume	Andra spelares röster
+Near	Full volym upp till
+Range	Talavstånd
+Buffer	Ljudbuffert
+Walls	Dämpning vid väggar
+Reflections	Ljudreflektioner
+Stereo	Stereotest med mikrofon
+Speak	Säg några ord
+Room	Ekon inomhus
+Headphones	Bär hörlurar. Din röst ändrar riktning varannan sekund.
+Unmute	Slå på ljudet
+Mute	Ljud av
+Far	Långt borta
+Disconnected	Frånkopplad
+Call	Världsupprop
+Outside	Utanför räckvidd
+Speaking	Talar
+Connected	Ansluten
+Empty	Det finns inga andra Steam-spelare i denna värld än.
+Saved	Dina volym- och tysta val sparas separat för varje spelare.
+Talk	Prata
+Settings	Röstinställningar
+MuteMic	Stäng av mikrofonen
+MuteAll	Stäng av andra spelare
+Broadcast	Ring alla spelare (håll i upp till 10 sekunder)
+Press	Tryck på en tangent...
+Hud	Mikrofonindikator
+Markers	Visa markörer ovanför spelare som talar
+EnableMic	Aktivera mikrofon
+EnableAll	Slå på ljudet för andra spelare
+Nearby	I närheten
+World	I den här världen
+Error	Mikrofonfel. Kontrollera inmatningsenheten.
+Local	Lokalt test. Överföring blockerad.
+Server	Servergräns
+Allowed	Ett samtal per minut med ungefärliga koordinater.
+Privacy	Ett samtal per minut. Delar ungefärliga koordinater.
+Voices	Röster
+Muted	Mikrofon avstängd
+Signal	Ingen mikrofonsignal
+Blocked	Samtal inaktiverade av servern
+Wait	Tid till nästa samtal
+Nobody	Inga lyssnare i denna värld
+Again	Tryck igen för att ringa
+Alone	Inga lyssnare i närheten
+Sending	Du talar
+Waiting	Väntar på röstinmatning
+Deaf	Inkommande röster är tysta
+Conflict	Denna kortkommando används redan för röstchatt.
+Result	Tröskel baserad på rumsljud
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

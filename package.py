@@ -6,6 +6,30 @@ import zipfile
 from pathlib import Path
 
 
+def guides(root):
+    docs = root / 'docs'
+    index = docs / 'README.md'
+    pages = re.findall(r'^- \[.+?\]\(\./([\w-]+\.md)\)$', index.read_text(encoding='utf-8'), re.M)
+    catalogs = sorted((root / 'locales').glob('*.tsv'))
+    if len(catalogs) != 36 or len(set(pages)) != len(catalogs):
+        raise ValueError('Expected 36 catalogs and guides')
+    keys = None
+    for path in catalogs:
+        rows = [line.split('\t') for line in path.read_text(encoding='utf-8').splitlines()]
+        if any(len(row) != 2 or not row[1].strip() for row in rows):
+            raise ValueError(f'Invalid translation: {path}')
+        current = {row[0] for row in rows}
+        if keys is None:
+            keys = current
+        if keys != current or len(current) != len(rows):
+            raise ValueError(f'Missing or duplicate keys: {path}')
+    for name in pages:
+        text = (docs / name).read_text(encoding='utf-8')
+        if not all(token in text for token in ('F8', 'F9', 'F10', 'MaxRadius', 'AllowShout', 'Enabled = false')):
+            raise ValueError(f'Incomplete guide: {name}')
+    return [index] + [docs / name for name in pages]
+
+
 def build():
     root = Path(__file__).resolve().parent
     dist = root / 'dist'
@@ -25,6 +49,7 @@ def build():
     for doc in ('README.md', 'CHANGELOG.md'):
         (store / doc).read_text(encoding='utf-8')
     common = {plugin / name: dist / plugin / name for name in ('SaltyProximityVoiceChat.dll', 'Concentus.dll', 'LICENSE', 'LICENSE-Concentus.txt')}
+    common.update({plugin / 'docs' / path.name: path for path in guides(root)})
     archives = {
         'SaltyProximityVoiceChat.zip': {plugin / 'README.md': root / 'README.md'},
         f'SaltyProximityVoiceChat-{version}-Thunderstore.zip': {

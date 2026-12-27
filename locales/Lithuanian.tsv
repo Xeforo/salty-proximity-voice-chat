@@ -1,0 +1,85 @@
+Mic	Mikrofonas
+Sound	Garsas
+Players	Žaidėjai
+Controls	Valdikliai
+Hold	Laikyti nuspaudus
+Toggle	Perjungti
+Voice	Balso aktyvinimas
+Open	Visada įjungta
+HoldHint	Kalbėdami laikykite klavišą.
+ToggleHint	Paspauskite vieną kartą norėdami kalbėti ir dar kartą, kad sustabdytumėte.
+VoiceHint	Kai žaidėjai yra šalia, siunčiami tik garsai, viršijantys slenkstį.
+OpenHint	Visas garsas siunčiamas, kol klausytojai yra netoliese.
+On	Įjungta
+Off	Išjungta
+Title	Balso pokalbis
+Done	Išsaugokite ir uždarykite
+Source	Įvesties įrenginys
+Default	Numatytasis mikrofonas
+Gain	Mikrofono stiprinimas
+Level	Automatiškai reguliuoti mikrofono garsumą
+Threshold	Balso slenkstis
+Tail	Vėlavimas po kalbos
+Limit	Slenkstis
+Stop	Sustabdykite testą
+Test	Bandomasis mikrofonas
+Quiet	Tylėk
+Calibrate	Nustatykite slenkstį naudodami kambario triukšmą
+Left	Kairė
+Front	Priekyje
+Right	Dešinėje
+Back	Už nugaros
+Volume	Kitų žaidėjų balsai
+Near	Visas garsumas iki
+Range	Kalbėjimo atstumas
+Buffer	Garso buferis
+Walls	Slopinimas prie sienų
+Reflections	Garso atspindžiai
+Stereo	Stereo testas su mikrofonu
+Speak	Pasakykite keletą žodžių
+Room	Vidaus aidai
+Headphones	Dėvėkite ausines. Jūsų balsas keičia kryptį kas 2 sekundes.
+Unmute	Įjungti garsą
+Mute	Nutildyti
+Far	Toli
+Disconnected	Atjungtas
+Call	Pasaulio skambutis
+Outside	Už diapazono ribų
+Speaking	Kalbėdamas
+Connected	Prisijungta
+Empty	Šiame pasaulyje dar nėra kitų Steam žaidėjų.
+Saved	Jūsų garsumo ir nutildymo pasirinkimai išsaugomi kiekvienam grotuvui atskirai.
+Talk	Kalbėtis
+Settings	Balso nustatymai
+MuteMic	Nutildyti mikrofoną
+MuteAll	Nutildyti kitus žaidėjus
+Broadcast	Skambinkite visiems žaidėjams (palaikykite iki 10 sekundžių)
+Press	Paspauskite klavišą…
+Hud	Mikrofono indikatorius
+Markers	Rodyti žymeklius virš kalbančių žaidėjų
+EnableMic	Įjungti mikrofoną
+EnableAll	Įjungti kitų žaidėjų garsą
+Nearby	Netoliese
+World	Šiame pasaulyje
+Error	Mikrofono klaida. Patikrinkite įvesties įrenginį.
+Local	Vietinis testas. Perdavimas užblokuotas.
+Server	Serverio limitas
+Allowed	Vienas skambutis per minutę su apytikslėmis koordinatėmis.
+Privacy	Vienas skambutis per minutę. Dalina apytiksles koordinates.
+Voices	Balsai
+Muted	Mikrofonas nutildytas
+Signal	Nėra mikrofono signalo
+Blocked	Serveris išjungė skambučius
+Wait	Laikas iki kito skambučio
+Nobody	Šiame pasaulyje nėra klausytojų
+Again	Norėdami paskambinti, paspauskite dar kartą
+Alone	Netoliese nėra klausytojų
+Sending	Jūs kalbate
+Waiting	Laukiama balso įvesties
+Deaf	Įeinantys balsai nutildyti
+Conflict	Šis spartusis klavišas jau naudojamas balso pokalbiams.
+Result	Slenkstis, pagrįstas patalpos triukšmu
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

@@ -1,0 +1,85 @@
+Mic	Mikrofoni
+Sound	Ääni
+Players	Pelaajat
+Controls	Säätimet
+Hold	Pidä painettuna
+Toggle	Vaihda
+Voice	Ääniaktivointi
+Open	Aina päällä
+HoldHint	Pidä näppäintä painettuna puhuessasi.
+ToggleHint	Paina kerran puhuaksesi ja uudelleen lopettaaksesi.
+VoiceHint	Kun pelaajat ovat lähellä, vain kynnyksen ylittävät äänet lähetetään.
+OpenHint	Kaikki ääni lähetetään, kun kuuntelijat ovat lähellä.
+On	Käytössä
+Off	Ei käytössä
+Title	Äänichat
+Done	Tallenna ja sulje
+Source	Syöttölaite
+Default	Oletusmikrofoni
+Gain	Mikrofonin vahvistus
+Level	Säädä mikrofonin äänenvoimakkuutta automaattisesti
+Threshold	Äänen kynnys
+Tail	Viive puheen jälkeen
+Limit	Kynnys
+Stop	Lopeta testi
+Test	Testaa mikrofonia
+Quiet	Ole hiljaa
+Calibrate	Aseta kynnys käyttämällä huoneen melua
+Left	Vasen
+Front	Edessä
+Right	Oikealla
+Back	Takana
+Volume	Muiden pelaajien äänet
+Near	Täysi äänenvoimakkuus asti
+Range	Puheetäisyys
+Buffer	Äänipuskuri
+Walls	Seinien vaimennus
+Reflections	Äänen heijastukset
+Stereo	Stereotesti mikrofonilla
+Speak	Sano muutama sana
+Room	Kaikuja sisätiloissa
+Headphones	Käytä kuulokkeita. Äänesi vaihtaa suuntaa 2 sekunnin välein.
+Unmute	Poista mykistys
+Mute	Mykistä
+Far	Kaukana
+Disconnected	Yhteys katkaistu
+Call	Maailman kutsu
+Outside	Kantaman ulkopuolella
+Speaking	Puhuminen
+Connected	Yhdistetty
+Empty	Tässä maailmassa ei ole vielä muita Steam-pelaajia.
+Saved	Äänenvoimakkuus- ja mykistysvalinnat tallennetaan erikseen jokaiselle pelaajalle.
+Talk	Puhu
+Settings	Ääniasetukset
+MuteMic	Mykistä mikrofoni
+MuteAll	Mykistä muut pelaajat
+Broadcast	Soita kaikille pelaajille (pidä painettuna enintään 10 sekuntia)
+Press	Paina näppäintä…
+Hud	Mikrofonin ilmaisin
+Markers	Näytä merkit puhuvien pelaajien yläpuolella
+EnableMic	Ota mikrofoni käyttöön
+EnableAll	Poista muiden pelaajien mykistys
+Nearby	Lähellä
+World	Tässä maailmassa
+Error	Mikrofonivirhe. Tarkista syöttölaite.
+Local	Paikallinen testi. Lähetys estetty.
+Server	Palvelimen raja
+Allowed	Yksi puhelu minuutissa ja likimääräiset koordinaatit.
+Privacy	Yksi puhelu minuutissa. Jakaa likimääräiset koordinaatit.
+Voices	Äänet
+Muted	Mikrofoni mykistetty
+Signal	Ei mikrofonisignaalia
+Blocked	Palvelin estää puhelut
+Wait	Aikaa seuraavaan puheluun
+Nobody	Ei kuulijoita tässä maailmassa
+Again	Soita painamalla uudelleen
+Alone	Ei kuulijoita lähellä
+Sending	sinä puhut
+Waiting	Odotetaan äänisyöttöä
+Deaf	Saapuvat äänet mykistetty
+Conflict	Tämä pikanäppäin on jo käytössä äänikeskusteluissa.
+Result	Kynnys perustuu huoneen meluon
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

@@ -1,0 +1,85 @@
+Mic	Microfon
+Sound	Sunetul
+Players	Jucători
+Controls	Controale
+Hold	Țineți să vorbiți
+Toggle	Comutați
+Voice	Activare vocală
+Open	Mereu pornit
+HoldHint	Țineți tasta în timp ce vorbiți.
+ToggleHint	Apăsați o dată pentru a vorbi și din nou pentru a opri.
+VoiceHint	Când jucătorii sunt în apropiere, sunt trimise doar sunetele peste prag.
+OpenHint	Toate sunetele sunt trimise în timp ce ascultătorii sunt în apropiere.
+On	Activat
+Off	Dezactivat
+Title	Chat vocal
+Done	Salvați și închideți
+Source	Dispozitiv de intrare
+Default	Microfon implicit
+Gain	Câștig microfon
+Level	Reglează automat volumul microfonului meu
+Threshold	Pragul de voce
+Tail	Întârziere după vorbire
+Limit	Prag
+Stop	Opriți testul
+Test	Testare microfon
+Quiet	Stai tăcut
+Calibrate	Setați pragul folosind zgomotul camerei
+Left	Stânga
+Front	În față
+Right	Dreapta
+Back	În spate
+Volume	Vocile altor jucători
+Near	Volum maxim până la
+Range	Distanța de vorbire
+Buffer	Buffer audio
+Walls	Înăbușirea de pereți
+Reflections	Reflexii sonore
+Stereo	Test stereo cu microfon
+Speak	Spune câteva cuvinte
+Room	Ecouri interioare
+Headphones	Purtați căști. Vocea ta își schimbă direcția la fiecare 2 secunde.
+Unmute	Activați sunetul
+Mute	Mut
+Far	Departe
+Disconnected	Deconectat
+Call	Apel mondial
+Outside	În afara razei
+Speaking	Vorbind
+Connected	Conectat
+Empty	Nu există încă alți jucători Steam în această lume.
+Saved	Opțiunile pentru volum și sunet sunt salvate separat pentru fiecare jucător.
+Talk	Vorbește
+Settings	Setări de voce
+MuteMic	Dezactivați microfonul
+MuteAll	Dezactivați sunetul altor jucători
+Broadcast	Apelați toți jucătorii (ține apăsat timp de până la 10 secunde)
+Press	Apăsați o tastă...
+Hud	Indicator de microfon
+Markers	Afișați marcajele deasupra jucătorilor care vorbesc
+EnableMic	Activați microfonul
+EnableAll	Activați sunetul celorlalți jucători
+Nearby	În apropiere
+World	În această lume
+Error	Eroare la microfon. Verificați dispozitivul de intrare.
+Local	Test local. Transmisie blocată.
+Server	Limita serverului
+Allowed	Un apel pe minut cu coordonate aproximative.
+Privacy	Un apel pe minut. Partajează coordonatele aproximative.
+Voices	Voci
+Muted	Microfonul este dezactivat
+Signal	Fără semnal de microfon
+Blocked	Apeluri dezactivate de server
+Wait	Timp până la următorul apel
+Nobody	Fără ascultători în lumea asta
+Again	Apăsați din nou pentru a apela
+Alone	Nu există ascultători în apropiere
+Sending	Tu vorbesti
+Waiting	Se așteaptă intrarea vocală
+Deaf	Vocile primite sunt dezactivate
+Conflict	Această comandă rapidă de la tastatură este deja utilizată pentru chatul vocal.
+Result	Prag bazat pe zgomotul camerei
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

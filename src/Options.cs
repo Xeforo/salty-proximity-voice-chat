@@ -116,7 +116,7 @@ namespace SaltyProximityVoiceChat
                 {
                     if (candidate == KeyCode.None || candidate == KeyCode.Escape || !Input.GetKeyDown(candidate)) continue;
                     if (Array.Exists(keys, k => k.Value == candidate && k != keys[binding]))
-                    { note = "Эта клавиша уже занята в голосовом чате"; return; }
+                    { note = T("Conflict"); return; }
                     keys[binding].Value = candidate;
                     key = talkKey.Value;
                     binding = -1; note = null;
@@ -171,7 +171,7 @@ namespace SaltyProximityVoiceChat
                 {
                     threshold = mic.Calibration.Threshold();
                     StopTest();
-                    note = "Порог по шуму комнаты: " + threshold + " дБ";
+                    note = T("Result") + ": " + threshold + " " + T("Db");
                     BuildPage();
                 }
             }

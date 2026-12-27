@@ -1,0 +1,85 @@
+Mic	Microfone
+Sound	Som
+Players	Jogadores
+Controls	Controlos
+Hold	Manter premido
+Toggle	Alternar
+Voice	Ativação por voz
+Open	Sempre ligado
+HoldHint	Segure a tecla enquanto fala.
+ToggleHint	Prima uma vez para falar e novamente para parar.
+VoiceHint	Quando os jogadores estão próximos, apenas são enviados sons acima do limite.
+OpenHint	Todo o áudio é enviado enquanto os ouvintes estão por perto.
+On	Habilitado
+Off	Desativado
+Title	Conversa por voz
+Done	Guardar e fechar
+Source	Dispositivo de entrada
+Default	Microfone padrão
+Gain	Ganho do microfone
+Level	Ajustar automaticamente o volume do meu microfone
+Threshold	Limiar de voz
+Tail	Atraso após o discurso
+Limit	Limite
+Stop	Parar teste
+Test	Microfone de teste
+Quiet	Fique em silêncio
+Calibrate	Definir limite utilizando ruído ambiente
+Left	Esquerda
+Front	Na frente
+Right	Direita
+Back	Atrás
+Volume	Vozes de outros jogadores
+Near	Volume total até
+Range	Distância de fala
+Buffer	Buffer de áudio
+Walls	Abafamento pelas paredes
+Reflections	Reflexões sonoras
+Stereo	Teste estéreo com microfone
+Speak	Diga algumas palavras
+Room	Ecos internos
+Headphones	Use auscultadores. A sua voz muda de direção a cada 2 segundos.
+Unmute	Ativar som
+Mute	Silenciar
+Far	Longe
+Disconnected	Desconectado
+Call	Chamada mundial
+Outside	Fora de alcance
+Speaking	Falando
+Connected	Conectado
+Empty	Ainda não existem outros jogadores Steam neste mundo.
+Saved	As suas opções de volume e de silêncio são guardadas separadamente para cada leitor.
+Talk	Conversar
+Settings	Definições de voz
+MuteMic	Microfone mudo
+MuteAll	Silenciar outros jogadores
+Broadcast	Chame todos os jogadores (mantenha até 10 segundos)
+Press	Pressione uma tecla…
+Hud	Indicador de microfone
+Markers	Mostrar marcadores acima dos jogadores que estão a falar
+EnableMic	Ativar microfone
+EnableAll	Ativar o som de outros jogadores
+Nearby	Perto
+World	Neste mundo
+Error	Erro no microfone. Verifique o dispositivo de entrada.
+Local	Teste local. Transmissão bloqueada.
+Server	Limite do servidor
+Allowed	Uma chamada por minuto com coordenadas aproximadas.
+Privacy	Uma chamada por minuto. Partilha coordenadas aproximadas.
+Voices	Vozes
+Muted	Microfone silenciado
+Signal	Sem sinal de microfone
+Blocked	Chamadas desativadas pelo servidor
+Wait	Tempo até à próxima chamada
+Nobody	Não há ouvintes neste mundo
+Again	Pressione novamente para ligar
+Alone	Nenhum ouvinte por perto
+Sending	Você está a falar
+Waiting	Aguarda entrada de voz
+Deaf	Vozes recebidas silenciadas
+Conflict	Este atalho de teclado já está em uso para o chat por voz.
+Result	Limite baseado no ruído da sala
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

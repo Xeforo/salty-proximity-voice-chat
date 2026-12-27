@@ -1,0 +1,85 @@
+Mic	Micro
+Sound	Son
+Players	Joueurs
+Controls	Commandes
+Hold	Maintenir
+Toggle	Basculer
+Voice	Activation vocale
+Open	Micro ouvert
+HoldHint	Tenez la touche pendant que vous parlez.
+ToggleHint	Appuyez une fois pour parler et encore une fois pour arrêter.
+VoiceHint	Lorsque des joueurs sont à proximité, seuls les sons supérieurs au seuil sont envoyés.
+OpenHint	Tout l'audio est envoyé lorsque les auditeurs sont à proximité.
+On	Activé
+Off	Désactivé
+Title	Chat vocal
+Done	Enregistrer et fermer
+Source	Périphérique d'entrée
+Default	Microphone par défaut
+Gain	Gain du microphone
+Level	Ajuster automatiquement le volume de mon microphone
+Threshold	Seuil vocal
+Tail	Retard après le discours
+Limit	Seuil
+Stop	Arrêter l'essai
+Test	Tester le micro
+Quiet	Reste silencieux
+Calibrate	Définir le seuil en utilisant le bruit de la pièce
+Left	Gauche
+Front	Devant
+Right	À droite
+Back	Derrière
+Volume	Voix des autres joueurs
+Near	Plein volume jusqu'à
+Range	Distance de parole
+Buffer	Tampon audio
+Walls	Assourdissement par les murs
+Reflections	Réflexions sonores
+Stereo	Test stéréo avec microphone
+Speak	Dis quelques mots
+Room	Échos intérieurs
+Headphones	Portez des écouteurs. Votre voix change de direction toutes les 2 secondes.
+Unmute	Activer le son
+Mute	Couper le son
+Far	Loin
+Disconnected	Déconnecté
+Call	Appel mondial
+Outside	Hors de portée
+Speaking	Parle
+Connected	Connecté
+Empty	Il n'y a pas encore d'autres joueurs Steam dans ce monde.
+Saved	Vos choix de volume et de sourdine sont enregistrés séparément pour chaque lecteur.
+Talk	Parler
+Settings	Paramètres vocaux
+MuteMic	Couper le microphone
+MuteAll	Couper le son des autres joueurs
+Broadcast	Appelez tous les joueurs (maintenez jusqu'à 10 secondes)
+Press	Appuyez sur une touche…
+Hud	Indicateur du microphone
+Markers	Afficher les marqueurs au-dessus des joueurs qui parlent
+EnableMic	Activer le microphone
+EnableAll	Réactiver le son des autres joueurs
+Nearby	À proximité
+World	Dans ce monde
+Error	Erreur de microphone. Vérifiez le périphérique d'entrée.
+Local	Essai local. Transmission bloquée.
+Server	Limite du serveur
+Allowed	Un appel par minute avec coordonnées approximatives.
+Privacy	Un appel par minute. Partage des coordonnées approximatives.
+Voices	Voix
+Muted	Microphone coupé
+Signal	Aucun signal de microphone
+Blocked	Appels désactivés par le serveur
+Wait	Temps jusqu'au prochain appel
+Nobody	Aucun auditeur dans ce monde
+Again	Appuyez à nouveau pour appeler
+Alone	Aucun auditeur à proximité
+Sending	Vous parlez
+Waiting	En attente d'une entrée vocale
+Deaf	Voix entrantes coupées
+Conflict	Ce raccourci clavier est déjà utilisé pour le chat vocal.
+Result	Seuil basé sur le bruit ambiant
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

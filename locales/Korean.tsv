@@ -1,0 +1,85 @@
+Mic	마이크
+Sound	소리
+Players	플레이어
+Controls	컨트롤
+Hold	눌러서 말하기
+Toggle	토글
+Voice	음성 활성화
+Open	항상 켜짐
+HoldHint	말하는 동안 키를 누르세요.
+ToggleHint	한 번 누르면 말을 하고 다시 누르면 중지됩니다.
+VoiceHint	플레이어가 근처에 있으면 임계값 이상의 소리만 전송됩니다.
+OpenHint	청취자가 근처에 있는 동안 모든 오디오가 전송됩니다.
+On	활성화됨
+Off	비활성화
+Title	음성채팅
+Done	저장하고 닫기
+Source	입력 장치
+Default	기본 마이크
+Gain	마이크 게인
+Level	마이크 볼륨을 자동으로 조정합니다.
+Threshold	음성 임계값
+Tail	연설 후 지연
+Limit	임계값
+Stop	테스트 중지
+Test	마이크 테스트
+Quiet	조용히 있어라
+Calibrate	실내 소음을 사용하여 임계값 설정
+Left	왼쪽
+Front	앞
+Right	오른쪽
+Back	뒤에
+Volume	다른 플레이어의 목소리
+Near	최대 음량 거리
+Range	말하는 거리
+Buffer	오디오 버퍼
+Walls	벽에 의한 소음
+Reflections	소리 반사
+Stereo	마이크를 이용한 스테레오 테스트
+Speak	몇 마디 말해보세요
+Room	실내 울림
+Headphones	헤드폰을 착용하세요. 당신의 목소리는 2초마다 방향을 바꿉니다.
+Unmute	음소거 해제
+Mute	음소거
+Far	멀리
+Disconnected	연결이 끊김
+Call	월드 콜
+Outside	범위를 벗어남
+Speaking	말하기
+Connected	연결됨
+Empty	이 세상에는 아직 다른 Steam 플레이어가 없습니다.
+Saved	볼륨 및 음소거 선택 사항은 각 플레이어마다 별도로 저장됩니다.
+Talk	토크
+Settings	음성 설정
+MuteMic	마이크 음소거
+MuteAll	다른 플레이어 음소거
+Broadcast	모든 플레이어에게 전화(최대 10초 동안 누름)
+Press	키를 누르세요…
+Hud	마이크 표시기
+Markers	말하는 플레이어 위에 마커 표시
+EnableMic	마이크 활성화
+EnableAll	다른 플레이어 음소거 해제
+Nearby	주변
+World	이 세상에서
+Error	마이크 오류입니다. 입력 장치를 확인하세요.
+Local	로컬 테스트. 전송이 차단되었습니다.
+Server	서버 한도
+Allowed	대략적인 좌표를 사용하여 분당 1회 호출합니다.
+Privacy	분당 한 번의 호출입니다. 대략적인 좌표를 공유합니다.
+Voices	목소리
+Muted	마이크가 음소거되었습니다.
+Signal	마이크 신호 없음
+Blocked	서버에 의해 호출이 비활성화되었습니다.
+Wait	다음 외침까지
+Nobody	이 세상에 듣는 사람은 없어
+Again	다시 누르면 전화가 옵니다
+Alone	근처에 청취자가 없습니다.
+Sending	당신은 말하고 있습니다
+Waiting	음성 입력을 기다리는 중
+Deaf	수신 음성이 음소거됨
+Conflict	이 키보드 단축키는 이미 음성 채팅에 사용 중입니다.
+Result	실내 소음을 기준으로 한 임계값
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

@@ -1,0 +1,85 @@
+Mic	Mikrofon
+Sound	Ton
+Players	Spieler
+Controls	Steuerung
+Hold	Gedrückt halten
+Toggle	Umschalten
+Voice	Sprachaktivierung
+Open	Immer an
+HoldHint	Halten Sie beim Sprechen die Taste gedrückt.
+ToggleHint	Drücken Sie einmal, um zu sprechen, und erneut, um zu stoppen.
+VoiceHint	Wenn Spieler in der Nähe sind, werden nur Töne über dem Schwellenwert gesendet.
+OpenHint	Alle Audiodaten werden gesendet, während Zuhörer in der Nähe sind.
+On	Aktiviert
+Off	Deaktiviert
+Title	Sprachchat
+Done	Speichern und schließen
+Source	Eingabegerät
+Default	Standardmikrofon
+Gain	Mikrofonverstärkung
+Level	Passen Sie die Lautstärke meines Mikrofons automatisch an
+Threshold	Sprachschwelle
+Tail	Verzögerung nach der Rede
+Limit	Schwelle
+Stop	Test beenden
+Test	Mikrofon testen
+Quiet	Bleib still
+Calibrate	Legen Sie den Schwellenwert mithilfe von Raumgeräuschen fest
+Left	Links
+Front	Vorne
+Right	Rechts
+Back	Hinten
+Volume	Stimmen anderer Spieler
+Near	Volle Lautstärke bis
+Range	Sprechreichweite
+Buffer	Audiopuffer
+Walls	Dämpfung durch Wände
+Reflections	Schallreflexionen
+Stereo	Stereotest mit Mikrofon
+Speak	Sagen Sie ein paar Worte
+Room	Innenechos
+Headphones	Tragen Sie Kopfhörer. Ihre Stimme ändert alle 2 Sekunden die Richtung.
+Unmute	Ton an
+Mute	Stumm
+Far	Weit weg
+Disconnected	Nicht verbunden
+Call	Weltruf
+Outside	Außerhalb der Reichweite
+Speaking	Spricht
+Connected	Verbunden
+Empty	Es gibt noch keine anderen Steam-Spieler auf dieser Welt.
+Saved	Ihre Lautstärke- und Stummschaltungseinstellungen werden für jeden Player separat gespeichert.
+Talk	Reden
+Settings	Sprachchat-Optionen
+MuteMic	Mikrofon stumm schalten
+MuteAll	Andere Spieler stumm schalten
+Broadcast	Alle Spieler anrufen (bis zu 10 Sekunden gedrückt halten)
+Press	Drücken Sie eine Taste…
+Hud	Mikrofonanzeige
+Markers	Zeigen Sie Markierungen über den sprechenden Spielern an
+EnableMic	Mikrofon aktivieren
+EnableAll	Stummschaltung anderer Spieler aufheben
+Nearby	In der Nähe
+World	In dieser Welt
+Error	Mikrofonfehler. Überprüfen Sie das Eingabegerät.
+Local	Lokaler Test. Übertragung blockiert.
+Server	Serverlimit
+Allowed	Ein Anruf pro Minute mit ungefähren Koordinaten.
+Privacy	Ein Anruf pro Minute. Gibt ungefähre Koordinaten weiter.
+Voices	Stimmen
+Muted	Mikrofon stummgeschaltet
+Signal	Kein Mikrofonsignal
+Blocked	Anrufe vom Server deaktiviert
+Wait	Nächster Ruf in
+Nobody	Keine Zuhörer auf dieser Welt
+Again	Drücken Sie erneut, um anzurufen
+Alone	Keine Zuhörer in der Nähe
+Sending	Du sprichst
+Waiting	Warten auf Spracheingabe
+Deaf	Eingehende Stimmen stummgeschaltet
+Conflict	Diese Tastenkombination wird bereits für Voice-Chat verwendet.
+Result	Schwellenwert basierend auf Raumgeräuschen
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

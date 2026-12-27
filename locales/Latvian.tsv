@@ -1,0 +1,85 @@
+Mic	Mikrofons
+Sound	Skaņa
+Players	Spēlētāji
+Controls	Vadības ierīces
+Hold	Turiet, lai runātu
+Toggle	Pārslēgt
+Voice	Balss aktivizēšana
+Open	Vienmēr ieslēgts
+HoldHint	Runāšanas laikā turiet taustiņu.
+ToggleHint	Nospiediet vienu reizi, lai runātu, un vēlreiz, lai pārtrauktu.
+VoiceHint	Kad spēlētāji atrodas tuvumā, tiek sūtītas tikai skaņas, kas pārsniedz slieksni.
+OpenHint	Viss audio tiek nosūtīts, kamēr klausītāji atrodas tuvumā.
+On	Iespējots
+Off	Atspējots
+Title	Balss tērzēšana
+Done	Saglabājiet un aizveriet
+Source	Ievades ierīce
+Default	Noklusējuma mikrofons
+Gain	Mikrofona pastiprinājums
+Level	Automātiski pielāgot mana mikrofona skaļumu
+Threshold	Balss slieksnis
+Tail	Kavēšanās pēc runas
+Limit	Slieksnis
+Stop	Pārtraukt pārbaudi
+Test	Testa mikrofonu
+Quiet	Paliec klusu
+Calibrate	Iestatiet slieksni, izmantojot telpas troksni
+Left	Pa kreisi
+Front	Priekšā
+Right	Pa labi
+Back	Aiz muguras
+Volume	Citu spēlētāju balsis
+Near	Pilns skaļums līdz
+Range	Runas attālums
+Buffer	Audio buferis
+Walls	Slāpēšana pie sienām
+Reflections	Skaņu atspulgi
+Stereo	Stereo tests ar mikrofonu
+Speak	Pasaki dažus vārdus
+Room	Iekštelpu atbalsis
+Headphones	Valkājiet austiņas. Jūsu balss maina virzienu ik pēc 2 sekundēm.
+Unmute	Ieslēgt skaņu
+Mute	Izslēgt skaņu
+Far	Tālu prom
+Disconnected	Atvienots
+Call	Pasaules zvans
+Outside	Ārpus diapazona
+Speaking	Runājot
+Connected	Savienots
+Empty	Šajā pasaulē vēl nav citu Steam spēlētāju.
+Saved	Skaļuma un klusuma izvēles tiek saglabātas katram atskaņotājam atsevišķi.
+Talk	Runājiet
+Settings	Balss iestatījumi
+MuteMic	Izslēgt mikrofonu
+MuteAll	Izslēdziet skaņu citiem spēlētājiem
+Broadcast	Zvanīt visiem spēlētājiem (turiet līdz 10 sekundēm)
+Press	Nospiediet taustiņu…
+Hud	Mikrofona indikators
+Markers	Rādīt marķierus virs spēlētājiem, kuri runā
+EnableMic	Iespējot mikrofonu
+EnableAll	Ieslēgt citu spēlētāju skaņu
+Nearby	Tuvumā
+World	Šajā pasaulē
+Error	Mikrofona kļūda. Pārbaudiet ievades ierīci.
+Local	Vietējais tests. Pārraide bloķēta.
+Server	Servera ierobežojums
+Allowed	Viens zvans minūtē ar aptuvenām koordinātām.
+Privacy	Viens zvans minūtē. Dalās aptuvenās koordinātas.
+Voices	Balsis
+Muted	Mikrofons izslēgts
+Signal	Nav mikrofona signāla
+Blocked	Serveris atspējo zvanus
+Wait	Laiks līdz nākamajam zvanam
+Nobody	Nav klausītāju šajā pasaulē
+Again	Nospiediet vēlreiz, lai piezvanītu
+Alone	Tuvumā nav neviena klausītāja
+Sending	Jūs runājat
+Waiting	Gaida balss ievadi
+Deaf	Ienākošās balsis ir izslēgtas
+Conflict	Šis īsinājumtaustiņš jau tiek izmantots balss tērzēšanai.
+Result	Slieksnis, pamatojoties uz telpas troksni
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

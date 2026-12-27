@@ -1,3 +1,9 @@
+## 0.8.0
+
+- Voice settings, HUD, stereo test, player status and server notices follow Valheim's language. Unknown languages use English.
+- Added offline guides for all 36 language options. Translations are mostly machine-assisted. Abenaki labels are experimental and the guide includes English explanations.
+- Existing settings and network protocol are unchanged.
+
 ## 0.7.1
 
 - Renamed the mod, DLL and package to SaltyProximityVoiceChat. Remove the old plugin before upgrading; existing settings and server rules remain compatible.

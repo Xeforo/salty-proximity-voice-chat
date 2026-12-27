@@ -1,0 +1,85 @@
+Mic	Mikrofon
+Sound	zvuk
+Players	Igrači
+Controls	Kontrole
+Hold	Držite za razgovor
+Toggle	Prebacivanje
+Voice	Glasovna aktivacija
+Open	Uvijek uključeno
+HoldHint	Držite tipku dok govorite.
+ToggleHint	Pritisnite jednom za razgovor i ponovo za prekid.
+VoiceHint	Kada su igrači u blizini, šalju se samo zvukovi iznad praga.
+OpenHint	Sav zvuk se šalje dok su slušatelji u blizini.
+On	Uključeno
+Off	Isključeno
+Title	Glasovni chat
+Done	Spremi i zatvori
+Source	Ulazni uređaj
+Default	Zadani mikrofon
+Gain	Dobitak mikrofona
+Level	Automatski prilagodi glasnoću mog mikrofona
+Threshold	Glasovni prag
+Tail	Odgoda nakon govora
+Limit	Prag
+Stop	Zaustavi test
+Test	Testni mikrofon
+Quiet	šuti
+Calibrate	Postavite prag pomoću sobne buke
+Left	lijevo
+Front	Ispred
+Right	Desno
+Back	Iza
+Volume	Glasovi drugih igrača
+Near	Puni volumen do
+Range	Govorna udaljenost
+Buffer	Audio međuspremnik
+Walls	Prigušivanje zidovima
+Reflections	Refleksije zvuka
+Stereo	Stereo test s mikrofonom
+Speak	Reci nekoliko riječi
+Room	Odjeci u zatvorenom prostoru
+Headphones	Nosite slušalice. Vaš glas mijenja smjer svake 2 sekunde.
+Unmute	Uključi zvuk
+Mute	Isključi zvuk
+Far	daleko
+Disconnected	Isključeno
+Call	Svjetski poziv
+Outside	Izvan dometa
+Speaking	govoreći
+Connected	Povezan
+Empty	Još nema drugih Steam igrača na ovom svijetu.
+Saved	Vaš izbor glasnoće i isključivanja zvuka sprema se zasebno za svakog igrača.
+Talk	razgovarati
+Settings	Glasovne postavke
+MuteMic	Isključi mikrofon
+MuteAll	Isključite zvuk drugih igrača
+Broadcast	Pozovite sve igrače (držite do 10 sekundi)
+Press	Pritisnite tipku...
+Hud	Indikator mikrofona
+Markers	Prikaži markere iznad igrača koji govore
+EnableMic	Uključi mikrofon
+EnableAll	Uključi zvuk drugih igrača
+Nearby	U blizini
+World	U ovom svijetu
+Error	Greška mikrofona. Provjerite ulazni uređaj.
+Local	Lokalni test. Prijenos blokiran.
+Server	Ograničenje poslužitelja
+Allowed	Jedan poziv u minuti sa približnim koordinatama.
+Privacy	Jedan poziv u minuti. Dijeli približne koordinate.
+Voices	Glasovi
+Muted	Mikrofon isključen
+Signal	Nema signala mikrofona
+Blocked	Pozive je onemogućio poslužitelj
+Wait	Vrijeme do sljedećeg poziva
+Nobody	Nema slušatelja na ovom svijetu
+Again	Pritisnite ponovo za poziv
+Alone	Nema slušatelja u blizini
+Sending	Vi govorite
+Waiting	Čeka se glasovni unos
+Deaf	Dolazni glasovi isključeni
+Conflict	Ovaj tipkovnički prečac već se koristi za glasovni chat.
+Result	Prag temeljen na sobnoj buci
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

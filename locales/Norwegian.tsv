@@ -1,0 +1,85 @@
+Mic	Mikrofon
+Sound	Lyd
+Players	Spillere
+Controls	Kontroller
+Hold	Hold for å snakke
+Toggle	Veksle
+Voice	Stemmeaktivering
+Open	Alltid på
+HoldHint	Hold nede tasten mens du snakker.
+ToggleHint	Trykk én gang for å snakke og igjen for å stoppe.
+VoiceHint	Når spillere er i nærheten, sendes kun lyder over terskelen.
+OpenHint	All lyd sendes mens lytterne er i nærheten.
+On	Aktivert
+Off	Deaktivert
+Title	Talechat
+Done	Lagre og lukk
+Source	Inndataenhet
+Default	Standard mikrofon
+Gain	Mikrofonforsterkning
+Level	Juster mikrofonvolumet automatisk
+Threshold	Stemmeterskel
+Tail	Forsinkelse etter tale
+Limit	Terskel
+Stop	Stopp testen
+Test	Test mikrofon
+Quiet	Forbli stille
+Calibrate	Still inn terskel ved hjelp av romstøy
+Left	venstre
+Front	Foran
+Right	Høyre
+Back	Bak
+Volume	Andre spilleres stemmer
+Near	Fullt volum opp til
+Range	Taleavstand
+Buffer	Lydbuffer
+Walls	Demping ved vegger
+Reflections	Lydrefleksjoner
+Stereo	Stereo test med mikrofon
+Speak	Si noen ord
+Room	Innendørs ekko
+Headphones	Bruk hodetelefoner. Stemmen din endrer retning hvert 2. sekund.
+Unmute	Slå på lyden
+Mute	Demp
+Far	Langt unna
+Disconnected	Koblet fra
+Call	Verdensanrop
+Outside	Utenfor rekkevidde
+Speaking	Snakker
+Connected	Tilkoblet
+Empty	Det er ingen andre Steam-spillere i denne verden ennå.
+Saved	Volum- og demp-valgene dine lagres separat for hver spiller.
+Talk	Snakk
+Settings	Stemmeinnstillinger
+MuteMic	Demp mikrofonen
+MuteAll	Demp andre spillere
+Broadcast	Ring alle spillere (hold i opptil 10 sekunder)
+Press	Trykk på en tast...
+Hud	Mikrofonindikator
+Markers	Vis markører over spillere som snakker
+EnableMic	Aktiver mikrofon
+EnableAll	Slå på lyden for andre spillere
+Nearby	I nærheten
+World	I denne verden
+Error	Mikrofonfeil. Sjekk inndataenheten.
+Local	Lokal test. Sending blokkert.
+Server	Servergrense
+Allowed	Ett anrop per minutt med omtrentlige koordinater.
+Privacy	En samtale per minutt. Deler omtrentlige koordinater.
+Voices	Stemmer
+Muted	Mikrofonen er dempet
+Signal	Ingen mikrofonsignal
+Blocked	Samtaler deaktivert av server
+Wait	Tid til neste samtale
+Nobody	Ingen lyttere i denne verden
+Again	Trykk igjen for å ringe
+Alone	Ingen lyttere i nærheten
+Sending	Du snakker
+Waiting	Venter på taleinndata
+Deaf	Innkommende stemmer er dempet
+Conflict	Denne hurtigtasten er allerede i bruk for talechat.
+Result	Terskel basert på romstøy
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

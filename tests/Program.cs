@@ -6,6 +6,20 @@ using Concentus.Structs;
 using Concentus.Enums;
 using SaltyProximityVoiceChat;
 
+var language = new VoiceLanguage();
+var resources = typeof(VoiceLanguage).Assembly.GetManifestResourceNames().Where(n => n.StartsWith("voice.")).ToArray();
+if (resources.Length != 36) throw new Exception("Missing languages");
+foreach (string resource in resources)
+{
+    var name = resource.Substring(6);
+    language.Select(name);
+    if (language.Select(name) || language["Left"] == language["Right"]) throw new Exception(name);
+}
+language.Select("Russian");
+if (language["Title"] != "Голосовой чат") throw new Exception("Russian");
+language.Select("Unknown");
+if (language["Title"] != "Voice chat") throw new Exception("English fallback");
+Console.WriteLine("OK: 36 embedded languages, switching and fallback");
 ServerTests.Run();
 var encoder = OpusEncoder.Create(24000, 1, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);
 encoder.Bitrate = 40000;

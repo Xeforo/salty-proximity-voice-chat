@@ -1,0 +1,85 @@
+Mic	Microfono
+Sound	Suono
+Players	Giocatori
+Controls	Controlli
+Hold	Tieni premuto
+Toggle	Attiva/disattiva
+Voice	Attivazione vocale
+Open	Sempre attivo
+HoldHint	Tieni la chiave mentre parli.
+ToggleHint	Premi una volta per parlare e un'altra volta per interrompere.
+VoiceHint	Quando i giocatori si trovano nelle vicinanze, vengono inviati solo i suoni superiori alla soglia.
+OpenHint	Tutto l'audio viene inviato mentre gli ascoltatori si trovano nelle vicinanze.
+On	Abilitato
+Off	Disabilitato
+Title	Chat vocale
+Done	Salva e chiudi
+Source	Dispositivo di input
+Default	Microfono predefinito
+Gain	Guadagno del microfono
+Level	Regola automaticamente il volume del microfono
+Threshold	Soglia vocale
+Tail	Ritardo dopo il discorso
+Limit	Soglia
+Stop	Interrompi la prova
+Test	Prova il microfono
+Quiet	Resta in silenzio
+Calibrate	Imposta la soglia utilizzando il rumore della stanza
+Left	A sinistra
+Front	Di fronte
+Right	A destra
+Back	Dietro
+Volume	Le voci degli altri giocatori
+Near	Tutto volume fino a
+Range	Distanza parlante
+Buffer	Buffer audio
+Walls	Smorzamento da parte dei muri
+Reflections	Riflessioni sonore
+Stereo	Prova stereo con microfono
+Speak	Di' qualche parola
+Room	Echi interni
+Headphones	Indossa le cuffie. La tua voce cambia direzione ogni 2 secondi.
+Unmute	Riattiva
+Mute	Silenzia
+Far	Lontano
+Disconnected	Disconnesso
+Call	Chiamata mondiale
+Outside	Fuori portata
+Speaking	Parlando
+Connected	Connesso
+Empty	Non ci sono ancora altri giocatori Steam in questo mondo.
+Saved	Le scelte di volume e disattivazione dell'audio vengono salvate separatamente per ciascun lettore.
+Talk	Parla
+Settings	Impostazioni vocali
+MuteMic	Microfono muto
+MuteAll	Disattiva l'audio degli altri giocatori
+Broadcast	Chiama tutti i giocatori (tieni premuto fino a 10 secondi)
+Press	Premi un tasto...
+Hud	Indicatore del microfono
+Markers	Mostra gli indicatori sopra i giocatori che stanno parlando
+EnableMic	Abilita microfono
+EnableAll	Riattiva l'audio degli altri giocatori
+Nearby	Nelle vicinanze
+World	In questo mondo
+Error	Errore del microfono. Controllare il dispositivo di input.
+Local	Prova locale. Trasmissione bloccata.
+Server	Limite del server
+Allowed	Una chiamata al minuto con coordinate approssimative.
+Privacy	Una chiamata al minuto. Condivide coordinate approssimative.
+Voices	Voci
+Muted	Microfono disattivato
+Signal	Nessun segnale dal microfono
+Blocked	Chiamate disabilitate dal server
+Wait	Tempo fino alla prossima chiamata
+Nobody	Nessun ascoltatore in questo mondo
+Again	Premere di nuovo per chiamare
+Alone	Nessun ascoltatore nelle vicinanze
+Sending	Stai parlando
+Waiting	In attesa dell'input vocale
+Deaf	Le voci in arrivo sono disattivate
+Conflict	Questa scorciatoia da tastiera è già in uso per la chat vocale.
+Result	Soglia basata sul rumore ambientale
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s

@@ -1,0 +1,85 @@
+Mic	Microphone
+Sound	Sound
+Players	Players
+Controls	Controls
+Hold	Push to talk
+Toggle	Toggle
+Voice	Voice activation
+Open	Open mic
+HoldHint	Hold the key while speaking.
+ToggleHint	Press once to talk and again to stop.
+VoiceHint	When players are nearby, audio is sent above the threshold.
+OpenHint	All audio is sent while listeners are nearby.
+On	Enabled
+Off	Disabled
+Title	Voice chat
+Done	Done
+Source	Input device
+Default	Default microphone
+Gain	Microphone gain
+Level	Balance my voice volume automatically
+Threshold	Voice threshold
+Tail	Delay after speech
+Limit	Threshold
+Stop	Stop test
+Test	Test microphone
+Quiet	Stay silent
+Calibrate	Set threshold using room noise
+Left	Left
+Front	In front
+Right	Right
+Back	Behind
+Volume	Other players' voices
+Near	Full volume up to
+Range	Voice range
+Buffer	Audio buffer
+Walls	Muffling by walls
+Reflections	Sound reflections
+Stereo	Stereo test with microphone
+Speak	Say a few words
+Room	Indoor echoes
+Headphones	Wear headphones. Your voice changes direction every 2 seconds.
+Unmute	Unmute
+Mute	Mute
+Far	Far away
+Disconnected	Disconnected
+Call	World call
+Outside	Out of range
+Speaking	Speaking
+Connected	Connected
+Empty	There are no other Steam players in this world yet.
+Saved	Volume and mute settings are saved for each player.
+Talk	Talk
+Settings	Voice settings
+MuteMic	Mute microphone
+MuteAll	Mute incoming voices
+Broadcast	Call everyone: hold for up to 10 seconds
+Press	Press a key…
+Hud	Microphone indicator
+Markers	Markers above speakers
+EnableMic	Enable microphone
+EnableAll	Enable incoming voices
+Nearby	Nearby
+World	In this world
+Error	Microphone error. Check the input device.
+Local	Local test. Transmission blocked.
+Server	Server limit
+Allowed	Once a minute, with coordinates
+Privacy	One call per minute. Shares approximate coordinates.
+Voices	Voices
+Muted	Microphone muted
+Signal	No microphone signal
+Blocked	Calls disabled by server
+Wait	Next call in
+Nobody	No listeners in this world
+Again	Press again to call
+Alone	No listeners nearby
+Sending	You are speaking
+Waiting	Waiting for speech
+Deaf	Incoming voices muted
+Conflict	This key is already assigned in voice chat.
+Result	Threshold based on room noise
+Db	dB
+Ms	ms
+Meters	m
+Seconds	s
