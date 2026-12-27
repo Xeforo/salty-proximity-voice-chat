@@ -1,14 +1,14 @@
 Mic	Mikrofon
 Sound	Zvuk
 Players	Hráči
-Controls	Ovládací prvky
+Controls	Ovládání
 Hold	Podržet
 Toggle	Přepnout
 Voice	Hlasová aktivace
 Open	Vždy zapnuto
 HoldHint	Při mluvení podržte klávesu.
 ToggleHint	Stiskněte jednou pro hovor a znovu pro zastavení.
-VoiceHint	Když jsou hráči poblíž, vysílají se pouze zvuky nad prahem.
+VoiceHint	Vysílání začne při dosažení prahu, pokud jsou poblíž posluchači.
 OpenHint	Veškerý zvuk se odesílá, když jsou posluchači poblíž.
 On	Povoleno
 Off	Zakázáno
@@ -17,45 +17,45 @@ Done	Uložit a zavřít
 Source	Vstupní zařízení
 Default	Výchozí mikrofon
 Gain	Zisk mikrofonu
-Level	Automaticky upravit hlasitost mikrofonu
+Level	Automatické vyrovnání hlasitosti
 Threshold	Hlasový práh
-Tail	Zpoždění po projevu
+Tail	Doběh po domluvení
 Limit	Práh
 Stop	Zastavit test
-Test	Test mikrofonu
+Test	Vyzkoušet mikrofon
 Quiet	Zůstaňte zticha
-Calibrate	Nastavte práh pomocí hluku v místnosti
+Calibrate	Kalibrovat práh
 Left	Vlevo
 Front	Vpředu
 Right	Vpravo
-Back	vzadu
+Back	Vzadu
 Volume	Hlasy ostatních hráčů
 Near	Plná hlasitost až
-Range	Mluvící vzdálenost
+Range	Dosah hlasu
 Buffer	Audio buffer
 Walls	Tlumení stěnami
 Reflections	Odrazy zvuku
 Stereo	Stereo test s mikrofonem
-Speak	Řekněte pár slov
+Speak	Mluvte dál
 Room	Vnitřní ozvěny
 Headphones	Používejte sluchátka. Váš hlas mění směr každé 2 sekundy.
 Unmute	Zapnout zvuk
 Mute	Ztlumit
-Far	Daleko
-Disconnected	Odpojeno
-Call	Světové volání
+Far	Neznámá vzdálenost
+Disconnected	Bez hlasového spojení
+Call	Volání do celého světa
 Outside	Mimo dosah
-Speaking	Mluvit
+Speaking	Mluví
 Connected	Připojeno
 Empty	V tomto světě zatím nejsou žádní další hráči Steam.
-Saved	Vaše volby hlasitosti a ztlumení jsou uloženy samostatně pro každého hráče.
-Talk	Mluvte
+Saved	Hlasitost a ztlumení se ukládají pro každého hráče.
+Talk	Mluvit / přepnout
 Settings	Nastavení hlasu
 MuteMic	Ztlumit mikrofon
 MuteAll	Ztlumit ostatní hráče
-Broadcast	Zavolejte všem hráčům (podržte až 10 sekund)
+Broadcast	Pro volání držte klávesu až 10 sekund.
 Press	Stiskněte klávesu…
-Hud	Indikátor mikrofonu
+Hud	Indikátor hlasového chatu
 Markers	Ukažte značky nad hráči, kteří mluví
 EnableMic	Povolit mikrofon
 EnableAll	Zapnout zvuk ostatních hráčů
@@ -64,22 +64,29 @@ World	V tomto světě
 Error	Chyba mikrofonu. Zkontrolujte vstupní zařízení.
 Local	Místní test. Přenos zablokován.
 Server	Limit serveru
-Allowed	Jeden hovor za minutu s přibližnými souřadnicemi.
-Privacy	Jeden hovor za minutu. Sdílí přibližné souřadnice.
+Privacy	Jedno volání za minutu. Přibližné souřadnice se odešlou, i když je poloha na mapě skrytá.
 Voices	Hlasy
 Muted	Mikrofon ztlumen
 Signal	Žádný signál mikrofonu
 Blocked	Serverem zakázána volání
-Wait	Čas do dalšího hovoru
+Wait	Do dalšího volání: {0}
 Nobody	Žádní posluchači na tomto světě
-Again	Opětovným stisknutím zavoláte
+Again	Uvolněte klávesu a stiskněte ji znovu
 Alone	V okolí nejsou žádní posluchači
-Sending	ty mluvíš
+Sending	Vysíláte
 Waiting	Čekání na hlasový vstup
 Deaf	Příchozí hlasy ztlumeny
 Conflict	Tato klávesová zkratka se již používá pro hlasový chat.
-Result	Prahová hodnota založená na hluku v místnosti
-Db	dB
+Result	Prahová hodnota založená na hluku v místnosti: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Vstup
+Transmission	Vysílání
+Tests	Zkoušky
+Playback	Přehrávání
+Acoustics	Akustika
+Advanced	Pokročilé
+Bindings	Klávesy
+Display	Zobrazení

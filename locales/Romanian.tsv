@@ -1,14 +1,14 @@
 Mic	Microfon
-Sound	Sunetul
+Sound	Setări audio
 Players	Jucători
-Controls	Controale
-Hold	Țineți să vorbiți
+Controls	Setări control
+Hold	Ține apăsat
 Toggle	Comutați
 Voice	Activare vocală
 Open	Mereu pornit
 HoldHint	Țineți tasta în timp ce vorbiți.
 ToggleHint	Apăsați o dată pentru a vorbi și din nou pentru a opri.
-VoiceHint	Când jucătorii sunt în apropiere, sunt trimise doar sunetele peste prag.
+VoiceHint	Dacă sunt ascultători în apropiere, transmisia începe când sunetul atinge pragul.
 OpenHint	Toate sunetele sunt trimise în timp ce ascultătorii sunt în apropiere.
 On	Activat
 Off	Dezactivat
@@ -16,15 +16,15 @@ Title	Chat vocal
 Done	Salvați și închideți
 Source	Dispozitiv de intrare
 Default	Microfon implicit
-Gain	Câștig microfon
-Level	Reglează automat volumul microfonului meu
+Gain	Amplificarea microfonului
+Level	Nivel automat al microfonului
 Threshold	Pragul de voce
-Tail	Întârziere după vorbire
+Tail	Durată după vorbire
 Limit	Prag
 Stop	Opriți testul
-Test	Testare microfon
-Quiet	Stai tăcut
-Calibrate	Setați pragul folosind zgomotul camerei
+Test	Testează microfonul
+Quiet	Păstrează liniștea
+Calibrate	Calibrează pragul
 Left	Stânga
 Front	În față
 Right	Dreapta
@@ -33,29 +33,29 @@ Volume	Vocile altor jucători
 Near	Volum maxim până la
 Range	Distanța de vorbire
 Buffer	Buffer audio
-Walls	Înăbușirea de pereți
+Walls	Atenuare prin pereți
 Reflections	Reflexii sonore
 Stereo	Test stereo cu microfon
-Speak	Spune câteva cuvinte
+Speak	Continuă să vorbești
 Room	Ecouri interioare
 Headphones	Purtați căști. Vocea ta își schimbă direcția la fiecare 2 secunde.
 Unmute	Activați sunetul
-Mute	Mut
-Far	Departe
-Disconnected	Deconectat
-Call	Apel mondial
+Mute	Dezactivează vocea
+Far	Distanță necunoscută
+Disconnected	Fără conexiune vocală
+Call	Chemare în toată lumea
 Outside	În afara razei
 Speaking	Vorbind
 Connected	Conectat
 Empty	Nu există încă alți jucători Steam în această lume.
-Saved	Opțiunile pentru volum și sunet sunt salvate separat pentru fiecare jucător.
+Saved	Volumul și dezactivarea vocii se salvează pentru fiecare jucător.
 Talk	Vorbește
 Settings	Setări de voce
 MuteMic	Dezactivați microfonul
 MuteAll	Dezactivați sunetul altor jucători
-Broadcast	Apelați toți jucătorii (ține apăsat timp de până la 10 secunde)
+Broadcast	Ține apăsată tasta până la 10 secunde.
 Press	Apăsați o tastă...
-Hud	Indicator de microfon
+Hud	Indicator de chat vocal
 Markers	Afișați marcajele deasupra jucătorilor care vorbesc
 EnableMic	Activați microfonul
 EnableAll	Activați sunetul celorlalți jucători
@@ -64,22 +64,29 @@ World	În această lume
 Error	Eroare la microfon. Verificați dispozitivul de intrare.
 Local	Test local. Transmisie blocată.
 Server	Limita serverului
-Allowed	Un apel pe minut cu coordonate aproximative.
-Privacy	Un apel pe minut. Partajează coordonatele aproximative.
+Privacy	O chemare pe minut. Coordonatele aproximative sunt trimise chiar dacă poziția e ascunsă pe hartă.
 Voices	Voci
 Muted	Microfonul este dezactivat
 Signal	Fără semnal de microfon
 Blocked	Apeluri dezactivate de server
-Wait	Timp până la următorul apel
+Wait	Până la următoarea chemare: {0}
 Nobody	Fără ascultători în lumea asta
-Again	Apăsați din nou pentru a apela
+Again	Eliberați tasta, apoi apăsați-o din nou
 Alone	Nu există ascultători în apropiere
-Sending	Tu vorbesti
-Waiting	Se așteaptă intrarea vocală
+Sending	Se transmite sunet
+Waiting	Se așteaptă un semnal audio
 Deaf	Vocile primite sunt dezactivate
 Conflict	Această comandă rapidă de la tastatură este deja utilizată pentru chatul vocal.
-Result	Prag bazat pe zgomotul camerei
-Db	dB
+Result	Prag bazat pe zgomotul camerei: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Intrare
+Transmission	Transmisie
+Tests	Teste
+Playback	Redare
+Acoustics	Acustică
+Advanced	Avansat
+Bindings	Taste
+Display	Afișare

@@ -1,8 +1,8 @@
 # SaltyProximityVoiceChat · Languages / Языки
 
-F8 · Valheim → Settings → Language · [GitHub](https://github.com/Xeforo/salty-proximity-voice-chat)
+Open the mod settings with **F8** in a world. Change the language in Valheim’s own **Settings → Language**. / Откройте настройки мода клавишей **F8** в мире. Язык меняется в настройках Valheim.
 
-Translations are drafts, mostly machine-assisted. Abenaki uses short experimental labels and a bilingual guide. [Western Abenaki dictionary](https://mfw.us/blog/wp-content/uploads/2021/04/0320Dictionary.pdf). Corrections are welcome.
+Most translations are machine-assisted and have not been reviewed by native speakers. Western Abenaki uses experimental labels; the guide gives English explanations. [Western Abenaki dictionary](https://mfw.us/blog/wp-content/uploads/2021/04/0320Dictionary.pdf) · [Project on GitHub](https://github.com/Xeforo/salty-proximity-voice-chat).
 
 - [English](./en.md)
 - [Svenska](./sv.md)

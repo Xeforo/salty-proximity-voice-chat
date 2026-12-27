@@ -6,7 +6,7 @@
 
 Installieren Sie den Mod auf dem Computer jedes Spielers. Verwenden Sie die Steam-Version von Valheim mit deaktiviertem Crossplay. Spieler ohne Mod können beitreten, aber keinen Voice-Chat nutzen.
 
-Schließe das Spiel. Installiere BepInExPack Valheim und diesen Mod mit r2modman. Extrahieren Sie für die manuelle Installation das folgende Archiv in Ihren Spiel- oder Profilordner: `SaltyProximityVoiceChat.zip`
+Schließen Sie das Spiel. Installieren Sie BepInExPack Valheim und den Mod in r2modman. Lokale `*-Thunderstore.zip`-Pakete importieren Sie über **Settings → Import local mod**. Starten Sie über **Start modded**. Bei manueller Installation erst BepInEx installieren und anschließend `SaltyProximityVoiceChat.zip` im Spiel- oder Profilordner entpacken.
 
 Entfernen Sie beim Upgrade zuerst das alte Plugin. Behalten Sie Ihre Konfigurationsdatei: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -18,36 +18,36 @@ Entfernen Sie beim Upgrade zuerst das alte Plugin. Behalten Sie Ihre Konfigurati
 - **F9** — Mikrofon stumm schalten
 - **F10** — Andere Spieler stumm schalten
 - **V** — Reden
-- **B** — Alle Spieler anrufen (bis zu 10 Sekunden gedrückt halten)
+- **B** — Weltruf · Für einen Weltruf bis zu 10 Sekunden gedrückt halten.
 
-Drücken Sie die aktuelle Taste auf der Registerkarte „Steuerelemente“ und dann eine neue Taste, um die Bindung zu ändern. Speichern Sie Ihre Änderungen mit der Schaltfläche unten rechts.
+Drücken Sie F8 in der Spielwelt. Scrollen Sie innerhalb des Reiters, um alle Einstellungen zu sehen. Klicken Sie unter „Steuerung → Tastenbelegung“ auf die aktuelle Belegung und drücken Sie die neue Taste. Wählen Sie „Speichern und schließen“.
 
 ## Mikrofonmodi
 
 - **Gedrückt halten** — Halten Sie beim Sprechen die Taste gedrückt.
 - **Umschalten** — Drücken Sie einmal, um zu sprechen, und erneut, um zu stoppen.
-- **Sprachaktivierung** — Wenn Spieler in der Nähe sind, werden nur Töne über dem Schwellenwert gesendet.
+- **Sprachaktivierung** — Sind Zuhörer in Reichweite, beginnt die Übertragung beim Erreichen der Schwelle.
 - **Immer an** — Alle Audiodaten werden gesendet, während Zuhörer in der Nähe sind.
 
-Wählen Sie mit den Pfeilen Ihr Eingabegerät aus. Testen Sie Ihr Mikrofon mit Kopfhörern und passen Sie die Verstärkung an. Der Test verwendet Ihr Mikrofon auch im stummgeschalteten Zustand, der Ton bleibt jedoch auf Ihrem Computer.
+**Mikrofon → Eingabe / Tests** · Wählen Sie mit den Pfeilen Ihr Eingabegerät aus. Testen Sie Ihr Mikrofon mit Kopfhörern und passen Sie die Verstärkung an. Der Test verwendet Ihr Mikrofon auch im stummgeschalteten Zustand, der Ton bleibt jedoch auf Ihrem Computer.
 
-Die automatische Lautstärkeanpassung sorgt für leiseres Sprechen und begrenzt Lautstärkespitzen. Reduzieren Sie die Verstärkung, wenn die Hintergrundgeräusche zu laut sind.
+Die automatische Lautstärkeanpassung verstärkt leise Sprache und begrenzt Lautstärkespitzen. Reduzieren Sie die Verstärkung, wenn die Hintergrundgeräusche zu laut sind.
 
-**Legen Sie den Schwellenwert mithilfe von Raumgeräuschen fest** · Starten Sie zur Sprachaktivierung die Kalibrierung und bleiben Sie 2,5 Sekunden lang stumm. Passen Sie bei Bedarf den Schwellenwert und die Verzögerung nach dem Sprechen an.
+**Schwelle kalibrieren** · Starten Sie zur Sprachaktivierung die Kalibrierung und bleiben Sie 2,5 Sekunden lang stumm. Passen Sie bei Bedarf den Schwellenwert und die Verzögerung nach dem Sprechen an.
 
 ## Ton und Spieler
 
 Es gilt der kürzere der beiden Stimmbereiche. Stimmen verblassen mit zunehmender Entfernung. Drehen Sie die Kamera, um die Hörrichtung zu ändern. Wände, Wasser und Räume beeinflussen den Klang.
 
-**Stereotest mit Mikrofon** · Verwenden Sie Stereokopfhörer. Sprechen Sie während des Stereotests kontinuierlich. Die Richtung ändert sich alle zwei Sekunden.
+**Audio → Tests → Stereotest mit Mikrofon** · Verwenden Sie Stereokopfhörer. Sprechen Sie während des Stereotests kontinuierlich. Die Richtung ändert sich alle zwei Sekunden.
 
-Erhöhen Sie die Eingangslautstärke um bis zu 300 % oder passen Sie jeden Player separat bis zu 200 % an. Wenn der Ton unterbrochen wird, versuchen Sie, den Puffer von 30 auf 50 Millisekunden zu erhöhen.
+**Audio / Spieler** · Erhöhen Sie die Eingangslautstärke um bis zu 300 % oder passen Sie jeden Player separat bis zu 200 % an. Wenn der Ton unterbrochen wird, versuchen Sie, den Puffer von 30 auf 50 Millisekunden zu erhöhen.
 
 Treten Sie in die gleiche Welt ein, stellen Sie sich ein paar Meter voneinander entfernt und warten Sie, bis Steam eine Verbindung herstellt. Sprechen Sie abwechselnd. Das Öffnen des Menüs, das Eingeben von Text im Chat oder der Wechsel in ein anderes Fenster stoppt die Übertragung.
 
 ## Anrufe und Privatsphäre
 
-Halten Sie die Anruftaste gedrückt, um bis zu 10 Sekunden lang mit allen verbundenen Mod-Benutzern zu sprechen. Zum Stoppen loslassen. Warten Sie 60 Sekunden nach Beginn des Anrufs, bevor Sie erneut drücken.
+**Weltruf** · Halten Sie die Anruftaste gedrückt, um bis zu 10 Sekunden lang mit allen verbundenen Mod-Benutzern zu sprechen. Zum Stoppen loslassen. Warten Sie 60 Sekunden nach Beginn des Anrufs, bevor Sie erneut drücken.
 
 Anrufe teilen Ihre ungefähren Koordinaten in Schritten von 8 Metern mit, auch wenn Ihre Position auf der Karte verborgen ist. Normale Sprachpakete enthalten keine Koordinaten. Auch das Stummschalten des Mikrofons blockiert Anrufe.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Der Server kann die Reichweite auf 3 bis 60 Meter begrenzen. Die folgende Einstellung deaktiviert Anrufe für alle: `AllowShout = false`
+`MaxRadius` setzt eine Obergrenze von 3–60 m für normale Gespräche. `AllowShout = false` deaktiviert das Senden und Empfangen von Weltrufen bei kompatiblen Clients.
 
 Kompatible Clients wenden diese Regeln an, ohne ihre gespeicherten Einstellungen zu ändern. Ältere oder geänderte Clients können sie ignorieren. Serverregeln wurden nur mit simulierten Verbindungen getestet.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Die ersten drei Meter sind auf voller Lautstärke. Es gilt die vom Spieler oder Server gewählte kürzere Reichweite. In dieser Entfernung verstummt das Geräusch.
+Standardmäßig wird der Ton auf den ersten 3 m nicht durch Entfernung gedämpft. Es gilt die kleinste Reichweite aus den Einstellungen beider Spieler und dem Serverlimit. An dieser Grenze verstummt die Stimme.
 
-Die Mikrofonverstärkung beträgt standardmäßig 400 %. Die automatische Nivellierung erfolgt vor der Kodierung und gilt auch für Aufrufe. Das Messgerät und die Kalibrierung verwenden den Füllstand vor der automatischen Korrektur.
+Die Mikrofonverstärkung beträgt standardmäßig 400 %. Die automatische Nivellierung erfolgt vor der Kodierung und gilt auch für Aufrufe. Das Messgerät und die Kalibrierung verwenden den Pegel vor der automatischen Korrektur.
 
-Der Tonpuffer kann in 10er-Schritten von 10 bis 80 Millisekunden eingestellt werden. Änderungen werden wirksam, wenn nach einer Pause von mehr als einer Sekunde die nächste Audioquelle startet.
+Der Audiopuffer lässt sich in 10-ms-Schritten von 10 bis 80 ms einstellen. Neue Werte gelten für neu angelegte Sprachquellen. Eine Quelle für normale Gespräche wird nach einer Sekunde ohne Pakete entfernt.
 
-Stein blockiert mehr Schall als Holz. Reduzieren Sie die Wanddämpfung, um Stimmen klarer zu hören. Bei Null ist die Hinderniserkennung deaktiviert. Eine solide Barriere verdeckt die Markierung über dem Lautsprecher.
+Stein dämpft Stimmen stärker als Holz. Verringern Sie die Dämpfung durch Wände für bessere Verständlichkeit. Bei 0 % werden Hindernisse nicht geprüft. Ein massives Hindernis verdeckt die Markierung über dem sprechenden Spieler.
 
 Reflexionen sind in Innenräumen und unter der Erde am stärksten. Wenn Sie die Reflexionen auf Null setzen, wird das separate Echo für Anrufe nicht deaktiviert. Unter Wasser werden hohe Frequenzen gedämpft.
 

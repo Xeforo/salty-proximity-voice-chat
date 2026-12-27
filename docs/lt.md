@@ -6,7 +6,7 @@
 
 Įdiekite modą kiekvieno žaidėjo kompiuteryje. Naudokite „Steam“ „Valheim“ versiją išjungę kryžminį žaidimą. Žaidėjai be modifikacijos gali prisijungti, bet negali naudotis balso pokalbiais.
 
-Uždarykite žaidimą. Įdiekite BepInExPack Valheim ir šį modą su r2modman. Norėdami įdiegti rankiniu būdu, ištraukite šį archyvą į savo žaidimo arba profilio aplanką: `SaltyProximityVoiceChat.zip`
+Uždarykite žaidimą. Per r2modman įdiekite BepInExPack Valheim ir modą. Vietinį `*-Thunderstore.zip` įkelkite per **Settings → Import local mod** ir paleiskite žaidimą per **Start modded**. Diegdami rankiniu būdu, pirmiausia įdiekite BepInEx, tada išskleiskite `SaltyProximityVoiceChat.zip` žaidimo arba profilio pagrindiniame aplanke.
 
 Atnaujindami pirmiausia pašalinkite seną papildinį. Išsaugokite konfigūracijos failą: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -18,36 +18,36 @@ Atnaujindami pirmiausia pašalinkite seną papildinį. Išsaugokite konfigūraci
 - **F9** — Nutildyti mikrofoną
 - **F10** — Nutildyti kitus žaidėjus
 - **V** — Kalbėtis
-- **B** — Skambinkite visiems žaidėjams (palaikykite iki 10 sekundžių)
+- **B** — Šauksmas visam pasauliui · Šaukdami laikykite klavišą iki 10 sekundžių.
 
-Paspauskite dabartinį klavišą valdiklių skirtuke, tada paspauskite naują klavišą, kad pakeistumėte susiejimą. Išsaugokite pakeitimus naudodami mygtuką apačioje dešinėje.
+Žaidimo pasaulyje paspauskite F8. Norėdami matyti visas nuostatas, slinkite kortelės turinį. Skiltyje „Valdymas → Klavišų priskyrimas“ spustelėkite esamą priskyrimą, tada paspauskite naują klavišą. Pasirinkite „Išsaugokite ir uždarykite“.
 
 ## Mikrofono režimai
 
 - **Laikyti nuspaudus** — Kalbėdami laikykite klavišą.
 - **Perjungti** — Paspauskite vieną kartą norėdami kalbėti ir dar kartą, kad sustabdytumėte.
-- **Balso aktyvinimas** — Kai žaidėjai yra šalia, siunčiami tik garsai, viršijantys slenkstį.
+- **Balso aktyvinimas** — Jei netoliese yra klausytojų, garsas pradedamas siųsti pasiekus slenkstį.
 - **Visada įjungta** — Visas garsas siunčiamas, kol klausytojai yra netoliese.
 
-Rodyklėmis pasirinkite įvesties įrenginį. Išbandykite savo mikrofoną su ausinėmis ir sureguliuokite stiprinimą. Bandymas naudoja jūsų mikrofoną, net kai jis nutildytas, tačiau garsas lieka jūsų kompiuteryje.
+**Mikrofonas → Įvestis / Bandymai** · Rodyklėmis pasirinkite įvesties įrenginį. Išbandykite savo mikrofoną su ausinėmis ir sureguliuokite stiprinimą. Bandymas naudoja jūsų mikrofoną, net kai jis nutildytas, tačiau garsas lieka jūsų kompiuteryje.
 
-Automatinis garsumo reguliavimas sustiprina tylų kalbą ir apriboja piko garsus. Sumažinkite stiprinimą, jei foninis triukšmas per stiprus.
+Automatinis garsumo reguliavimas sustiprina tylią kalbą ir apriboja garsumo šuolius. Sumažinkite stiprinimą, jei foninis triukšmas per stiprus.
 
-**Nustatykite slenkstį naudodami kambario triukšmą** · Norėdami suaktyvinti balsu, pradėkite kalibravimą ir tylėkite 2,5 sekundės. Jei reikia, pakoreguokite slenkstį ir delsą po kalbos.
+**Kalibruoti slenkstį** · Norėdami suaktyvinti balsu, pradėkite kalibravimą ir tylėkite 2,5 sekundės. Jei reikia, pakoreguokite slenkstį ir delsą po kalbos.
 
-## Garsas ir grotuvai
+## Garsas ir žaidėjai
 
 Taikomas trumpesnis iš dviejų balso diapazonų. Balsai gęsta nuo atstumo. Pasukite fotoaparatą, kad pakeistumėte klausymosi kryptį. Sienos, vanduo ir patalpos veikia garsą.
 
-**Stereo testas su mikrofonu** · Naudokite stereo ausines. Stereofono testo metu nepertraukiamai kalbėkite. Kryptis keičiasi kas dvi sekundes.
+**Garsas → Bandymai → Stereo testas su mikrofonu** · Naudokite stereo ausines. Stereofono testo metu nepertraukiamai kalbėkite. Kryptis keičiasi kas dvi sekundes.
 
-Padidinkite įeinantį garsumą iki 300% arba sureguliuokite kiekvieną grotuvą atskirai iki 200%. Jei garsas nutrūksta, pabandykite padidinti buferį nuo 30 iki 50 milisekundžių.
+**Garsas / Žaidėjai** · Padidinkite kitų žaidėjų garsumą iki 300% arba sureguliuokite kiekvieno žaidėjo garsumą atskirai iki 200%. Jei garsas nutrūksta, pabandykite padidinti buferį nuo 30 iki 50 milisekundžių.
 
 Prisijunkite prie to paties pasaulio, atsistokite kelių metrų atstumu vienas nuo kito ir palaukite, kol „Steam“ prisijungs. Kalbėkite pakaitomis. Atidarius meniu, įvedus tekstą pokalbyje arba perjungus į kitą langą, perdavimas sustabdomas.
 
 ## Skambučiai ir privatumas
 
-Laikykite nuspaudę skambinimo klavišą, kad galėtumėte kalbėti su visais prisijungusiais modo naudotojais iki 10 sekundžių. Atleiskite, kad sustabdytumėte. Prieš paspausdami dar kartą, palaukite 60 sekundžių nuo skambučio pradžios.
+**Šauksmas visam pasauliui** · Laikykite nuspaudę skambinimo klavišą, kad galėtumėte kalbėti su visais prisijungusiais modo naudotojais iki 10 sekundžių. Atleiskite, kad sustabdytumėte. Prieš paspausdami dar kartą, palaukite 60 sekundžių nuo skambučio pradžios.
 
 Skambučiai bendrina jūsų apytiksles koordinates 8 metrų žingsniais, net jei jūsų padėtis žemėlapyje paslėpta. Įprastuose kalbos paketuose nėra koordinačių. Mikrofono nutildymas taip pat blokuoja skambučius.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Serveris gali apriboti diapazoną nuo 3 iki 60 metrų. Šis nustatymas išjungia skambučius visiems: `AllowShout = false`
+`MaxRadius` nustato didžiausią įprasto pokalbio atstumą nuo 3 iki 60 m. `AllowShout = false` išjungia pasaulio šauksmų siuntimą ir gavimą suderinamuose klientuose.
 
 Suderinami klientai taiko šias taisykles nekeisdami išsaugotų nustatymų. Senesni arba modifikuoti klientai gali jų nepaisyti. Serverio taisyklės buvo išbandytos tik naudojant imituotus ryšius.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Pirmieji trys metrai veikia visu garsu. Taikomas žaidėjo arba serverio pasirinktas trumpesnis diapazonas. Tokiu atstumu garsas nutyla.
+Pagal numatytuosius nustatymus iki 3 m atstumas balso neslopina. Taikomas mažiausias atstumas iš abiejų žaidėjų pasirinktų ir serverio ribos. Ties šia riba balsas nutyla.
 
 Pagal numatytuosius nustatymus mikrofono stiprinimas yra 400%. Automatinis niveliavimas veikia prieš kodavimą ir taip pat taikomas skambučiams. Matuoklis ir kalibravimas naudoja lygį prieš automatinę korekciją.
 
-Garso buferis gali būti nustatytas nuo 10 iki 80 milisekundžių 10 žingsniais. Pakeitimai įsigalioja, kai po ilgesnės nei vienos sekundės pauzės paleidžiamas kitas garso šaltinis.
+Garso buferį galima nustatyti nuo 10 iki 80 ms, 10 ms žingsniu. Nauja reikšmė taikoma naujiems balso šaltiniams. Įprasto balso šaltinis pašalinamas po sekundės be paketų.
 
-Akmuo blokuoja daugiau garso nei medis. Sumažinkite sienos slopinimą, kad garsai girdėtumėte aiškiau. Esant nuliui, kliūčių aptikimas išjungtas. Tvirtas barjeras slepia žymeklį virš garsiakalbio.
+Akmuo balsą slopina labiau nei mediena. Sumažinkite slopinimą už sienų, jei sunku suprasti kalbą. Esant 0 %, kliūtys netikrinamos. Tvirta kliūtis paslepia žymeklį virš kalbančio žaidėjo.
 
 Atspindžiai stipriausi viduje ir po žeme. Nustačius atspindžius į nulį, atskiras skambučių aidas neišjungiamas. Povandeniniai aukšti dažniai yra slopinami.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Paketų numeriai kartojasi kas 65536 kadrus. Spragas gali sukelti filtravimas arba atstumo pokyčiai. Steam praneša kelionės pirmyn ir atgal laiką. Matavimai baigiasi Unity maišytuvu ir negali nustatyti tikslaus delsos nuo mikrofono iki ausinių.
 
-## Statymas iš šaltinio
+## Kompiliavimas iš pirminio kodo
 
 Linux sistemoje įdiekite šiuos įrankius ir naudokite toliau pateiktas komandas. Jei žaidime ir profilyje naudojami skirtingi keliai, nustatykite du aplinkos kintamuosius. Testuose naudojami imituoti duomenys.
 

@@ -1,30 +1,30 @@
 Mic	Microfoon
 Sound	Geluid
 Players	Spelers
-Controls	Controles
+Controls	Bediening
 Hold	Ingedrukt houden
-Toggle	Schakel
+Toggle	Aan/uit schakelen
 Voice	Stemactivering
 Open	Altijd aan
 HoldHint	Houd de toets ingedrukt terwijl u spreekt.
 ToggleHint	Druk één keer om te praten en nogmaals om te stoppen.
-VoiceHint	Als spelers in de buurt zijn, worden alleen geluiden boven de drempel verzonden.
+VoiceHint	Het zenden begint bij de drempel als er luisteraars in de buurt zijn.
 OpenHint	Alle audio wordt verzonden terwijl luisteraars in de buurt zijn.
 On	Ingeschakeld
 Off	Uitgeschakeld
 Title	Voicechat
 Done	Opslaan en sluiten
 Source	Invoerapparaat
-Default	Standaard microfoon
+Default	Standaardmicrofoon
 Gain	Microfoonversterking
-Level	Pas automatisch het volume van mijn microfoon aan
+Level	Automatisch microfoonniveau
 Threshold	Stemdrempel
-Tail	Vertraging na toespraak
+Tail	Uitlooptijd na spreken
 Limit	Drempel
 Stop	Stop met testen
 Test	Microfoon testen
 Quiet	Blijf stil
-Calibrate	Stel de drempel in met behulp van kamergeluid
+Calibrate	Drempel kalibreren
 Left	Links
 Front	Vooraan
 Right	Rechts
@@ -36,26 +36,26 @@ Buffer	Audiobuffer
 Walls	Demping door muren
 Reflections	Geluidsreflecties
 Stereo	Stereotest met microfoon
-Speak	Zeg een paar woorden
+Speak	Blijf praten
 Room	Echo's binnenshuis
 Headphones	Draag een koptelefoon. Je stem verandert elke 2 seconden van richting.
 Unmute	Dempen opheffen
 Mute	Dempen
-Far	Ver weg
-Disconnected	Verbinding verbroken
-Call	Wereld oproep
+Far	Afstand onbekend
+Disconnected	Geen spraakverbinding
+Call	Oproep aan de hele wereld
 Outside	Buiten bereik
 Speaking	Spreken
 Connected	Verbonden
 Empty	Er zijn nog geen andere Steam-spelers in deze wereld.
-Saved	Uw keuzes voor volume en dempen worden voor elke speler afzonderlijk opgeslagen.
+Saved	Volume en demping worden per speler bewaard.
 Talk	Praat
 Settings	Steminstellingen
 MuteMic	Microfoon dempen
 MuteAll	Demp andere spelers
-Broadcast	Roep alle spelers op (maximaal 10 seconden ingedrukt houden)
+Broadcast	Houd de toets maximaal 10 seconden ingedrukt.
 Press	Druk op een toets…
-Hud	Microfoon-indicator
+Hud	Voicechatindicator
 Markers	Toon markeringen boven spelers die aan het woord zijn
 EnableMic	Microfoon inschakelen
 EnableAll	Schakel het dempen van andere spelers uit
@@ -64,22 +64,29 @@ World	In deze wereld
 Error	Microfoonfout. Controleer het invoerapparaat.
 Local	Lokale test. Transmissie geblokkeerd.
 Server	Serverlimiet
-Allowed	Eén oproep per minuut met geschatte coördinaten.
-Privacy	Eén oproep per minuut. Deelt geschatte coördinaten.
+Privacy	Eén oproep per minuut. Je geschatte coördinaten worden verzonden, ook als je niet op de kaart zichtbaar bent.
 Voices	Stemmen
 Muted	Microfoon gedempt
 Signal	Geen microfoonsignaal
 Blocked	Oproepen uitgeschakeld door server
-Wait	Tijd tot het volgende gesprek
+Wait	Volgende oproep over {0}
 Nobody	Geen luisteraars in deze wereld
-Again	Druk nogmaals om te bellen
+Again	Laat los en druk opnieuw voor een oproep
 Alone	Geen luisteraars in de buurt
-Sending	Jij bent aan het woord
+Sending	Audio verzenden
 Waiting	Wachten op spraakinvoer
 Deaf	Inkomende stemmen gedempt
 Conflict	Deze sneltoets wordt al gebruikt voor voicechat.
-Result	Drempel gebaseerd op kamergeluid
-Db	dB
+Result	Drempel gebaseerd op kamergeluid: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Invoer
+Transmission	Verzending
+Tests	Tests
+Playback	Afspelen
+Acoustics	Akoestiek
+Advanced	Geavanceerd
+Bindings	Toetstoewijzing
+Display	Weergave

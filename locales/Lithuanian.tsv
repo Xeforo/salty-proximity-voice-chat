@@ -1,14 +1,14 @@
 Mic	Mikrofonas
 Sound	Garsas
 Players	Žaidėjai
-Controls	Valdikliai
+Controls	Valdymas
 Hold	Laikyti nuspaudus
 Toggle	Perjungti
 Voice	Balso aktyvinimas
 Open	Visada įjungta
 HoldHint	Kalbėdami laikykite klavišą.
 ToggleHint	Paspauskite vieną kartą norėdami kalbėti ir dar kartą, kad sustabdytumėte.
-VoiceHint	Kai žaidėjai yra šalia, siunčiami tik garsai, viršijantys slenkstį.
+VoiceHint	Jei netoliese yra klausytojų, garsas pradedamas siųsti pasiekus slenkstį.
 OpenHint	Visas garsas siunčiamas, kol klausytojai yra netoliese.
 On	Įjungta
 Off	Išjungta
@@ -17,14 +17,14 @@ Done	Išsaugokite ir uždarykite
 Source	Įvesties įrenginys
 Default	Numatytasis mikrofonas
 Gain	Mikrofono stiprinimas
-Level	Automatiškai reguliuoti mikrofono garsumą
+Level	Automatinis mikrofono lygis
 Threshold	Balso slenkstis
-Tail	Vėlavimas po kalbos
+Tail	Perdavimas baigus kalbėti
 Limit	Slenkstis
 Stop	Sustabdykite testą
-Test	Bandomasis mikrofonas
-Quiet	Tylėk
-Calibrate	Nustatykite slenkstį naudodami kambario triukšmą
+Test	Išbandyti mikrofoną
+Quiet	Pabūkite tyliai
+Calibrate	Kalibruoti slenkstį
 Left	Kairė
 Front	Priekyje
 Right	Dešinėje
@@ -33,29 +33,29 @@ Volume	Kitų žaidėjų balsai
 Near	Visas garsumas iki
 Range	Kalbėjimo atstumas
 Buffer	Garso buferis
-Walls	Slopinimas prie sienų
+Walls	Slopinimas už sienų
 Reflections	Garso atspindžiai
 Stereo	Stereo testas su mikrofonu
-Speak	Pasakykite keletą žodžių
+Speak	Kalbėkite toliau
 Room	Vidaus aidai
 Headphones	Dėvėkite ausines. Jūsų balsas keičia kryptį kas 2 sekundes.
 Unmute	Įjungti garsą
 Mute	Nutildyti
-Far	Toli
-Disconnected	Atjungtas
-Call	Pasaulio skambutis
+Far	Atstumas nežinomas
+Disconnected	Nėra balso ryšio
+Call	Šauksmas visam pasauliui
 Outside	Už diapazono ribų
 Speaking	Kalbėdamas
 Connected	Prisijungta
 Empty	Šiame pasaulyje dar nėra kitų Steam žaidėjų.
-Saved	Jūsų garsumo ir nutildymo pasirinkimai išsaugomi kiekvienam grotuvui atskirai.
+Saved	Garsumo ir nutildymo nuostatos išsaugomos kiekvienam žaidėjui.
 Talk	Kalbėtis
 Settings	Balso nustatymai
 MuteMic	Nutildyti mikrofoną
 MuteAll	Nutildyti kitus žaidėjus
-Broadcast	Skambinkite visiems žaidėjams (palaikykite iki 10 sekundžių)
+Broadcast	Šaukdami laikykite klavišą iki 10 sekundžių.
 Press	Paspauskite klavišą…
-Hud	Mikrofono indikatorius
+Hud	Balso pokalbio indikatorius
 Markers	Rodyti žymeklius virš kalbančių žaidėjų
 EnableMic	Įjungti mikrofoną
 EnableAll	Įjungti kitų žaidėjų garsą
@@ -64,22 +64,29 @@ World	Šiame pasaulyje
 Error	Mikrofono klaida. Patikrinkite įvesties įrenginį.
 Local	Vietinis testas. Perdavimas užblokuotas.
 Server	Serverio limitas
-Allowed	Vienas skambutis per minutę su apytikslėmis koordinatėmis.
-Privacy	Vienas skambutis per minutę. Dalina apytiksles koordinates.
+Privacy	Vienas šauksmas per minutę. Apytikslės koordinatės siunčiamos net paslėpus vietą žemėlapyje.
 Voices	Balsai
 Muted	Mikrofonas nutildytas
 Signal	Nėra mikrofono signalo
-Blocked	Serveris išjungė skambučius
-Wait	Laikas iki kito skambučio
+Blocked	Serveris išjungė šauksmus
+Wait	Iki kito šauksmo: {0}
 Nobody	Šiame pasaulyje nėra klausytojų
-Again	Norėdami paskambinti, paspauskite dar kartą
+Again	Atleiskite klavišą ir paspauskite dar kartą, kad šauktumėte
 Alone	Netoliese nėra klausytojų
-Sending	Jūs kalbate
+Sending	Siunčiamas garsas
 Waiting	Laukiama balso įvesties
 Deaf	Įeinantys balsai nutildyti
 Conflict	Šis spartusis klavišas jau naudojamas balso pokalbiams.
-Result	Slenkstis, pagrįstas patalpos triukšmu
-Db	dB
+Result	Slenkstis, pagrįstas patalpos triukšmu: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Įvestis
+Transmission	Perdavimas
+Tests	Bandymai
+Playback	Atkūrimas
+Acoustics	Akustika
+Advanced	Išplėstiniai nustatymai
+Bindings	Klavišų priskyrimas
+Display	Rodymas

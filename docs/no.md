@@ -6,48 +6,48 @@
 
 Installer moden på hver spillers datamaskin. Bruk Steam-versjonen av Valheim med kryssspill slått av. Spillere uten mod kan bli med, men kan ikke bruke talechat.
 
-Lukk spillet. Installer BepInExPack Valheim og denne modden med r2modman. For manuell installasjon, pakk ut følgende arkiv i spill- eller profilmappen din: `SaltyProximityVoiceChat.zip`
+Lukk spillet. Installer BepInExPack Valheim og modden i r2modman. Importer en lokal `*-Thunderstore.zip` via **Settings → Import local mod**, og start spillet med **Start modded**. Ved manuell installasjon, installer BepInEx først, og pakk ut `SaltyProximityVoiceChat.zip` i spillmappen eller roten av profilmappen.
 
 Når du oppgraderer, fjern den gamle plugin-modulen først. Behold konfigurasjonsfilen din: `BepInEx/config/salty.proximitychat.cfg`
 
 **Grensesnittet følger spillspråket. Mikrofonen er åpen som standard. Alle lyder, inkludert bakgrunnsstøy, sendes automatisk til lyttere i nærheten innen 60 meter.**
 
-## Standardnøkler
+## Standardtaster
 
 - **F8** — Stemmeinnstillinger
 - **F9** — Demp mikrofonen
 - **F10** — Demp andre spillere
 - **V** — Snakk
-- **B** — Ring alle spillere (hold i opptil 10 sekunder)
+- **B** — Verdensanrop · Hold nede i opptil 10 sekunder.
 
-Trykk på gjeldende tast i kontrollfanen, og trykk deretter på en ny tast for å endre bindingen. Lagre endringene dine med knappen nederst til høyre.
+Trykk F8 i spillverdenen. Bla i fanen for å se alle innstillingene. Under «Styringer → Tastebindinger» klikker du på gjeldende tast og trykker på den nye. Velg «Lagre og lukk».
 
 ## Mikrofonmoduser
 
 - **Hold for å snakke** — Hold nede tasten mens du snakker.
 - **Veksle** — Trykk én gang for å snakke og igjen for å stoppe.
-- **Stemmeaktivering** — Når spillere er i nærheten, sendes kun lyder over terskelen.
+- **Stemmeaktivering** — Sendingen starter når lyden når terskelen, hvis det er lyttere innen rekkevidde.
 - **Alltid på** — All lyd sendes mens lytterne er i nærheten.
 
-Velg inndataenheten med pilene. Test mikrofonen din med hodetelefoner og juster forsterkningen. Testen bruker mikrofonen din selv når den er dempet, men lyden forblir på datamaskinen.
+**Mikrofon → Inngang / Tester** · Velg inndataenheten med pilene. Test mikrofonen din med hodetelefoner og juster forsterkningen. Testen bruker mikrofonen din selv når den er dempet, men lyden forblir på datamaskinen.
 
 Automatisk volumjustering øker stille tale og begrenser topper. Reduser forsterkningen hvis bakgrunnsstøyen er for høy.
 
-**Still inn terskel ved hjelp av romstøy** · For stemmeaktivering, start kalibrering og hold deg stille i 2,5 sekunder. Juster terskelen og forsinkelsen etter tale om nødvendig.
+**Kalibrer terskelen** · For stemmeaktivering, start kalibrering og hold deg stille i 2,5 sekunder. Juster terskelen og forsinkelsen etter tale om nødvendig.
 
 ## Lyd og spillere
 
 Det korteste av de to stemmeområdene gjelder. Stemmer blekner med avstand. Vri kameraet for å endre lytteretningen. Vegger, vann og rom påvirker lyden.
 
-**Stereo test med mikrofon** · Bruk stereohodetelefoner. Snakk kontinuerlig under stereotesten. Retningen endres hvert annet sekund.
+**Lyd → Tester → Stereo test med mikrofon** · Bruk stereohodetelefoner. Snakk kontinuerlig under stereotesten. Retningen endres hvert annet sekund.
 
-Øk innkommende volum med opptil 300 % eller juster hver spiller separat opp til 200 %. Hvis lyden bryter opp, kan du prøve å øke bufferen fra 30 til 50 millisekunder.
+**Lyd / Spillere** · Øk innkommende volum med opptil 300 % eller juster hver spiller separat opp til 200 %. Hvis lyden bryter opp, kan du prøve å øke bufferen fra 30 til 50 millisekunder.
 
 Bli med i den samme verden, stå noen meter fra hverandre og vent på at Steam skal koble seg til. Bytt på å snakke. Åpne menyen, skrive i chat eller bytte til et annet vindu stopper overføringen.
 
 ## Samtaler og personvern
 
-Hold ringetasten nede for å snakke med alle tilkoblede mod-brukere i opptil 10 sekunder. Slipp for å stoppe. Vent 60 sekunder fra begynnelsen av samtalen før du trykker igjen.
+**Verdensanrop** · Hold ringetasten nede for å snakke med alle tilkoblede mod-brukere i opptil 10 sekunder. Slipp for å stoppe. Vent 60 sekunder fra begynnelsen av samtalen før du trykker igjen.
 
 Samtaler deler dine omtrentlige koordinater i trinn på 8 meter selv om posisjonen din er skjult på kartet. Vanlige talepakker inneholder ingen koordinater. Demping av mikrofonen blokkerer også anrop.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Serveren kan begrense rekkevidden til mellom 3 og 60 meter. Følgende innstilling deaktiverer samtaler for alle: `AllowShout = false`
+`MaxRadius` setter en øvre grense på 3–60 m for vanlig tale. `AllowShout = false` deaktiverer sending og mottak av verdensanrop på kompatible klienter.
 
 Kompatible klienter bruker disse reglene uten å endre de lagrede innstillingene. Eldre eller modifiserte klienter kan ignorere dem. Serverregler har kun blitt testet med simulerte tilkoblinger.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-De tre første meterne er på fullt volum. Den kortere rekkevidden valgt av enten spilleren eller serveren gjelder. Lyden blekner til stillhet på den avstanden.
+Som standard dempes ikke stemmen av avstand de første 3 meterne. Den korteste rekkevidden av de to spillernes innstillinger og servergrensen gjelder. Ved den grensen blir stemmen helt borte.
 
-Mikrofonforsterkningen er 400 % som standard. Automatisk nivellering virker før koding og gjelder også for samtaler. Måleren og kalibreringen bruker nivået før automatisk korreksjon.
+Mikrofonforsterkningen er 400 % som standard. Automatisk nivåjustering virker før koding og gjelder også for samtaler. Måleren og kalibreringen bruker nivået før automatisk korreksjon.
 
-Lydbufferen kan stilles inn fra 10 til 80 millisekunder i trinn på 10. Endringer trer i kraft når neste lydkilde starter etter en pause på mer enn ett sekund.
+Lydbufferen kan settes til 10–80 ms i trinn på 10 ms. Den nye verdien gjelder nye stemmekilder. En kilde for vanlig tale fjernes etter ett sekund uten pakker.
 
-Stein blokkerer mer lyd enn tre. Reduser veggdemping for å høre stemmene tydeligere. Ved null er hindringsdeteksjon deaktivert. En solid barriere skjuler markøren over høyttaleren.
+Stein demper tale mer enn tre. Reduser veggdempingen hvis du har problemer med å høre hva som sies. Ved 0 % sjekkes ikke hindringer. En tett barriere skjuler merket over spilleren som snakker.
 
 Refleksjoner er sterkest innendørs og under jorden. Å sette refleksjoner til null deaktiverer ikke det separate ekkoet for samtaler. Under vann blir høye frekvenser dempet.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Pakkenumre gjentas hver 65536 rammer. Huller kan være forårsaket av filtrering eller endringer i avstand. Steam rapporterer tur-retur tid. Målingene slutter ved Unity-mikseren og kan ikke bestemme den eksakte forsinkelsen fra mikrofon til hodetelefoner.
 
-## Bygger fra kilden
+## Bygging fra kildekoden
 
 På Linux, installer følgende verktøy og bruk kommandoene nedenfor. Angi de to miljøvariablene hvis spillet og profilen din bruker forskjellige baner. Testene bruker simulerte data.
 

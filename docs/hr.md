@@ -6,52 +6,52 @@
 
 Instalirajte mod na računalo svakog igrača. Koristite Steam verziju Valheima s isključenom crossplayom. Igrači bez modifikacije mogu se pridružiti, ali ne mogu koristiti glasovni chat.
 
-Zatvori igru. Instalirajte BepInExPack Valheim i ovaj mod s r2modmanom. Za ručnu instalaciju, raspakirajte sljedeću arhivu u svoju igru ili mapu profila: `SaltyProximityVoiceChat.zip`
+Zatvorite igru. U r2modmanu instalirajte BepInExPack Valheim i mod. Lokalni `*-Thunderstore.zip` uvezite kroz **Settings → Import local mod** i pokrenite igru putem **Start modded**. Za ručnu instalaciju najprije instalirajte BepInEx, pa raspakirajte `SaltyProximityVoiceChat.zip` u mapu igre ili korijen profila.
 
 Prilikom nadogradnje najprije uklonite stari dodatak. Zadržite konfiguracijsku datoteku: `BepInEx/config/salty.proximitychat.cfg`
 
 **Sučelje prati jezik igre. Mikrofon je prema zadanim postavkama otvoren. Svi zvukovi, uključujući pozadinsku buku, automatski se šalju slušateljima u blizini unutar 60 metara.**
 
-## Zadani ključevi
+## Zadane tipke
 
 - **F8** — Glasovne postavke
 - **F9** — Isključi mikrofon
 - **F10** — Isključite zvuk drugih igrača
-- **V** — razgovarati
-- **B** — Pozovite sve igrače (držite do 10 sekundi)
+- **V** — Govor / prebacivanje
+- **B** — Poziv cijelom svijetu · Držite tipku za poziv do 10 sekundi.
 
-Pritisnite trenutnu tipku na kartici s kontrolama, a zatim pritisnite novu tipku za promjenu vezanja. Spremite promjene pomoću gumba u donjem desnom kutu.
+U svijetu pritisnite F8. Pomičite sadržaj kartice za prikaz svih postavki. U odjeljku „Kontrole → Tipke” kliknite trenutačnu tipku te pritisnite novu. Odaberite „Spremi i zatvori”.
 
 ## Načini rada mikrofona
 
 - **Držite za razgovor** — Držite tipku dok govorite.
 - **Prebacivanje** — Pritisnite jednom za razgovor i ponovo za prekid.
-- **Glasovna aktivacija** — Kada su igrači u blizini, šalju se samo zvukovi iznad praga.
+- **Glasovna aktivacija** — Prijenos počinje kad zvuk dosegne prag, ako su slušatelji u blizini.
 - **Uvijek uključeno** — Sav zvuk se šalje dok su slušatelji u blizini.
 
-Strelicama odaberite svoj ulazni uređaj. Testirajte svoj mikrofon sa slušalicama i prilagodite pojačanje. Test koristi vaš mikrofon čak i kada je isključen, ali zvuk ostaje na vašem računalu.
+**Mikrofon → Ulaz / Provjere** · Strelicama odaberite svoj ulazni uređaj. Testirajte svoj mikrofon sa slušalicama i prilagodite pojačanje. Test koristi vaš mikrofon čak i kada je isključen, ali zvuk ostaje na vašem računalu.
 
 Automatsko podešavanje glasnoće pojačava tihi govor i ograničava vršne zvukove. Smanjite pojačanje ako je pozadinska buka preglasna.
 
-**Postavite prag pomoću sobne buke** · Za glasovnu aktivaciju pokrenite kalibraciju i ostanite tihi 2,5 sekunde. Po potrebi prilagodite prag i odgodu nakon govora.
+**Kalibriraj prag** · Za glasovnu aktivaciju pokrenite kalibraciju i ostanite tihi 2,5 sekunde. Po potrebi prilagodite prag i odgodu nakon govora.
 
-## Zvuk i playeri
+## Zvuk i igrači
 
 Primjenjuje se kraći od dva raspona glasova. Glasovi blijede s daljinom. Okrenite kameru za promjenu smjera slušanja. Zidovi, voda i prostorije utječu na zvuk.
 
-**Stereo test s mikrofonom** · Koristite stereo slušalice. Tijekom stereo testa, govorite neprekidno. Smjer se mijenja svake dvije sekunde.
+**Zvuk → Provjere → Stereo test s mikrofonom** · Koristite stereo slušalice. Tijekom stereo testa, govorite neprekidno. Smjer se mijenja svake dvije sekunde.
 
-Povećajte dolazni glasnoću do 300% ili prilagodite svakog igrača zasebno do 200%. Ako zvuk prestane, pokušajte povećati međuspremnik s 30 na 50 milisekundi.
+**Zvuk / Igrači** · Povećajte dolazni glasnoću do 300% ili prilagodite svakog igrača zasebno do 200%. Ako zvuk prestane, pokušajte povećati međuspremnik s 30 na 50 milisekundi.
 
 Pridružite se istom svijetu, razmaknite se nekoliko metara i pričekajte da se Steam poveže. Naizmjenično govorite. Otvaranje izbornika, tipkanje u chatu ili prebacivanje na drugi prozor zaustavlja prijenos.
 
 ## Pozivi i privatnost
 
-Držite tipku poziva kako biste razgovarali sa svim povezanim korisnicima moda do 10 sekundi. Otpustite za zaustavljanje. Pričekajte 60 sekundi od početka poziva prije ponovnog pritiska.
+**Poziv cijelom svijetu** · Držite tipku poziva kako biste razgovarali sa svim povezanim korisnicima moda do 10 sekundi. Otpustite za zaustavljanje. Pričekajte 60 sekundi od početka poziva prije ponovnog pritiska.
 
 Pozivi dijele vaše približne koordinate u koracima od 8 metara čak i ako je vaš položaj skriven na karti. Normalni govorni paketi ne sadrže koordinate. Isključivanje mikrofona također blokira pozive.
 
-Glas se šalje izravno između igrača putem Steama. Lokalna dijagnostička evidencija vremena, razine i udaljenosti bez snimanja zvuka. Držite svoju konfiguraciju privatnom jer sadrži Steam identifikatore. Da biste onemogućili bilježenje, postavite:
+Glas se šalje izravno između igrača putem Steama. Lokalna dijagnostika bilježi vrijeme, razine i udaljenosti bez snimanja zvuka. Držite svoju konfiguraciju privatnom jer sadrži Steam identifikatore. Da biste onemogućili bilježenje, postavite:
 
 ```ini
 [Diagnostics]
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Poslužitelj može ograničiti domet između 3 i 60 metara. Sljedeća postavka onemogućuje pozive svima: `AllowShout = false`
+`MaxRadius` postavlja gornju granicu od 3 do 60 m za uobičajeni govor. `AllowShout = false` isključuje slanje i primanje poziva cijelom svijetu na kompatibilnim klijentima.
 
 Kompatibilni klijenti primjenjuju ova pravila bez mijenjanja svojih spremljenih postavki. Stariji ili modificirani klijenti mogu ih ignorirati. Pravila poslužitelja testirana su samo sa simuliranim vezama.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Prva tri metra su na punoj glasnoći. Primjenjuje se kraći raspon koji odabere igrač ili poslužitelj. Zvuk nestaje u tišinu na toj udaljenosti.
+Zadano se glas ne stišava u prva 3 m. Primjenjuje se najmanji domet od dometa obaju igrača i ograničenja poslužitelja. Na toj granici glas se više ne čuje.
 
 Pojačanje mikrofona je prema zadanim postavkama 400%. Automatsko izravnavanje djeluje prije kodiranja i također se odnosi na pozive. Mjerač i kalibracija koriste razinu prije automatske korekcije.
 
-Međuspremnik zvuka može se postaviti od 10 do 80 milisekundi u koracima od po 10. Promjene stupaju na snagu kada sljedeći izvor zvuka počne nakon pauze dulje od jedne sekunde.
+Međuspremnik zvuka podesiv je od 10 do 80 ms u koracima od 10 ms. Promjena vrijedi za nove izvore glasa. Izvor uobičajenog govora uklanja se nakon sekunde bez paketa.
 
-Kameni blokovi više zvuče od drveta. Smanjite prigušivanje zida kako biste jasnije čuli glasove. Na nuli, otkrivanje prepreka je onemogućeno. Čvrsta barijera skriva marker iznad zvučnika.
+Kamen prigušuje glas više od drva. Smanjite prigušivanje zidovima za jasniji govor. Na 0 % prepreke se ne provjeravaju. Čvrsta prepreka skriva oznaku iznad igrača koji govori.
 
 Refleksije su najjače u zatvorenim prostorima i ispod zemlje. Postavljanje odraza na nulu ne onemogućuje zasebni eho za pozive. Pod vodom su visoke frekvencije prigušene.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Brojevi paketa ponavljaju se svakih 65536 okvira. Praznine mogu biti uzrokovane filtriranjem ili promjenama udaljenosti. Steam javlja vrijeme povratnog putovanja. Mjerenja završavaju na Unity mikseru i ne mogu odrediti točno kašnjenje od mikrofona do slušalica.
 
-## Gradnja iz izvora
+## Kompiliranje iz izvornog koda
 
 U sustavu Linux instalirajte sljedeće alate i koristite naredbe u nastavku. Postavite dvije varijable okruženja ako vaša igra i profil koriste različite putanje. Testovi koriste simulirane podatke.
 

@@ -1,5 +1,5 @@
 Mic	Mikrofon
-Sound	Ton
+Sound	Audio
 Players	Spieler
 Controls	Steuerung
 Hold	Gedrückt halten
@@ -8,7 +8,7 @@ Voice	Sprachaktivierung
 Open	Immer an
 HoldHint	Halten Sie beim Sprechen die Taste gedrückt.
 ToggleHint	Drücken Sie einmal, um zu sprechen, und erneut, um zu stoppen.
-VoiceHint	Wenn Spieler in der Nähe sind, werden nur Töne über dem Schwellenwert gesendet.
+VoiceHint	Sind Zuhörer in Reichweite, beginnt die Übertragung beim Erreichen der Schwelle.
 OpenHint	Alle Audiodaten werden gesendet, während Zuhörer in der Nähe sind.
 On	Aktiviert
 Off	Deaktiviert
@@ -17,14 +17,14 @@ Done	Speichern und schließen
 Source	Eingabegerät
 Default	Standardmikrofon
 Gain	Mikrofonverstärkung
-Level	Passen Sie die Lautstärke meines Mikrofons automatisch an
+Level	Automatischer Mikrofonpegel
 Threshold	Sprachschwelle
-Tail	Verzögerung nach der Rede
+Tail	Nachlauf nach dem Sprechen
 Limit	Schwelle
 Stop	Test beenden
 Test	Mikrofon testen
-Quiet	Bleib still
-Calibrate	Legen Sie den Schwellenwert mithilfe von Raumgeräuschen fest
+Quiet	Bitte leise bleiben
+Calibrate	Schwelle kalibrieren
 Left	Links
 Front	Vorne
 Right	Rechts
@@ -36,26 +36,26 @@ Buffer	Audiopuffer
 Walls	Dämpfung durch Wände
 Reflections	Schallreflexionen
 Stereo	Stereotest mit Mikrofon
-Speak	Sagen Sie ein paar Worte
-Room	Innenechos
-Headphones	Tragen Sie Kopfhörer. Ihre Stimme ändert alle 2 Sekunden die Richtung.
+Speak	Sprechen Sie weiter
+Room	Simulierte Raumreflexionen
+Headphones	Setzen Sie Stereokopfhörer auf. Der Ton wechselt alle 2 Sekunden die Richtung.
 Unmute	Ton an
-Mute	Stumm
-Far	Weit weg
-Disconnected	Nicht verbunden
+Mute	Stummschalten
+Far	Entfernung unbekannt
+Disconnected	Keine Sprachverbindung
 Call	Weltruf
 Outside	Außerhalb der Reichweite
 Speaking	Spricht
 Connected	Verbunden
 Empty	Es gibt noch keine anderen Steam-Spieler auf dieser Welt.
-Saved	Ihre Lautstärke- und Stummschaltungseinstellungen werden für jeden Player separat gespeichert.
+Saved	Lautstärke und Stummschaltung werden je Spieler gespeichert.
 Talk	Reden
 Settings	Sprachchat-Optionen
 MuteMic	Mikrofon stumm schalten
 MuteAll	Andere Spieler stumm schalten
-Broadcast	Alle Spieler anrufen (bis zu 10 Sekunden gedrückt halten)
+Broadcast	Für einen Weltruf bis zu 10 Sekunden gedrückt halten.
 Press	Drücken Sie eine Taste…
-Hud	Mikrofonanzeige
+Hud	Sprachchat-Anzeige
 Markers	Zeigen Sie Markierungen über den sprechenden Spielern an
 EnableMic	Mikrofon aktivieren
 EnableAll	Stummschaltung anderer Spieler aufheben
@@ -64,22 +64,29 @@ World	In dieser Welt
 Error	Mikrofonfehler. Überprüfen Sie das Eingabegerät.
 Local	Lokaler Test. Übertragung blockiert.
 Server	Serverlimit
-Allowed	Ein Anruf pro Minute mit ungefähren Koordinaten.
-Privacy	Ein Anruf pro Minute. Gibt ungefähre Koordinaten weiter.
+Privacy	Ein Weltruf pro Minute. Sendet ungefähre Koordinaten auch bei verborgener Kartenposition.
 Voices	Stimmen
 Muted	Mikrofon stummgeschaltet
 Signal	Kein Mikrofonsignal
 Blocked	Anrufe vom Server deaktiviert
-Wait	Nächster Ruf in
+Wait	Nächster Weltruf in {0}
 Nobody	Keine Zuhörer auf dieser Welt
-Again	Drücken Sie erneut, um anzurufen
+Again	Taste loslassen und für einen Weltruf erneut drücken
 Alone	Keine Zuhörer in der Nähe
-Sending	Du sprichst
+Sending	Übertragung läuft
 Waiting	Warten auf Spracheingabe
 Deaf	Eingehende Stimmen stummgeschaltet
 Conflict	Diese Tastenkombination wird bereits für Voice-Chat verwendet.
-Result	Schwellenwert basierend auf Raumgeräuschen
-Db	dB
+Result	Schwellenwert basierend auf Raumgeräuschen: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Eingabe
+Transmission	Übertragung
+Tests	Tests
+Playback	Wiedergabe
+Acoustics	Akustik
+Advanced	Erweitert
+Bindings	Tastenbelegung
+Display	Anzeige

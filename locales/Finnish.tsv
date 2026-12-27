@@ -1,14 +1,14 @@
 Mic	Mikrofoni
-Sound	Ääni
+Sound	Äänet
 Players	Pelaajat
-Controls	Säätimet
+Controls	Näppäinasetukset
 Hold	Pidä painettuna
 Toggle	Vaihda
 Voice	Ääniaktivointi
 Open	Aina päällä
 HoldHint	Pidä näppäintä painettuna puhuessasi.
 ToggleHint	Paina kerran puhuaksesi ja uudelleen lopettaaksesi.
-VoiceHint	Kun pelaajat ovat lähellä, vain kynnyksen ylittävät äänet lähetetään.
+VoiceHint	Lähetys alkaa, kun ääni saavuttaa kynnyksen ja lähistöllä on kuulijoita.
 OpenHint	Kaikki ääni lähetetään, kun kuuntelijat ovat lähellä.
 On	Käytössä
 Off	Ei käytössä
@@ -17,45 +17,45 @@ Done	Tallenna ja sulje
 Source	Syöttölaite
 Default	Oletusmikrofoni
 Gain	Mikrofonin vahvistus
-Level	Säädä mikrofonin äänenvoimakkuutta automaattisesti
+Level	Automaattinen tasonsäätö
 Threshold	Äänen kynnys
-Tail	Viive puheen jälkeen
+Tail	Lähetyksen jatkoaika
 Limit	Kynnys
 Stop	Lopeta testi
 Test	Testaa mikrofonia
-Quiet	Ole hiljaa
-Calibrate	Aseta kynnys käyttämällä huoneen melua
+Quiet	Pysy hiljaa
+Calibrate	Kalibroi kynnys
 Left	Vasen
 Front	Edessä
 Right	Oikealla
 Back	Takana
 Volume	Muiden pelaajien äänet
-Near	Täysi äänenvoimakkuus asti
+Near	Täysi voimakkuus asti
 Range	Puheetäisyys
 Buffer	Äänipuskuri
 Walls	Seinien vaimennus
 Reflections	Äänen heijastukset
 Stereo	Stereotesti mikrofonilla
-Speak	Sano muutama sana
+Speak	Jatka puhumista
 Room	Kaikuja sisätiloissa
 Headphones	Käytä kuulokkeita. Äänesi vaihtaa suuntaa 2 sekunnin välein.
 Unmute	Poista mykistys
 Mute	Mykistä
-Far	Kaukana
-Disconnected	Yhteys katkaistu
-Call	Maailman kutsu
+Far	Etäisyys ei tiedossa
+Disconnected	Ei ääniyhteyttä
+Call	Kutsu koko maailmaan
 Outside	Kantaman ulkopuolella
-Speaking	Puhuminen
+Speaking	Puhuu
 Connected	Yhdistetty
 Empty	Tässä maailmassa ei ole vielä muita Steam-pelaajia.
-Saved	Äänenvoimakkuus- ja mykistysvalinnat tallennetaan erikseen jokaiselle pelaajalle.
+Saved	Äänenvoimakkuus ja mykistys tallennetaan pelaajakohtaisesti.
 Talk	Puhu
 Settings	Ääniasetukset
 MuteMic	Mykistä mikrofoni
 MuteAll	Mykistä muut pelaajat
-Broadcast	Soita kaikille pelaajille (pidä painettuna enintään 10 sekuntia)
+Broadcast	Pidä näppäintä painettuna enintään 10 sekuntia.
 Press	Paina näppäintä…
-Hud	Mikrofonin ilmaisin
+Hud	Äänichatin ilmaisin
 Markers	Näytä merkit puhuvien pelaajien yläpuolella
 EnableMic	Ota mikrofoni käyttöön
 EnableAll	Poista muiden pelaajien mykistys
@@ -64,22 +64,29 @@ World	Tässä maailmassa
 Error	Mikrofonivirhe. Tarkista syöttölaite.
 Local	Paikallinen testi. Lähetys estetty.
 Server	Palvelimen raja
-Allowed	Yksi puhelu minuutissa ja likimääräiset koordinaatit.
-Privacy	Yksi puhelu minuutissa. Jakaa likimääräiset koordinaatit.
+Privacy	Yksi kutsu minuutissa. Sijaintisi likimääräiset koordinaatit lähetetään, vaikka sijaintisi olisi piilotettu kartalla.
 Voices	Äänet
 Muted	Mikrofoni mykistetty
 Signal	Ei mikrofonisignaalia
 Blocked	Palvelin estää puhelut
-Wait	Aikaa seuraavaan puheluun
+Wait	Seuraava kutsu: {0}
 Nobody	Ei kuulijoita tässä maailmassa
-Again	Soita painamalla uudelleen
+Again	Vapauta kutsunäppäin ja paina uudelleen
 Alone	Ei kuulijoita lähellä
-Sending	sinä puhut
+Sending	Ääntä lähetetään
 Waiting	Odotetaan äänisyöttöä
 Deaf	Saapuvat äänet mykistetty
 Conflict	Tämä pikanäppäin on jo käytössä äänikeskusteluissa.
-Result	Kynnys perustuu huoneen meluon
-Db	dB
+Result	Kynnys perustuu huoneen meluon: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Äänitulo
+Transmission	Lähetys
+Tests	Testit
+Playback	Toisto
+Acoustics	Akustiikka
+Advanced	Lisäasetukset
+Bindings	Näppäimet
+Display	Näyttö

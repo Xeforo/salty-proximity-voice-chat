@@ -1,3 +1,10 @@
+## 0.8.1
+
+- Reviewed all 36 interface catalogues and guides against the voice settings and in-game behaviour. Updated range, connection, microphone and world-call wording.
+- Grouped voice settings into scrollable sections with fixed tabs and footer, and adjusted wrapping, fonts, key capture and status displays.
+- Moved listener counts to the bottom of the settings window and lowered the in-game voice indicator.
+- Added checks for language identifiers, placeholders, guide examples, links and localised numeric formats.
+
 ## 0.8.0
 
 - Voice settings, HUD, stereo test, player status and server notices follow Valheim's language. Unknown languages use English.

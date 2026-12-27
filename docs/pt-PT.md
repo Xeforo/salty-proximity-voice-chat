@@ -6,48 +6,48 @@
 
 Instale o mod no computador de cada jogador. Usa a versão Steam de Valheim com o jogo cruzado desativado. Os jogadores sem o mod podem entrar, mas não podem usar o chat de voz.
 
-Feche o jogo. Instale o BepInExPack Valheim e este mod com o r2modman. Para instalação manual, extraia o seguinte ficheiro para a pasta do seu jogo ou perfil: `SaltyProximityVoiceChat.zip`
+Feche o jogo. No r2modman, instale o BepInExPack Valheim e o mod. Importe o ficheiro local `*-Thunderstore.zip` em **Settings → Import local mod** e inicie com **Start modded**. Na instalação manual, instale primeiro o BepInEx e extraia `SaltyProximityVoiceChat.zip` para a pasta do jogo ou para a raiz do perfil.
 
 Ao atualizar, remova primeiro o plugin antigo. Mantenha o seu ficheiro de configuração: `BepInEx/config/salty.proximitychat.cfg`
 
 **A interface segue a linguagem do jogo. O microfone está aberto por defeito. Todos os sons, incluindo o ruído de fundo, são enviados automaticamente para os ouvintes próximos num raio de 60 metros.**
 
-## Chaves padrão
+## Teclas predefinidas
 
 - **F8** — Definições de voz
-- **F9** — Microfone mudo
+- **F9** — Silenciar microfone
 - **F10** — Silenciar outros jogadores
 - **V** — Conversar
-- **B** — Chame todos os jogadores (mantenha até 10 segundos)
+- **B** — Chamamento mundial · Mantenha a tecla premida até 10 segundos.
 
-Prima a tecla actual no separador de controlos e, em seguida, prima uma nova tecla para alterar a ligação. Guarde as suas alterações com o botão no canto inferior direito.
+Prima F8 no mundo. Desloque o conteúdo do separador para ver todas as definições. Em «Controlos → Atalhos», clique na tecla atual e prima a nova tecla. Selecione «Guardar e fechar».
 
 ## Modos de microfone
 
-- **Manter premido** — Segure a tecla enquanto fala.
+- **Manter premido** — Mantenha a tecla premida enquanto fala.
 - **Alternar** — Prima uma vez para falar e novamente para parar.
-- **Ativação por voz** — Quando os jogadores estão próximos, apenas são enviados sons acima do limite.
+- **Ativação por voz** — Se houver ouvintes ao alcance, a transmissão começa quando o som atinge o limiar.
 - **Sempre ligado** — Todo o áudio é enviado enquanto os ouvintes estão por perto.
 
-Escolha o seu dispositivo de entrada com as setas. Teste o seu microfone com auscultadores e ajuste o ganho. O teste utiliza o microfone mesmo quando está sem som, mas o som permanece no computador.
+**Microfone → Entrada / Testes** · Escolha o seu dispositivo de entrada com as setas. Teste o seu microfone com auscultadores e ajuste o ganho. O teste utiliza o microfone mesmo quando está sem som, mas o som permanece no computador.
 
 O ajuste automático do volume aumenta a fala silenciosa e limita os picos. Reduza o ganho se o ruído de fundo for demasiado elevado.
 
-**Definir limite utilizando ruído ambiente** · Para ativação por voz, inicie a calibração e mantenha-se em silêncio durante 2,5 segundos. Ajuste o limite e o atraso após a fala, se necessário.
+**Calibrar limiar** · Para ativação por voz, inicie a calibração e mantenha-se em silêncio durante 2,5 segundos. Ajuste o limite e o atraso após a fala, se necessário.
 
-## Som e jogadores
+## Áudio e jogadores
 
-Aplica-se o menor dos dois intervalos de voz. As vozes desvanecem com a distância. Rode a câmara para mudar a direção de audição. Paredes, água e salas afetam o som.
+Aplica-se o menor dos dois alcances de voz. As vozes desvanecem com a distância. Rode a câmara para mudar a direção de audição. Paredes, água e salas afetam o som.
 
-**Teste estéreo com microfone** · Utilize auscultadores estéreo. Durante o teste estéreo, fale continuamente. A direção muda a cada dois segundos.
+**Áudio → Testes → Teste estéreo com microfone** · Utilize auscultadores estéreo. Durante o teste estéreo, fale continuamente. A direção muda a cada dois segundos.
 
-Aumente o volume de entrada até 300% ou ajuste cada leitor em separado até 200%. Se o som falhar, tente aumentar o buffer de 30 para 50 milissegundos.
+**Áudio / Jogadores** · Aumente o volume de entrada até 300% ou ajuste cada leitor em separado até 200%. Se o som falhar, tente aumentar o buffer de 30 para 50 milissegundos.
 
 Junte-se ao mesmo mundo, fique a alguns metros de distância e espere que o Steam se ligue. Revezem-se a falar. Abrir o menu, escrever chat ou mudar para outra janela interrompe a transmissão.
 
 ## Chamadas e privacidade
 
-Mantém pressionada a tecla de chamada para falar com todos os utilizadores do mod ligados até 10 segundos. Solte para parar. Aguarde 60 segundos desde o início da chamada antes de voltar a premir.
+**Chamamento mundial** · Mantenha premida a tecla de chamada para falar com todos os utilizadores do mod ligados até 10 segundos. Largue a tecla para parar. Aguarde 60 segundos desde o início da chamada antes de voltar a premir.
 
 As chamadas partilham as suas coordenadas aproximadas em passos de 8 metros, mesmo que a sua posição esteja oculta no mapa. Os pacotes de fala normais não contêm coordenadas. Silenciar o microfone também bloqueia as chamadas.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-O servidor pode limitar o alcance entre 3 e 60 metros. A seguinte configuração desativa as chamadas para todos: `AllowShout = false`
+`MaxRadius` define um limite de 3 a 60 m para a voz de proximidade. `AllowShout = false` desativa o envio e a receção de chamamentos mundiais nos clientes compatíveis.
 
 Os clientes compatíveis aplicam estas regras sem alterar as definições guardadas. Os clientes mais antigos ou modificados podem ignorá-los. As regras do servidor foram testadas apenas com ligações simuladas.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Os primeiros três metros estão no volume máximo. Aplica-se o intervalo mais curto escolhido pelo jogador ou pelo servidor. O som desaparece em silêncio àquela distância.
+Por predefinição, a distância não atenua a voz nos primeiros 3 m. Aplica-se o menor alcance entre as definições dos dois jogadores e o limite do servidor. Nesse limite, a voz deixa de se ouvir.
 
 O ganho do microfone é de 400% por defeito. O nivelamento automático atua antes da codificação e também se aplica às chamadas. O medidor e a calibração utilizam o nível antes da correção automática.
 
-O buffer de som pode ser definido de 10 a 80 milissegundos em passos de 10. As alterações entram em vigor quando a próxima fonte de áudio é iniciada após uma pausa de mais de um segundo.
+A memória intermédia de áudio pode ser ajustada de 10 a 80 ms, em passos de 10 ms. O novo valor aplica-se às novas fontes de voz. Uma fonte de voz normal é removida após um segundo sem pacotes.
 
-A pedra bloqueia mais o som do que a madeira. Reduza o abafamento da parede para ouvir as vozes com mais clareza. Em zero, a deteção de obstáculos é desativada. Uma barreira sólida esconde o marcador acima do altifalante.
+A pedra atenua mais a voz do que a madeira. Reduza a atenuação pelas paredes para ouvir melhor. A 0%, não são verificadas as barreiras. Uma barreira sólida oculta o marcador por cima do jogador que está a falar.
 
 Os reflexos são mais fortes em ambientes interiores e subterrâneos. A definição dos reflexos como zero não desativa o eco separado para chamadas. Debaixo de água, as frequências altas são atenuadas.
 
@@ -119,11 +119,11 @@ Para comparar duas sessões do mesmo teste, execute este comando no diretório d
 python3 analyze.py SESSION_A SESSION_B
 ```
 
-Os números dos pacotes repetem-se a cada 65.536 fotogramas. As folgas podem ser causadas por filtragem ou alterações na distância. O Steam informa o tempo de ida e volta. As medições terminam no misturador Unity e não podem determinar o atraso exato do microfone aos auscultadores.
+Os números dos pacotes repetem-se a cada 65 536 fotogramas. As folgas podem ser causadas por filtragem ou alterações na distância. O Steam informa o tempo de ida e volta. As medições terminam no misturador Unity e não podem determinar o atraso exato do microfone aos auscultadores.
 
-## Construindo a partir da fonte
+## Compilação a partir do código-fonte
 
-No Linux, instale as seguintes ferramentas e utilize os comandos abaixo. Defina as duas variáveis ​​de ambiente se o seu jogo e perfil utilizarem caminhos diferentes. Os testes utilizam dados simulados.
+No Linux, instale as seguintes ferramentas e utilize os comandos abaixo. Defina as duas variáveis de ambiente se o seu jogo e perfil utilizarem caminhos diferentes. Os testes utilizam dados simulados.
 
 .NET SDK 8 · Python 3.9+ · curl · unzip
 

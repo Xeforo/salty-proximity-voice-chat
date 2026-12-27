@@ -1,14 +1,14 @@
 Mic	Micro
-Sound	Son
+Sound	Audio
 Players	Joueurs
-Controls	Commandes
-Hold	Maintenir
-Toggle	Basculer
+Controls	Contrôles
+Hold	Maintenir pour parler
+Toggle	Appuyer pour basculer
 Voice	Activation vocale
 Open	Micro ouvert
 HoldHint	Tenez la touche pendant que vous parlez.
 ToggleHint	Appuyez une fois pour parler et encore une fois pour arrêter.
-VoiceHint	Lorsque des joueurs sont à proximité, seuls les sons supérieurs au seuil sont envoyés.
+VoiceHint	S’il y a des auditeurs à portée, la transmission démarre dès que le seuil est atteint.
 OpenHint	Tout l'audio est envoyé lorsque les auditeurs sont à proximité.
 On	Activé
 Off	Désactivé
@@ -17,45 +17,45 @@ Done	Enregistrer et fermer
 Source	Périphérique d'entrée
 Default	Microphone par défaut
 Gain	Gain du microphone
-Level	Ajuster automatiquement le volume de mon microphone
+Level	Niveau micro automatique
 Threshold	Seuil vocal
-Tail	Retard après le discours
+Tail	Maintien après la parole
 Limit	Seuil
 Stop	Arrêter l'essai
 Test	Tester le micro
-Quiet	Reste silencieux
-Calibrate	Définir le seuil en utilisant le bruit de la pièce
+Quiet	Restez en silence
+Calibrate	Calibrer le seuil
 Left	Gauche
 Front	Devant
 Right	À droite
 Back	Derrière
-Volume	Voix des autres joueurs
+Volume	Volume des autres joueurs
 Near	Plein volume jusqu'à
-Range	Distance de parole
+Range	Portée de la voix
 Buffer	Tampon audio
-Walls	Assourdissement par les murs
+Walls	Atténuation par les murs
 Reflections	Réflexions sonores
 Stereo	Test stéréo avec microphone
-Speak	Dis quelques mots
+Speak	Continuez à parler
 Room	Échos intérieurs
 Headphones	Portez des écouteurs. Votre voix change de direction toutes les 2 secondes.
 Unmute	Activer le son
 Mute	Couper le son
-Far	Loin
-Disconnected	Déconnecté
-Call	Appel mondial
+Far	Distance inconnue
+Disconnected	Pas de liaison vocale
+Call	Appel à tout le monde
 Outside	Hors de portée
 Speaking	Parle
 Connected	Connecté
 Empty	Il n'y a pas encore d'autres joueurs Steam dans ce monde.
-Saved	Vos choix de volume et de sourdine sont enregistrés séparément pour chaque lecteur.
+Saved	Le volume et la sourdine sont enregistrés pour chaque joueur.
 Talk	Parler
 Settings	Paramètres vocaux
 MuteMic	Couper le microphone
 MuteAll	Couper le son des autres joueurs
-Broadcast	Appelez tous les joueurs (maintenez jusqu'à 10 secondes)
+Broadcast	Maintenez la touche jusqu’à 10 secondes.
 Press	Appuyez sur une touche…
-Hud	Indicateur du microphone
+Hud	Indicateur du chat vocal
 Markers	Afficher les marqueurs au-dessus des joueurs qui parlent
 EnableMic	Activer le microphone
 EnableAll	Réactiver le son des autres joueurs
@@ -64,22 +64,29 @@ World	Dans ce monde
 Error	Erreur de microphone. Vérifiez le périphérique d'entrée.
 Local	Essai local. Transmission bloquée.
 Server	Limite du serveur
-Allowed	Un appel par minute avec coordonnées approximatives.
-Privacy	Un appel par minute. Partage des coordonnées approximatives.
+Privacy	Un appel par minute. Vos coordonnées approximatives sont envoyées même si votre position est masquée sur la carte.
 Voices	Voix
 Muted	Microphone coupé
 Signal	Aucun signal de microphone
 Blocked	Appels désactivés par le serveur
-Wait	Temps jusqu'au prochain appel
+Wait	Prochain appel dans {0}
 Nobody	Aucun auditeur dans ce monde
-Again	Appuyez à nouveau pour appeler
+Again	Relâchez la touche puis appuyez à nouveau
 Alone	Aucun auditeur à proximité
-Sending	Vous parlez
+Sending	Transmission en cours
 Waiting	En attente d'une entrée vocale
 Deaf	Voix entrantes coupées
 Conflict	Ce raccourci clavier est déjà utilisé pour le chat vocal.
-Result	Seuil basé sur le bruit ambiant
-Db	dB
+Result	Seuil basé sur le bruit ambiant : {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Entrée
+Transmission	Transmission
+Tests	Tests
+Playback	Écoute
+Acoustics	Acoustique
+Advanced	Avancé
+Bindings	Raccourcis
+Display	Affichage

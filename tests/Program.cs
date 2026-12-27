@@ -14,12 +14,21 @@ foreach (string resource in resources)
     var name = resource.Substring(6);
     language.Select(name);
     if (language.Select(name) || language["Left"] == language["Right"]) throw new Exception(name);
+    foreach (string key in new[] { "Wait", "Result" })
+    {
+        string rendered = language.Format(key, "12345");
+        if (rendered.Split("12345").Length != 2 || rendered.Contains('{') || rendered.Contains('}'))
+            throw new Exception($"{name}: invalid format for {key}");
+    }
 }
 language.Select("Russian");
-if (language["Title"] != "Голосовой чат") throw new Exception("Russian");
+if (language["Title"] != "Голосовой чат" || language.Number(2.5f, "0.0") != "2,5" || language.Number(1f, "0.0") != "1,0")
+    throw new Exception("Russian language and decimal separator");
+language.Select("Turkish");
+if (!language.Percent(400).StartsWith('%')) throw new Exception("Turkish percent placement");
 language.Select("Unknown");
-if (language["Title"] != "Voice chat") throw new Exception("English fallback");
-Console.WriteLine("OK: 36 embedded languages, switching and fallback");
+if (language["Title"] != "Voice chat" || language.Number(2.5f, "0.0") != "2.5") throw new Exception("English fallback");
+Console.WriteLine("OK: 36 embedded languages, switching, fallback, timed notices, thresholds and numeric formats");
 ServerTests.Run();
 var encoder = OpusEncoder.Create(24000, 1, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);
 encoder.Bitrate = 40000;

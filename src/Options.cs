@@ -22,7 +22,8 @@ namespace SaltyProximityVoiceChat
         Speaker monitor;
         string[] devices = Array.Empty<string>();
         ConfigEntry<KeyCode>[] keys;
-        string note;
+        string noteKey;
+        float calibratedThreshold;
 
         void BindOptions()
         {
@@ -116,11 +117,10 @@ namespace SaltyProximityVoiceChat
                 {
                     if (candidate == KeyCode.None || candidate == KeyCode.Escape || !Input.GetKeyDown(candidate)) continue;
                     if (Array.Exists(keys, k => k.Value == candidate && k != keys[binding]))
-                    { note = T("Conflict"); return; }
+                    { noteKey = "Conflict"; refreshAt = 0; return; }
                     keys[binding].Value = candidate;
                     key = talkKey.Value;
-                    binding = -1; note = null;
-                    BuildPage();
+                    binding = -1; noteKey = null; refreshAt = 0;
                     return;
                 }
                 return;
@@ -171,8 +171,9 @@ namespace SaltyProximityVoiceChat
                 {
                     threshold = mic.Calibration.Threshold();
                     StopTest();
-                    note = T("Result") + ": " + threshold + " " + T("Db");
-                    BuildPage();
+                    calibratedThreshold = threshold;
+                    noteKey = "Result";
+                    BuildPage(scroll.verticalNormalizedPosition);
                 }
             }
             catch (Exception ex)

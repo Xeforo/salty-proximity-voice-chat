@@ -1,85 +1,92 @@
 Mic	Mikrofon
 Sound	Lyd
 Players	Spillere
-Controls	Kontroller
+Controls	Styringer
 Hold	Hold for å snakke
 Toggle	Veksle
 Voice	Stemmeaktivering
 Open	Alltid på
 HoldHint	Hold nede tasten mens du snakker.
 ToggleHint	Trykk én gang for å snakke og igjen for å stoppe.
-VoiceHint	Når spillere er i nærheten, sendes kun lyder over terskelen.
+VoiceHint	Sendingen starter når lyden når terskelen, hvis det er lyttere innen rekkevidde.
 OpenHint	All lyd sendes mens lytterne er i nærheten.
 On	Aktivert
 Off	Deaktivert
 Title	Talechat
 Done	Lagre og lukk
 Source	Inndataenhet
-Default	Standard mikrofon
+Default	Standardmikrofon
 Gain	Mikrofonforsterkning
-Level	Juster mikrofonvolumet automatisk
+Level	Automatisk mikrofonnivå
 Threshold	Stemmeterskel
-Tail	Forsinkelse etter tale
+Tail	Etterløp etter tale
 Limit	Terskel
 Stop	Stopp testen
-Test	Test mikrofon
-Quiet	Forbli stille
-Calibrate	Still inn terskel ved hjelp av romstøy
-Left	venstre
+Test	Test mikrofonen
+Quiet	Vær stille
+Calibrate	Kalibrer terskelen
+Left	Venstre
 Front	Foran
 Right	Høyre
 Back	Bak
 Volume	Andre spilleres stemmer
-Near	Fullt volum opp til
+Near	Full lydstyrke opp til
 Range	Taleavstand
 Buffer	Lydbuffer
 Walls	Demping ved vegger
 Reflections	Lydrefleksjoner
 Stereo	Stereo test med mikrofon
-Speak	Si noen ord
+Speak	Fortsett å snakke
 Room	Innendørs ekko
 Headphones	Bruk hodetelefoner. Stemmen din endrer retning hvert 2. sekund.
 Unmute	Slå på lyden
 Mute	Demp
-Far	Langt unna
-Disconnected	Koblet fra
+Far	Ukjent avstand
+Disconnected	Ingen stemmeforbindelse
 Call	Verdensanrop
 Outside	Utenfor rekkevidde
 Speaking	Snakker
 Connected	Tilkoblet
 Empty	Det er ingen andre Steam-spillere i denne verden ennå.
-Saved	Volum- og demp-valgene dine lagres separat for hver spiller.
+Saved	Volum og demping lagres for hver spiller.
 Talk	Snakk
 Settings	Stemmeinnstillinger
 MuteMic	Demp mikrofonen
 MuteAll	Demp andre spillere
-Broadcast	Ring alle spillere (hold i opptil 10 sekunder)
+Broadcast	Hold nede i opptil 10 sekunder.
 Press	Trykk på en tast...
-Hud	Mikrofonindikator
+Hud	Talechatindikator
 Markers	Vis markører over spillere som snakker
 EnableMic	Aktiver mikrofon
 EnableAll	Slå på lyden for andre spillere
 Nearby	I nærheten
 World	I denne verden
-Error	Mikrofonfeil. Sjekk inndataenheten.
+Error	Mikrofonfeil. Sjekk inngangsenheten.
 Local	Lokal test. Sending blokkert.
 Server	Servergrense
-Allowed	Ett anrop per minutt med omtrentlige koordinater.
-Privacy	En samtale per minutt. Deler omtrentlige koordinater.
+Privacy	Ett verdensanrop per minutt. Omtrentlige koordinater sendes selv om du er skjult på kartet.
 Voices	Stemmer
 Muted	Mikrofonen er dempet
-Signal	Ingen mikrofonsignal
+Signal	Ikke noe mikrofonsignal
 Blocked	Samtaler deaktivert av server
-Wait	Tid til neste samtale
+Wait	Til neste verdensanrop: {0}
 Nobody	Ingen lyttere i denne verden
-Again	Trykk igjen for å ringe
+Again	Slipp tasten og trykk på nytt for å rope
 Alone	Ingen lyttere i nærheten
-Sending	Du snakker
+Sending	Sender lyd
 Waiting	Venter på taleinndata
 Deaf	Innkommende stemmer er dempet
 Conflict	Denne hurtigtasten er allerede i bruk for talechat.
-Result	Terskel basert på romstøy
-Db	dB
+Result	Terskel basert på romstøy: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Inngang
+Transmission	Sending
+Tests	Tester
+Playback	Avspilling
+Acoustics	Akustikk
+Advanced	Avansert
+Bindings	Tastebindinger
+Display	Visning

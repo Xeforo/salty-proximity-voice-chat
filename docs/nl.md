@@ -6,48 +6,48 @@
 
 Installeer de mod op de computer van elke speler. Gebruik de Steam-versie van Valheim met crossplay uitgeschakeld. Spelers zonder de mod kunnen meedoen, maar kunnen geen voicechat gebruiken.
 
-Sluit het spel. Installeer BepInExPack Valheim en deze mod met r2modman. Voor handmatige installatie pak je het volgende archief uit in je game- of profielmap: `SaltyProximityVoiceChat.zip`
+Sluit het spel. Installeer BepInExPack Valheim en de mod in r2modman. Importeer een lokale `*-Thunderstore.zip` via **Settings → Import local mod** en start met **Start modded**. Installeer bij handmatige installatie eerst BepInEx en pak dan `SaltyProximityVoiceChat.zip` uit in de gamemap of de hoofdmap van het profiel.
 
 Verwijder bij het upgraden eerst de oude plug-in. Bewaar uw configuratiebestand: `BepInEx/config/salty.proximitychat.cfg`
 
 **De interface volgt de speltaal. De microfoon is standaard geopend. Alle geluiden, inclusief achtergrondgeluiden, worden automatisch naar luisteraars in de buurt binnen een straal van 60 meter gestuurd.**
 
-## Standaardsleutels
+## Standaardtoetsen
 
 - **F8** — Steminstellingen
 - **F9** — Microfoon dempen
 - **F10** — Demp andere spelers
 - **V** — Praat
-- **B** — Roep alle spelers op (maximaal 10 seconden ingedrukt houden)
+- **B** — Oproep aan de hele wereld · Houd de toets maximaal 10 seconden ingedrukt.
 
-Druk op de huidige toets op het tabblad Bediening en druk vervolgens op een nieuwe toets om de binding te wijzigen. Sla uw wijzigingen op met de knop rechtsonder.
+Druk in de spelwereld op F8. Scrol in het tabblad om alle instellingen te zien. Klik bij ‘Bediening → Toetstoewijzing’ op de huidige toets en druk op de nieuwe. Kies ‘Opslaan en sluiten’.
 
 ## Microfoonmodi
 
 - **Ingedrukt houden** — Houd de toets ingedrukt terwijl u spreekt.
-- **Schakel** — Druk één keer om te praten en nogmaals om te stoppen.
-- **Stemactivering** — Als spelers in de buurt zijn, worden alleen geluiden boven de drempel verzonden.
+- **Aan/uit schakelen** — Druk één keer om te praten en nogmaals om te stoppen.
+- **Stemactivering** — Het zenden begint bij de drempel als er luisteraars in de buurt zijn.
 - **Altijd aan** — Alle audio wordt verzonden terwijl luisteraars in de buurt zijn.
 
-Kies uw invoerapparaat met de pijlen. Test uw microfoon met een hoofdtelefoon en pas de versterking aan. De test maakt gebruik van uw microfoon, zelfs als deze is gedempt, maar het geluid blijft op uw computer staan.
+**Microfoon → Invoer / Tests** · Kies uw invoerapparaat met de pijlen. Test uw microfoon met een hoofdtelefoon en pas de versterking aan. De test maakt gebruik van uw microfoon, zelfs als deze is gedempt, maar het geluid blijft op uw computer staan.
 
-Automatische volumeaanpassing stimuleert zachte spraak en beperkt pieken. Verlaag de versterking als het achtergrondgeluid te luid is.
+Automatische volumeaanpassing versterkt zachte spraak en beperkt pieken. Verlaag de versterking als het achtergrondgeluid te luid is.
 
-**Stel de drempel in met behulp van kamergeluid** · Voor stemactivering start u de kalibratie en blijft u 2,5 seconden stil. Pas indien nodig de drempelwaarde en de vertraging na spraak aan.
+**Drempel kalibreren** · Voor stemactivering start u de kalibratie en blijft u 2,5 seconden stil. Pas indien nodig de drempelwaarde en de vertraging na spraak aan.
 
 ## Geluid en spelers
 
 Het kortste van de twee stembereiken is van toepassing. Stemmen vervagen met de afstand. Draai de camera om de luisterrichting te veranderen. Muren, water en kamers beïnvloeden het geluid.
 
-**Stereotest met microfoon** · Gebruik een stereohoofdtelefoon. Spreek tijdens de stereotest voortdurend. De richting verandert elke twee seconden.
+**Geluid → Tests → Stereotest met microfoon** · Gebruik een stereohoofdtelefoon. Spreek tijdens de stereotest voortdurend. De richting verandert elke twee seconden.
 
-Verhoog het binnenkomende volume tot 300% of pas elke speler afzonderlijk aan tot 200%. Als het geluid wegvalt, probeer dan de buffer te vergroten van 30 naar 50 milliseconden.
+**Geluid / Spelers** · Verhoog het binnenkomende volume tot 300% of pas elke speler afzonderlijk aan tot 200%. Als het geluid wegvalt, probeer dan de buffer te vergroten van 30 naar 50 milliseconden.
 
-Sluit je aan bij dezelfde wereld, ga een paar meter uit elkaar staan ​​en wacht tot Steam verbinding maakt. Spreek om de beurt. Als u het menu opent, in de chat typt of naar een ander venster schakelt, stopt de verzending.
+Sluit je aan bij dezelfde wereld, ga een paar meter uit elkaar staan en wacht tot Steam verbinding maakt. Spreek om de beurt. Als u het menu opent, in de chat typt of naar een ander venster schakelt, stopt de verzending.
 
 ## Bellen en privacy
 
-Houd de beltoets ingedrukt om maximaal 10 seconden met alle aangesloten mod-gebruikers te spreken. Laat los om te stoppen. Wacht 60 seconden vanaf het begin van het gesprek voordat u nogmaals op drukt.
+**Oproep aan de hele wereld** · Houd de beltoets ingedrukt om maximaal 10 seconden met alle aangesloten mod-gebruikers te spreken. Laat los om te stoppen. Wacht 60 seconden vanaf het begin van het gesprek voordat u nogmaals op drukt.
 
 Oproepen delen uw geschatte coördinaten in stappen van 8 meter, zelfs als uw positie op de kaart verborgen is. Normale spraakpakketten bevatten geen coördinaten. Als u de microfoon dempt, worden ook oproepen geblokkeerd.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-De server kan het bereik beperken tot 3 en 60 meter. Met de volgende instelling worden oproepen voor iedereen uitgeschakeld: `AllowShout = false`
+`MaxRadius` stelt een bovengrens van 3 tot 60 m in voor gewone spraak. `AllowShout = false` schakelt het verzenden en ontvangen van wereldwijde oproepen uit op compatibele clients.
 
 Compatibele clients passen deze regels toe zonder hun opgeslagen instellingen te wijzigen. Oudere of gewijzigde clients kunnen ze negeren. Serverregels zijn alleen getest met gesimuleerde verbindingen.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-De eerste drie meter staan ​​op vol volume. Het kortere bereik gekozen door de speler of de serveerder is van toepassing. Op die afstand vervaagt het geluid tot stilte.
+Standaard neemt het volume door afstand niet af binnen 3 m. Het kleinste bereik van beide spelers en de serverlimiet geldt. Op die grens is de stem niet meer te horen.
 
 De microfoonversterking is standaard 400%. Automatische nivellering werkt vóór het coderen en is ook van toepassing op oproepen. De meter en kalibratie gebruiken het niveau vóór de automatische correctie.
 
-De geluidsbuffer is in stappen van 10 in te stellen van 10 tot 80 milliseconden. Wijzigingen worden van kracht zodra na een pauze van meer dan één seconde de volgende audiobron start.
+De audiobuffer is instelbaar van 10 tot 80 ms in stappen van 10 ms. De nieuwe waarde geldt voor nieuwe spraakbronnen. Een bron voor gewone spraak verdwijnt na één seconde zonder pakketten.
 
-Steen blokkeert meer geluid dan hout. Verminder muurdemping om stemmen duidelijker te horen. Bij nul is de obstakeldetectie uitgeschakeld. Een stevige barrière verbergt de markering boven de luidspreker.
+Steen dempt stemmen sterker dan hout. Verlaag de demping door muren om stemmen beter te verstaan. Bij 0% worden obstakels niet gecontroleerd. Een massieve barrière verbergt het pictogram boven de speler die praat.
 
 Reflecties zijn het sterkst binnenshuis en ondergronds. Door reflecties op nul te zetten, wordt de afzonderlijke echo voor oproepen niet uitgeschakeld. Onder water worden hoge frequenties gedempt.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Pakketnummers worden elke 65536 frames herhaald. Hiaten kunnen worden veroorzaakt door filtering of veranderingen in de afstand. Steam rapporteert de heen- en terugreistijd. De metingen eindigen bij de Unity-mixer en kunnen de exacte vertraging van microfoon naar hoofdtelefoon niet bepalen.
 
-## Bouwen vanuit de bron
+## Bouwen vanuit de broncode
 
 Installeer op Linux de volgende hulpprogramma's en gebruik de onderstaande opdrachten. Stel de twee omgevingsvariabelen in als uw game en profiel verschillende paden gebruiken. Bij de tests wordt gebruik gemaakt van gesimuleerde gegevens.
 

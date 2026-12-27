@@ -6,48 +6,48 @@
 
 Settu upp modið á tölvu hvers leikmanns. Notaðu Steam útgáfuna af Valheim með slökkt á krossspilun. Spilarar án mótsins geta tekið þátt en geta ekki notað raddspjall.
 
-Lokaðu leiknum. Settu upp BepInExPack Valheim og þetta mod með r2modman. Fyrir handvirka uppsetningu skaltu draga eftirfarandi skjalasafn út í leikinn eða prófílmöppuna þína: `SaltyProximityVoiceChat.zip`
+Lokaðu leiknum. Settu upp BepInExPack Valheim og viðbótina í r2modman. Flyttu inn staðbundna `*-Thunderstore.zip` skrá með **Settings → Import local mod** og ræstu með **Start modded**. Við handvirka uppsetningu skaltu fyrst setja upp BepInEx og afþjappa `SaltyProximityVoiceChat.zip` í leikjamöppuna eða rót prófílsins.
 
 Þegar þú uppfærir skaltu fjarlægja gamla viðbótina fyrst. Haltu stillingarskránni þinni: `BepInEx/config/salty.proximitychat.cfg`
 
 **Viðmótið fylgir leiktungumálinu. Hljóðneminn er sjálfgefið opinn. Öll hljóð, þar á meðal bakgrunnshljóð, eru send sjálfkrafa til nálægra hlustenda innan 60 metra.**
 
-## Sjálfgefin lyklar
+## Sjálfgefnir takkar
 
 - **F8** — Raddstillingar
 - **F9** — Slökkva á hljóðnema
-- **F10** — Þagga aðra leikmenn
+- **F10** — Þagga niður í öðrum leikmönnum
 - **V** — Talaðu
-- **B** — Hringdu í alla leikmenn (haltu í allt að 10 sekúndur)
+- **B** — Heimskall · Haltu takkanum inni í allt að 10 sekúndur.
 
-Ýttu á núverandi takka á stýringaflipanum og ýttu síðan á nýjan takka til að breyta bindingunni. Vistaðu breytingarnar þínar með hnappinum neðst til hægri.
+Ýttu á F8 í leikheiminum. Flettu innan flipans til að sjá allar stillingar. Undir „Stýringar → Lyklastillingar“ skaltu smella á núverandi takka og ýta á þann nýja. Veldu „Vista og loka“.
 
 ## Hljóðnemastillingar
 
 - **Haltu til að tala** — Haltu takkanum inni á meðan þú talar.
 - **Skipta** — Ýttu einu sinni til að tala og aftur til að hætta.
-- **Raddvirkjun** — Þegar leikmenn eru nálægt eru aðeins hljóð yfir viðmiðunarmörkum send.
+- **Raddvirkjun** — Ef hlustendur eru innan sviðs hefst sending þegar hljóðið nær þröskuldinum.
 - **Alltaf á** — Allt hljóð er sent á meðan hlustendur eru nálægt.
 
-Veldu innsláttartækið þitt með örvunum. Prófaðu hljóðnemann þinn með heyrnartólum og stilltu styrkinn. Prófið notar hljóðnemann þinn jafnvel þegar hann er slökktur, en hljóðið er áfram í tölvunni þinni.
+**Hljóðnemi → Inntak / Prófanir** · Veldu innsláttartækið þitt með örvunum. Prófaðu hljóðnemann þinn með heyrnartólum og stilltu styrkinn. Prófið notar hljóðnemann þinn jafnvel þegar hann er slökktur, en hljóðið er áfram í tölvunni þinni.
 
-Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Dragðu úr ávinningi ef bakgrunnshljóð er of hátt.
+Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Dragðu úr styrkingu ef bakgrunnshljóð er of hátt.
 
-**Stilltu þröskuld með því að nota herbergishávaða** · Fyrir raddvirkjun, byrjaðu kvörðun og vertu hljóður í 2,5 sekúndur. Stilltu þröskuldinn og seinkun eftir ræðu ef þörf krefur.
+**Kvarða þröskuld** · Fyrir raddvirkjun, byrjaðu kvörðun og vertu hljóður í 2,5 sekúndur. Stilltu þröskuldinn og seinkun eftir ræðu ef þörf krefur.
 
-## Hljóð og spilarar
+## Hljóð og leikmenn
 
 Stærsta raddsviðið af tveimur á við. Raddir dofna með fjarlægð. Snúðu myndavélinni til að breyta hlustunarstefnu. Veggir, vatn og herbergi hafa áhrif á hljóðið.
 
-**Stereo próf með hljóðnema** · Notaðu steríó heyrnartól. Talaðu stöðugt meðan á hljómtæki prófinu stendur. Stefnan breytist á tveggja sekúndna fresti.
+**Hljóð → Prófanir → Stereo próf með hljóðnema** · Notaðu steríó heyrnartól. Talaðu stöðugt meðan á hljómtæki prófinu stendur. Stefnan breytist á tveggja sekúndna fresti.
 
-Auktu hljóðstyrk innkomna um allt að 300% eða stilltu hvern spilara fyrir sig allt að 200%. Ef hljóð rofnar, reyndu að auka biðminni úr 30 í 50 millisekúndur.
+**Hljóð / Leikmenn** · Auktu hljóðstyrk innkomna um allt að 300% eða stilltu hvern leikmann fyrir sig allt að 200%. Ef hljóð rofnar, reyndu að auka biðminni úr 30 í 50 millisekúndur.
 
 Vertu með í sama heiminum, stattu með nokkurra metra millibili og bíddu eftir að Steam tengist. Skiptist á að tala. Með því að opna valmyndina, slá inn spjall eða skipta yfir í annan glugga stöðvast sending.
 
 ## Símtöl og næði
 
-Haltu hringitakkanum inni til að tala við alla tengda modnotendur í allt að 10 sekúndur. Slepptu til að stoppa. Bíddu í 60 sekúndur frá upphafi símtals áður en þú ýtir aftur á.
+**Heimskall** · Haltu hringitakkanum inni til að tala við alla tengda modnotendur í allt að 10 sekúndur. Slepptu til að stoppa. Bíddu í 60 sekúndur frá upphafi símtals áður en þú ýtir aftur á.
 
 Símtöl deila áætluðum hnitum þínum í 8 metra skrefum, jafnvel þótt staðsetning þín sé falin á kortinu. Venjulegir talpakkar innihalda engin hnit. Að slökkva á hljóðnemanum lokar einnig á símtöl.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Miðlarinn getur takmarkað drægni við á milli 3 og 60 metra. Eftirfarandi stilling slekkur á símtölum fyrir alla: `AllowShout = false`
+`MaxRadius` setur hámarksdrægi venjulegs tals, 3–60 m. `AllowShout = false` slekkur á sendingu og móttöku heimskalla í samhæfum biðlurum.
 
 Samhæfðir viðskiptavinir nota þessar reglur án þess að breyta vistuðum stillingum þeirra. Eldri eða breyttir viðskiptavinir geta hunsað þá. Netþjónareglur hafa aðeins verið prófaðar með hermuðum tengingum.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Fyrstu þrír metrarnir eru á fullu magni. Styttra svið sem annað hvort leikmaður eða þjónn valdi á við. Hljóðið dofnar í þögn í þeirri fjarlægð.
+Sjálfgefið dregur fjarlægð ekki úr hljóðstyrk fyrstu 3 metrana. Minnsta taldrægið í stillingum beggja leikmanna og mörkum netþjónsins gildir. Við þau mörk hverfur röddin.
 
 Hljóðnemaaukningin er sjálfgefið 400%. Sjálfvirk jöfnun virkar fyrir kóðun og á einnig við um símtöl. Mælirinn og kvörðunin nota stigið fyrir sjálfvirka leiðréttingu.
 
-Hægt er að stilla hljóðminnið frá 10 til 80 millisekúndum í 10 skrefum. Breytingar taka gildi þegar næsti hljóðgjafi byrjar eftir meira en eina sekúndu hlé.
+Hljóðbiðminni má stilla frá 10 til 80 ms í 10 ms skrefum. Nýja gildið gildir um nýja hljóðgjafa. Hljóðgjafi venjulegs tals er fjarlægður eftir eina sekúndu án pakka.
 
-Steinn blokkar meira hljóð en tré. Dragðu úr veggdeyfingu til að heyra raddir skýrari. Við núll er hindrunargreining óvirk. Sterk hindrun felur merkið fyrir ofan hátalarann.
+Steinn deyfir tal meira en viður. Minnkaðu deyfingu í gegnum veggi til að heyra tal skýrar. Við 0% er ekki leitað að hindrunum. Heil hindrun felur merkið yfir leikmanninum sem talar.
 
 Endurskin eru sterkust innandyra og neðanjarðar. Að stilla endurkast á núll slekkur ekki á sérstöku bergmálinu fyrir símtöl. Neðansjávar er há tíðni deyfð.
 
@@ -109,7 +109,7 @@ Fjarlægð er mæld frá karakternum þínum. Ef báðar hliðar hljóma eins í
 
 Prófaðu með tveimur spilurum með sömu mod útgáfa. Bíddu í tíu sekúndur, talaðu rólega og venjulega, berðu svo saman opna hurð og lokuð hurð í sömu fjarlægð. Athugaðu hvenær truflanir verða.
 
-Farðu venjulega úr leiknum og vistaðu alla setu möppuna úr hverri tölvu. Síðustu fimm fundir eru haldnir. Leitaðu að samantektinni og viðburðaskrám í þessari möppu: `BepInEx/SaltyProximityVoiceChatLogs/` → `summary.txt`, `events-*.csv`
+Farðu venjulega úr leiknum og vistaðu alla setu möppuna úr hverri tölvu. Skrár síðustu fimm lota eru geymdar. Leitaðu að samantektinni og viðburðaskrám í þessari möppu: `BepInEx/SaltyProximityVoiceChatLogs/` → `summary.txt`, `events-*.csv`
 
 Ef möppuna vantar skaltu athuga eftirfarandi annál fyrir hleðsluvillur. Þessi annál getur innihaldið persónulegar upplýsingar. `BepInEx/LogOutput.log`
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Pakkanúmer endurtaka hverja 65536 ramma. Bil geta stafað af síun eða breytingum á fjarlægð. Steam tilkynnir um tíma fram og til baka. Mælingarnar enda á Unity hrærivélinni og geta ekki ákvarðað nákvæma töf frá hljóðnema yfir í heyrnartól.
 
-## Bygging frá uppruna
+## Smíði úr frumkóða
 
 Í Linux skaltu setja upp eftirfarandi verkfæri og nota skipanirnar hér að neðan. Stilltu umhverfisbreyturnar tvær ef leikurinn þinn og prófíllinn nota mismunandi leiðir. Prófin nota hermagögn.
 

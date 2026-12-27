@@ -8,7 +8,7 @@ Voice	Raddvirkjun
 Open	Alltaf á
 HoldHint	Haltu takkanum inni á meðan þú talar.
 ToggleHint	Ýttu einu sinni til að tala og aftur til að hætta.
-VoiceHint	Þegar leikmenn eru nálægt eru aðeins hljóð yfir viðmiðunarmörkum send.
+VoiceHint	Ef hlustendur eru innan sviðs hefst sending þegar hljóðið nær þröskuldinum.
 OpenHint	Allt hljóð er sent á meðan hlustendur eru nálægt.
 On	Virkt
 Off	Óvirkt
@@ -17,69 +17,76 @@ Done	Vista og loka
 Source	Inntakstæki
 Default	Sjálfgefinn hljóðnemi
 Gain	Hljóðnemaaukning
-Level	Stilla hljóðstyrk hljóðnemans sjálfkrafa
+Level	Sjálfvirk hljóðnemastilling
 Threshold	Raddþröskuldur
-Tail	Töf eftir ræðu
+Tail	Sending eftir tal
 Limit	Þröskuldur
 Stop	Hættu prófi
 Test	Prófa hljóðnema
-Quiet	Vertu hljóður
-Calibrate	Stilltu þröskuld með því að nota herbergishávaða
+Quiet	Hafðu hljótt
+Calibrate	Kvarða þröskuld
 Left	Vinstri
 Front	Fyrir framan
 Right	Hægri
 Back	Fyrir aftan
 Volume	Raddir annarra leikmanna
-Near	Fullt hljóðstyrk upp að
+Near	Fullur hljóðstyrkur að
 Range	Talfjarlægð
-Buffer	Hljóð biðminni
+Buffer	Hljóðbiðminni
 Walls	Dempað við veggi
 Reflections	Hljóðendurkast
 Stereo	Stereo próf með hljóðnema
-Speak	Segðu nokkur orð
+Speak	Haltu áfram að tala
 Room	Bergmál innanhúss
 Headphones	Notaðu heyrnartól. Rödd þín breytir um stefnu á 2 sekúndna fresti.
 Unmute	Kveikja á hljóði
 Mute	Þagga
-Far	Langt í burtu
-Disconnected	Ótengdur
+Far	Óþekkt fjarlægð
+Disconnected	Engin taltenging
 Call	Heimskall
 Outside	Utan sviðs
 Speaking	Talandi
 Connected	Tengdur
 Empty	Það eru engir aðrir Steam leikmenn í þessum heimi ennþá.
-Saved	Hljóðstyrks- og hljóðleysisvalkostirnir þínir eru vistaðir sérstaklega fyrir hvern spilara.
+Saved	Hljóðstyrkur og þöggun vistast fyrir hvern leikmann.
 Talk	Talaðu
 Settings	Raddstillingar
 MuteMic	Slökkva á hljóðnema
-MuteAll	Þagga aðra leikmenn
-Broadcast	Hringdu í alla leikmenn (haltu í allt að 10 sekúndur)
+MuteAll	Þagga niður í öðrum leikmönnum
+Broadcast	Haltu takkanum inni í allt að 10 sekúndur.
 Press	Ýttu á takka…
-Hud	Hljóðnemavísir
+Hud	Staða talspjalls
 Markers	Sýndu merki fyrir ofan leikmenn sem eru að tala
 EnableMic	Virkja hljóðnema
 EnableAll	Kveiktu á hljóði í öðrum spilurum
 Nearby	Nálægt
 World	Í þessum heimi
-Error	Hljóðnema villa. Athugaðu inntakstækið.
+Error	Villa í hljóðnema. Athugaðu inntakstækið.
 Local	Staðbundið próf. Lokað fyrir sendingu.
 Server	Takmörk netþjóns
-Allowed	Eitt símtal á mínútu með áætluðum hnitum.
-Privacy	Eitt símtal á mínútu. Deilir áætluðum hnitum.
+Privacy	Eitt heimskall á mínútu. Áætluð hnit eru send þótt staðsetning þín sé falin á kortinu.
 Voices	Raddir
 Muted	Hljóðnemi slökktur
 Signal	Ekkert hljóðnemamerki
 Blocked	Símtöl slökkt af netþjóni
-Wait	Tími til næsta símtals
+Wait	Næsta heimskall eftir {0}
 Nobody	Engir hlustendur í þessum heimi
-Again	Ýttu aftur til að hringja
+Again	Slepptu takkanum og ýttu aftur til að kalla
 Alone	Engir hlustendur nálægt
-Sending	Þú ert að tala
+Sending	Sendir hljóð
 Waiting	Bíður eftir raddinntak
 Deaf	Innkomnar raddir þaggaðar
 Conflict	Þessi flýtilykill er þegar í notkun fyrir talspjall.
-Result	Þröskuldur byggður á hávaða í herbergi
-Db	dB
+Result	Þröskuldur byggður á hávaða í herbergi: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Inntak
+Transmission	Sending
+Tests	Prófanir
+Playback	Spilun
+Acoustics	Hljómburður
+Advanced	Ítarlegt
+Bindings	Lyklastillingar
+Display	Birting

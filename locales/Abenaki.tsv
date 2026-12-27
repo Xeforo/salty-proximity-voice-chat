@@ -20,11 +20,11 @@ Gain	Mic ±
 Level	Alôdowaa · Auto ±
 Threshold	Klozimek · dB
 Tail	Kakizi klozimek
-Limit	dB
+Limit	dBFS
 Stop	Akwi
 Test	Kwagwatsido mic
 Quiet	Chigabi
-Calibrate	Alômsagw · Kwagwatsido dB
+Calibrate	Alômsagw · dB
 Left	Pôjiwi
 Front	Nikôniwi
 Right	Alnakaiwi
@@ -41,7 +41,7 @@ Room	Alômigwôma · Wakawaalek
 Headphones	Tbestamasi · Pôjiwi, nikôniwi, alnakaiwi, wazwawi · 2 s
 Unmute	Tbestawa
 Mute	Akwi tbestawa
-Far	Almakiwiga
+Far	—
 Disconnected	Ôda · Steam
 Call	Saskwawôgan
 Outside	Almakiwik
@@ -53,7 +53,7 @@ Talk	Klozi
 Settings	Klolômek · Azwatôzik
 MuteMic	Mic · Chigabi
 MuteAll	Akwi tbestawa
-Broadcast	Saskwawôgan · Azitta pazgo · Kagalna 10 s
+Broadcast	Saskwawôgan · Kagalna 10 s
 Press	Patnes…
 Hud	Mic · Kinawitigan
 Markers	Kalozit · Kinawitiganal
@@ -64,13 +64,12 @@ World	Wskitgamigw
 Error	Mic · Ôda alkwazik · Kwagwatsido mic
 Local	Kwagwatsido · Ôda Steam
 Server	Adalmôwhlômek
-Allowed	1 / 60 s · Aki (x,y,z) ±8 m
-Privacy	1 / 60 s · Aki (x,y,z) ±8 m
+Privacy	1 / 60 s · Aki (x,y,z) · 8 m
 Voices	Klozimek
 Muted	Mic · Chigabi
 Signal	Mic · Ôda alkwazik
 Blocked	Adalmôwhlômek · Ôda saskwawôgan
-Wait	Saskwawôgan · Skawi
+Wait	Saskwawôgan · Skawi: {0}
 Nobody	Wskitgamigw · Ôda awani
 Again	Saskwawôgan · Mina
 Alone	Pasojiwi · Ôda awani
@@ -78,8 +77,16 @@ Sending	Klozi
 Waiting	Skawi · Klozimek
 Deaf	Ôda tbestawa
 Conflict	Patnes · Kakizi!
-Result	Alômsagw · dB
-Db	dB
+Result	Alômsagw: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Mic
+Transmission	Klozimek
+Tests	Kwagwatsido
+Playback	Alkwazik
+Acoustics	Wagôlosen · Wakawaalek
+Advanced	±
+Bindings	Patnesal
+Display	Kinawitiganal

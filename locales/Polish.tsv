@@ -8,7 +8,7 @@ Voice	Aktywacja głosem
 Open	Zawsze włączone
 HoldHint	Przytrzymaj klawisz podczas mówienia.
 ToggleHint	Naciśnij raz, aby mówić i ponownie, aby zatrzymać.
-VoiceHint	Kiedy gracze znajdują się w pobliżu, wysyłane są tylko dźwięki powyżej progu.
+VoiceHint	Nadawanie rozpoczyna się po osiągnięciu progu, jeśli w zasięgu są słuchacze.
 OpenHint	Cały dźwięk jest wysyłany, gdy słuchacze znajdują się w pobliżu.
 On	Włączone
 Off	Wyłączone
@@ -17,14 +17,14 @@ Done	Zapisz i zamknij
 Source	Urządzenie wejściowe
 Default	Domyślny mikrofon
 Gain	Wzmocnienie mikrofonu
-Level	Automatycznie dostosuj głośność mojego mikrofonu
-Threshold	Próg głosu
-Tail	Opóźnienie po przemówieniu
+Level	Automatyczny poziom mikrofonu
+Threshold	Próg aktywacji
+Tail	Nadawanie po wypowiedzi
 Limit	Próg
 Stop	Zatrzymaj test
-Test	Mikrofon testowy
+Test	Sprawdź mikrofon
 Quiet	Zachowaj ciszę
-Calibrate	Ustaw próg na podstawie szumu pomieszczenia
+Calibrate	Skalibruj próg
 Left	Po lewej
 Front	Z przodu
 Right	Po prawej
@@ -33,29 +33,29 @@ Volume	Głosy innych graczy
 Near	Pełna głośność do
 Range	Odległość mówienia
 Buffer	Bufor audio
-Walls	Stłumienie przez ściany
+Walls	Tłumienie przez ściany
 Reflections	Odbicia dźwiękowe
 Stereo	Test stereo z mikrofonem
-Speak	Powiedz kilka słów
+Speak	Mów dalej
 Room	Echa w pomieszczeniach
 Headphones	Noś słuchawki. Twój głos zmienia kierunek co 2 sekundy.
 Unmute	Wyłącz wyciszenie
 Mute	Wycisz
-Far	Daleko
-Disconnected	Rozłączony
-Call	Dalekie wołanie
+Far	Nieznana odległość
+Disconnected	Brak połączenia głosowego
+Call	Zew na cały świat
 Outside	Poza zasięgiem
-Speaking	Mówienie
+Speaking	Mówi
 Connected	Połączono
 Empty	Na tym świecie nie ma jeszcze innych graczy Steam.
-Saved	Twoje ustawienia głośności i wyciszenia są zapisywane osobno dla każdego odtwarzacza.
+Saved	Głośność i wyciszenie zapisywane są osobno dla każdego gracza.
 Talk	Rozmawiaj
 Settings	Ustawienia głosu
 MuteMic	Wyciszenie mikrofonu
 MuteAll	Wycisz innych graczy
-Broadcast	Zadzwoń do wszystkich graczy (przytrzymaj do 10 sekund)
+Broadcast	Przytrzymaj klawisz do 10 sekund.
 Press	Naciśnij klawisz…
-Hud	Wskaźnik mikrofonu
+Hud	Wskaźnik czatu głosowego
 Markers	Pokaż znaczniki nad mówiącymi graczami
 EnableMic	Włącz mikrofon
 EnableAll	Wyłącz wyciszenie innych graczy
@@ -64,22 +64,29 @@ World	W tym świecie
 Error	Błąd mikrofonu. Sprawdź urządzenie wejściowe.
 Local	Test lokalny. Transmisja zablokowana.
 Server	Limit serwera
-Allowed	Jedno połączenie na minutę z przybliżonymi współrzędnymi.
-Privacy	Jedno połączenie na minutę. Udostępnia przybliżone współrzędne.
+Privacy	Jeden zew na minutę. Przybliżone współrzędne są wysyłane nawet przy ukrytej pozycji na mapie.
 Voices	Głosy
 Muted	Mikrofon wyciszony
 Signal	Brak sygnału mikrofonu
 Blocked	Połączenia wyłączone przez serwer
-Wait	Czas do następnego połączenia
+Wait	Do następnego zewu: {0}
 Nobody	Nie ma słuchaczy na tym świecie
-Again	Naciśnij ponownie, aby zadzwonić
+Again	Puść klawisz i naciśnij ponownie, aby zawołać
 Alone	Brak słuchaczy w pobliżu
-Sending	Mówisz
-Waiting	Oczekiwanie na wprowadzenie głosu
+Sending	Nadawanie dźwięku
+Waiting	Oczekiwanie na dźwięk
 Deaf	Przychodzące głosy są wyciszone
 Conflict	Ten skrót klawiaturowy jest już używany w przypadku czatu głosowego.
-Result	Próg oparty na hałasie w pomieszczeniu
-Db	dB
+Result	Próg oparty na hałasie w pomieszczeniu: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Wejście
+Transmission	Nadawanie
+Tests	Testy
+Playback	Odtwarzanie
+Acoustics	Akustyka
+Advanced	Zaawansowane
+Bindings	Przypisanie klawiszy
+Display	Wyświetlanie

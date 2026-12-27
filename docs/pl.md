@@ -6,50 +6,50 @@
 
 Zainstaluj mod na komputerze każdego gracza. Użyj wersji Valheim na platformie Steam z wyłączoną grą krzyżową. Gracze bez moda mogą dołączyć, ale nie mogą korzystać z czatu głosowego.
 
-Zamknij grę. Zainstaluj BepInExPack Valheim i ten mod za pomocą r2modman. W przypadku instalacji ręcznej wypakuj następujące archiwum do folderu z grą lub profilem: `SaltyProximityVoiceChat.zip`
+Zamknij grę. Zainstaluj BepInExPack Valheim i mod w r2modman. Aby zaimportować lokalny `*-Thunderstore.zip`, użyj **Settings → Import local mod**. Uruchom grę przyciskiem **Start modded**. Przy instalacji ręcznej najpierw zainstaluj BepInEx, a następnie rozpakuj `SaltyProximityVoiceChat.zip` w głównym folderze gry lub profilu.
 
 Podczas aktualizacji najpierw usuń starą wtyczkę. Zachowaj plik konfiguracyjny: `BepInEx/config/salty.proximitychat.cfg`
 
 **Interfejs jest zgodny z językiem gry. Mikrofon jest domyślnie otwarty. Wszystkie dźwięki, w tym dźwięki tła, są automatycznie wysyłane do pobliskich słuchaczy w promieniu 60 metrów.**
 
-## Domyślne klucze
+## Domyślne klawisze
 
 - **F8** — Ustawienia głosu
 - **F9** — Wyciszenie mikrofonu
 - **F10** — Wycisz innych graczy
 - **V** — Rozmawiaj
-- **B** — Zadzwoń do wszystkich graczy (przytrzymaj do 10 sekund)
+- **B** — Zew na cały świat · Przytrzymaj klawisz do 10 sekund.
 
-Naciśnij bieżący klawisz na karcie sterowania, a następnie naciśnij nowy klawisz, aby zmienić powiązanie. Zapisz zmiany za pomocą przycisku w prawym dolnym rogu.
+Naciśnij F8 w świecie gry. Przewiń zawartość karty, aby zobaczyć wszystkie ustawienia. W sekcji „Sterowanie → Przypisanie klawiszy” kliknij aktualny klawisz i naciśnij nowy. Wybierz „Zapisz i zamknij”.
 
 ## Tryby mikrofonu
 
 - **Przytrzymaj** — Przytrzymaj klawisz podczas mówienia.
 - **Przełącz** — Naciśnij raz, aby mówić i ponownie, aby zatrzymać.
-- **Aktywacja głosem** — Kiedy gracze znajdują się w pobliżu, wysyłane są tylko dźwięki powyżej progu.
+- **Aktywacja głosem** — Nadawanie rozpoczyna się po osiągnięciu progu, jeśli w zasięgu są słuchacze.
 - **Zawsze włączone** — Cały dźwięk jest wysyłany, gdy słuchacze znajdują się w pobliżu.
 
-Wybierz urządzenie wejściowe za pomocą strzałek. Przetestuj swój mikrofon za pomocą słuchawek i dostosuj wzmocnienie. W teście używany jest mikrofon nawet po wyciszeniu, ale dźwięk pozostaje na komputerze.
+**Mikrofon → Wejście / Testy** · Wybierz urządzenie wejściowe za pomocą strzałek. Przetestuj swój mikrofon za pomocą słuchawek i dostosuj wzmocnienie. W teście używany jest mikrofon nawet po wyciszeniu, ale dźwięk pozostaje na komputerze.
 
 Automatyczna regulacja głośności wzmacnia cichą mowę i ogranicza szczyty. Zmniejsz wzmocnienie, jeśli szum tła jest zbyt głośny.
 
-**Ustaw próg na podstawie szumu pomieszczenia** · Aby aktywować głos, rozpocznij kalibrację i zachowaj ciszę przez 2,5 sekundy. W razie potrzeby dostosuj próg i opóźnienie po mowie.
+**Skalibruj próg** · Aby aktywować głos, rozpocznij kalibrację i zachowaj ciszę przez 2,5 sekundy. W razie potrzeby dostosuj próg i czas nadawania po wypowiedzi.
 
 ## Dźwięk i gracze
 
 Obowiązuje krótszy z dwóch zakresów głosu. Głosy zanikają wraz z odległością. Obróć kamerę, aby zmienić kierunek słuchania. Ściany, woda i pomieszczenia wpływają na dźwięk.
 
-**Test stereo z mikrofonem** · Używaj słuchawek stereo. Podczas testu stereo mów ciągle. Kierunek zmienia się co dwie sekundy.
+**Dźwięk → Testy → Test stereo z mikrofonem** · Używaj słuchawek stereo. Podczas testu stereo mów ciągle. Kierunek zmienia się co dwie sekundy.
 
-Zwiększ głośność przychodzącą do 300% lub dostosuj każdego odtwarzacza osobno do 200%. Jeśli dźwięk zaniknie, spróbuj zwiększyć bufor z 30 do 50 milisekund.
+**Dźwięk / Gracze** · Zwiększ głośność przychodzącą do 300% lub dostosuj każdego odtwarzacza osobno do 200%. Jeśli dźwięk zaniknie, spróbuj zwiększyć bufor z 30 do 50 milisekund.
 
 Dołącz do tego samego świata, stań kilka metrów od siebie i poczekaj, aż Steam się połączy. Mówicie na zmianę. Otwarcie menu, wpisanie na czacie lub przejście do innego okna powoduje zatrzymanie transmisji.
 
 ## Rozmowy i prywatność
 
-Przytrzymaj klawisz połączenia, aby porozmawiać ze wszystkimi podłączonymi użytkownikami modów przez maksymalnie 10 sekund. Zwolnij, aby zatrzymać. Poczekaj 60 sekund od rozpoczęcia połączenia przed ponownym naciśnięciem.
+**Zew na cały świat** · Przytrzymaj klawisz połączenia, aby porozmawiać ze wszystkimi podłączonymi użytkownikami modów przez maksymalnie 10 sekund. Zwolnij, aby zatrzymać. Poczekaj 60 sekund od rozpoczęcia połączenia przed ponownym naciśnięciem.
 
-Połączenia udostępniają Twoje przybliżone współrzędne z dokładnością do 8 metrów, nawet jeśli Twoja pozycja jest ukryta na mapie. Normalne pakiety mowy nie zawierają współrzędnych. Wyciszenie mikrofonu blokuje także połączenia.
+Połączenia udostępniają Twoje przybliżone współrzędne zaokrąglone do siatki co 8 metrów, nawet jeśli Twoja pozycja jest ukryta na mapie. Normalne pakiety mowy nie zawierają współrzędnych. Wyciszenie mikrofonu blokuje także połączenia.
 
 Głos jest przesyłany bezpośrednio pomiędzy graczami za pośrednictwem Steam. Lokalna diagnostyka rejestruje czasy, poziomy i odległości bez nagrywania dźwięku. Zachowaj prywatność swojej konfiguracji, ponieważ zawiera identyfikatory Steam. Aby wyłączyć rejestrowanie, ustaw:
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Serwer może ograniczyć zasięg do od 3 do 60 metrów. Poniższe ustawienie wyłącza połączenia dla wszystkich: `AllowShout = false`
+`MaxRadius` wyznacza górny limit od 3 do 60 m dla zwykłej rozmowy. `AllowShout = false` wyłącza nadawanie i odbieranie zewów na zgodnych klientach.
 
 Kompatybilni klienci stosują te reguły bez zmiany zapisanych ustawień. Starsi lub zmodyfikowani klienci mogą je zignorować. Reguły serwera zostały przetestowane wyłącznie z symulowanymi połączeniami.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Pierwsze trzy metry mają pełną głośność. Obowiązuje krótszy zasięg wybrany przez gracza lub serwer. Z tej odległości dźwięk cichnie.
+Domyślnie odległość nie tłumi głosu przez pierwsze 3 m. Obowiązuje najmniejszy zasięg z ustawień obu graczy i limitu serwera. Na tej granicy głos całkowicie cichnie.
 
 Domyślnie wzmocnienie mikrofonu wynosi 400%. Automatyczne poziomowanie działa przed kodowaniem i dotyczy również połączeń. Miernik i kalibracja korzystają z poziomu sprzed automatycznej korekty.
 
-Bufor dźwięku można ustawić w zakresie od 10 do 80 milisekund w krokach co 10. Zmiany zaczną obowiązywać, gdy po przerwie trwającej dłużej niż jedną sekundę uruchomi się następne źródło dźwięku.
+Bufor dźwięku można ustawić od 10 do 80 ms co 10 ms. Zmiana dotyczy nowych źródeł głosu. Źródło zwykłej rozmowy jest usuwane po sekundzie bez pakietów.
 
-Kamień blokuje więcej dźwięków niż drewno. Zmniejsz tłumienie ścian, aby wyraźniej słyszeć głosy. Przy zera wykrywanie przeszkód jest wyłączone. Solidna bariera ukrywa znacznik nad głośnikiem.
+Kamień tłumi głos mocniej niż drewno. Zmniejsz tłumienie ścian, aby lepiej rozumieć rozmówców. Przy 0% przeszkody nie są sprawdzane. Lita przeszkoda zasłania znacznik nad mówiącym graczem.
 
 Odbicia są najsilniejsze w pomieszczeniach i pod ziemią. Ustawienie odbić na zero nie wyłącza oddzielnego echa dla połączeń. Pod wodą wysokie częstotliwości są tłumione.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Numery pakietów powtarzają się co 65536 ramek. Luki mogą być spowodowane filtrowaniem lub zmianami odległości. Steam zgłasza czas podróży w obie strony. Pomiary kończą się na mikserze Unity i nie mogą określić dokładnego opóźnienia między mikrofonem a słuchawkami.
 
-## Budowanie ze źródła
+## Kompilacja z kodu źródłowego
 
 W systemie Linux zainstaluj następujące narzędzia i użyj poniższych poleceń. Ustaw dwie zmienne środowiskowe, jeśli Twoja gra i profil korzystają z różnych ścieżek. W testach wykorzystywane są symulowane dane.
 

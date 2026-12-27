@@ -6,7 +6,7 @@
 
 Instalējiet modi katra spēlētāja datorā. Izmantojiet Valheim Steam versiju ar izslēgtu šķērsspēli. Spēlētāji bez modifikācijas var pievienoties, bet nevar izmantot balss tērzēšanu.
 
-Aizveriet spēli. Instalējiet BepInExPack Valheim un šo modi ar r2modman. Manuālai instalēšanai izņemiet šo arhīvu savā spēlē vai profila mapē: `SaltyProximityVoiceChat.zip`
+Aizveriet spēli. Ar r2modman instalējiet BepInExPack Valheim un modifikāciju. Vietējo `*-Thunderstore.zip` importējiet ar **Settings → Import local mod** un palaidiet spēli ar **Start modded**. Manuāli vispirms instalējiet BepInEx, tad atspiediet `SaltyProximityVoiceChat.zip` spēles mapē vai profila saknes mapē.
 
 Veicot jaunināšanu, vispirms noņemiet veco spraudni. Saglabājiet savu konfigurācijas failu: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -17,37 +17,37 @@ Veicot jaunināšanu, vispirms noņemiet veco spraudni. Saglabājiet savu konfig
 - **F8** — Balss iestatījumi
 - **F9** — Izslēgt mikrofonu
 - **F10** — Izslēdziet skaņu citiem spēlētājiem
-- **V** — Runājiet
-- **B** — Zvanīt visiem spēlētājiem (turiet līdz 10 sekundēm)
+- **V** — Runāt / pārslēgt
+- **B** — Sauciens visai pasaulei · Turiet nospiestu līdz 10 sekundēm.
 
-Nospiediet pašreizējo taustiņu vadības cilnē, pēc tam nospiediet jaunu taustiņu, lai mainītu iesiešanu. Saglabājiet izmaiņas, izmantojot pogu apakšējā labajā stūrī.
+Spēles pasaulē nospiediet F8. Ritiniet cilnes saturu, lai redzētu visus iestatījumus. Sadaļā „Vadība → Taustiņu piesaiste” noklikšķiniet uz pašreizējā taustiņa un nospiediet jauno. Izvēlieties „Saglabājiet un aizveriet”.
 
 ## Mikrofona režīmi
 
 - **Turiet, lai runātu** — Runāšanas laikā turiet taustiņu.
 - **Pārslēgt** — Nospiediet vienu reizi, lai runātu, un vēlreiz, lai pārtrauktu.
-- **Balss aktivizēšana** — Kad spēlētāji atrodas tuvumā, tiek sūtītas tikai skaņas, kas pārsniedz slieksni.
+- **Balss aktivizēšana** — Ja tuvumā ir klausītāji, pārraide sākas, kad skaņa sasniedz slieksni.
 - **Vienmēr ieslēgts** — Viss audio tiek nosūtīts, kamēr klausītāji atrodas tuvumā.
 
-Izvēlieties ievades ierīci ar bultiņām. Pārbaudiet savu mikrofonu ar austiņām un noregulējiet pastiprinājumu. Pārbaudē tiek izmantots jūsu mikrofons pat tad, ja tas ir izslēgts, bet skaņa paliek jūsu datorā.
+**Mikrofons → Ievade / Pārbaudes** · Izvēlieties ievades ierīci ar bultiņām. Pārbaudiet savu mikrofonu ar austiņām un noregulējiet pastiprinājumu. Pārbaudē tiek izmantots jūsu mikrofons pat tad, ja tas ir izslēgts, bet skaņa paliek jūsu datorā.
 
 Automātiskā skaļuma regulēšana uzlabo klusu runu un ierobežo maksimumus. Samaziniet pastiprinājumu, ja fona troksnis ir pārāk skaļš.
 
-**Iestatiet slieksni, izmantojot telpas troksni** · Lai aktivizētu balsi, sāciet kalibrēšanu un klusējiet 2,5 sekundes. Ja nepieciešams, pielāgojiet slieksni un aizkavi pēc runas.
+**Kalibrēt slieksni** · Lai aktivizētu balsi, sāciet kalibrēšanu un klusējiet 2,5 sekundes. Ja nepieciešams, pielāgojiet slieksni un aizkavi pēc runas.
 
-## Skaņa un atskaņotāji
+## Skaņa un spēlētāji
 
 Tiek piemērots īsākais no diviem balss diapazoniem. Balsis pazūd līdz ar attālumu. Pagrieziet kameru, lai mainītu klausīšanās virzienu. Sienas, ūdens un telpas ietekmē skaņu.
 
-**Stereo tests ar mikrofonu** · Izmantojiet stereo austiņas. Stereo pārbaudes laikā runājiet nepārtraukti. Virziens mainās ik pēc divām sekundēm.
+**Skaņa → Pārbaudes → Stereo tests ar mikrofonu** · Izmantojiet stereo austiņas. Stereo pārbaudes laikā runājiet nepārtraukti. Virziens mainās ik pēc divām sekundēm.
 
-Palieliniet ienākošo skaļumu līdz 300% vai pielāgojiet katram atskaņotājam atsevišķi līdz 200%. Ja skaņa pārtrūkst, mēģiniet palielināt buferi no 30 līdz 50 milisekundēm.
+**Skaņa / Spēlētāji** · Palieliniet ienākošo skaļumu līdz 300% vai pielāgojiet katram spēlētājam atsevišķi līdz 200%. Ja skaņa pārtrūkst, mēģiniet palielināt buferi no 30 līdz 50 milisekundēm.
 
 Pievienojieties tai pašai pasaulei, stāviet dažu metru attālumā viens no otra un gaidiet, kamēr Steam izveidos savienojumu. Runājiet pārmaiņus. Atverot izvēlni, ierakstot tērzētavā vai pārslēdzoties uz citu logu, pārraide tiek apturēta.
 
 ## Zvani un privātums
 
-Turiet nospiestu zvanīšanas taustiņu, lai runātu ar visiem savienotajiem mod lietotājiem līdz 10 sekundēm. Atlaidiet, lai apturētu. Pagaidiet 60 sekundes no zvana sākuma, pirms nospiediet vēlreiz.
+**Sauciens visai pasaulei** · Turiet nospiestu zvanīšanas taustiņu, lai runātu ar visiem savienotajiem mod lietotājiem līdz 10 sekundēm. Atlaidiet, lai apturētu. Pagaidiet 60 sekundes no zvana sākuma, pirms nospiediet vēlreiz.
 
 Zvani kopīgo jūsu aptuvenās koordinātas ar 8 metru soļiem, pat ja jūsu atrašanās vieta kartē ir paslēpta. Parastās runas paketēs nav koordinātu. Izslēdzot mikrofonu, tiek bloķēti arī zvani.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Serveris var ierobežot diapazonu no 3 līdz 60 metriem. Šis iestatījums atspējo zvanus visiem: `AllowShout = false`
+`MaxRadius` nosaka parastās sarunas maksimālo rādiusu no 3 līdz 60 m. `AllowShout = false` saderīgajiem klientiem izslēdz saucienu sūtīšanu un saņemšanu.
 
 Saderīgi klienti piemēro šos noteikumus, nemainot savus saglabātos iestatījumus. Vecāki vai pārveidoti klienti var tos ignorēt. Servera noteikumi ir pārbaudīti tikai ar simulētiem savienojumiem.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Pirmie trīs metri ir pilnā skaļumā. Piemērots spēlētāja vai servera izvēlētais īsākais diapazons. Tādā attālumā skaņa pazūd līdz klusumam.
+Pēc noklusējuma pirmajos 3 metros attālums skaļumu nesamazina. Tiek izmantots mazākais attālums no abu spēlētāju iestatījumiem un servera ierobežojuma. Pie šīs robežas balss apklust.
 
 Pēc noklusējuma mikrofona pastiprinājums ir 400%. Automātiskā izlīdzināšana darbojas pirms kodēšanas un attiecas arī uz zvaniem. Mērītājs un kalibrēšana izmanto līmeni pirms automātiskās korekcijas.
 
-Skaņas buferi var iestatīt no 10 līdz 80 milisekundēm ar soļiem pa 10. Izmaiņas stājas spēkā, kad nākamais audio avots sākas pēc vairāk nekā vienas sekundes pauzes.
+Audio buferi var iestatīt no 10 līdz 80 ms ar 10 ms soli. Jaunā vērtība attiecas uz jauniem balss avotiem. Parastās sarunas avotu noņem pēc sekundes bez paketēm.
 
-Akmens bloķē vairāk skaņas nekā koks. Samaziniet sienas trokšņa slāpēšanu, lai skaidrāk dzirdētu balsis. Pie nulles šķēršļu noteikšana ir atspējota. Cieta barjera slēpj marķieri virs skaļruņa.
+Akmens slāpē balsi vairāk nekā koks. Lai runu dzirdētu skaidrāk, samaziniet sienu slāpēšanu. Pie 0 % šķēršļus nepārbauda. Ciets šķērslis paslēpj marķieri virs spēlētāja, kurš runā.
 
 Atspīdumi visspēcīgākie ir iekštelpās un pazemē. Atspulgu iestatīšana uz nulli neatspējo atsevišķu zvanu atbalsi. Zemūdens augstās frekvences ir vājinātas.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Pakešu numuri atkārtojas ik pēc 65536 kadriem. Atstarpes var izraisīt filtrēšana vai attāluma izmaiņas. Steam ziņo turp un atpakaļ laiku. Mērījumi beidzas ar Unity mikseri un nevar noteikt precīzu aizkavi no mikrofona līdz austiņām.
 
-## Ēka no avota
+## Būvēšana no pirmkoda
 
 Operētājsistēmā Linux instalējiet tālāk norādītos rīkus un izmantojiet tālāk norādītās komandas. Iestatiet divus vides mainīgos, ja jūsu spēle un profils izmanto dažādus ceļus. Pārbaudēs tiek izmantoti simulēti dati.
 

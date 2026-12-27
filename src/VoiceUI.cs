@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace SaltyProximityVoiceChat
@@ -15,14 +16,17 @@ namespace SaltyProximityVoiceChat
         static readonly Color Shade = new Color(.073f, .049f, .032f, .92f);
         readonly VoiceLanguage language = new VoiceLanguage();
         string T(string key) => language[key];
+        string Measure(float value, string unit, string format = "0.##") => language.Number(value, format) + "\u00a0" + T(unit);
         float languageCheck;
         static readonly string[] Tabs = { "Mic", "Sound", "Players", "Controls" };
         static readonly string[] Modes = { "Hold", "Toggle", "Voice", "Open" };
         static readonly string[] Hints = { "HoldHint", "ToggleHint", "VoiceHint", "OpenHint" };
-        GameObject uiRoot, shortcut, shade, card, page, hud;
-        TMP_FontAsset font;
+        GameObject uiRoot, shortcut, shade, card, page, hud, bindingGuard;
+        RectTransform viewport;
+        ScrollRect scroll;
+        TMP_FontAsset font, latinFont;
         Sprite wood, buttonFace;
-        TMP_Text info, footer, hudText, shortcutText;
+        TMP_Text nearbyText, worldText, footer, hudText, shortcutText;
         CanvasGroup menuBlock;
         float priorAlpha;
         bool priorInteractable, priorRaycasts;
@@ -31,8 +35,10 @@ namespace SaltyProximityVoiceChat
         float refreshAt;
         readonly List<Action> refresh = new List<Action>();
         readonly Dictionary<int, RectTransform> badges = new Dictionary<int, RectTransform>();
+        GameObject priorSelection;
+        GameObject scrolledSelection;
 
-        // All coordinates are relative to a 1600 x 900 canvas, fitted to the screen.
+        // The window fits the available screen; its content scrolls independently of tabs and footer.
         static RectTransform Box(Transform parent, string name, float x, float y, float w, float h)
         {
             var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
@@ -56,20 +62,30 @@ namespace SaltyProximityVoiceChat
             return image;
         }
 
-        TMP_Text Text(Transform parent, string value, float x, float y, float w, float h, int size = 21, bool center = false)
+        TMP_Text Text(Transform parent, string value, float x, float y, float w, float h, int size = 21,
+            bool center = false, bool systemText = false)
         {
-            var label = Box(parent, "Label", x, y, w, h).gameObject.AddComponent<TextMeshProUGUI>();
+            value = value ?? "";
+            var box = Box(parent, "Label", x, y, w, h).gameObject;
+            box.SetActive(false);
+            var label = box.AddComponent<TextMeshProUGUI>();
             if (font) label.font = font;
+            if (systemText && latinFont && font != latinFont &&
+                (!font || !font.HasCharacters(value, out uint[] _, true, true)) && latinFont.HasCharacters(value, out uint[] _, true, true))
+                label.font = latinFont;
             label.raycastTarget = false;
             label.richText = false;
             label.fontSize = size;
             label.enableAutoSizing = true;
             label.fontSizeMax = size;
-            label.fontSizeMin = Mathf.Min(12, size);
+            label.fontSizeMin = size - 2;
+            label.textWrappingMode = TextWrappingModes.Normal;
+            label.parseCtrlCharacters = false;
             label.overflowMode = TextOverflowModes.Ellipsis;
             label.alignment = center ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
             label.color = Bone;
             label.text = value;
+            box.SetActive(true);
             return label;
         }
 
@@ -89,9 +105,9 @@ namespace SaltyProximityVoiceChat
         }
 
         Slider SliderAt(string name, float y, float min, float max, float step, float current, string unit, Action<float> changed,
-            float left = 280, float width = 365)
+            float left = 280, float width = 365, bool systemText = false)
         {
-            Text(page.transform, name, 12, y, left - 26, 44);
+            Text(page.transform, name, 12, y, left - 26, 44, systemText: systemText);
             var field = Paint(page.transform, left, y, width, 44, Color.clear);
             field.raycastTarget = true;
             Paint(field.transform, 0, 19, width, 6, new Color(.25f, .19f, .13f));
@@ -112,21 +128,34 @@ namespace SaltyProximityVoiceChat
             slider.value = (current - min) / step;
             var label = Text(page.transform, "", left + width + 15, y, 92, 44, 20, true);
             label.color = Gold;
-            void ShowValue(float v)
+            void ShowValue()
             {
-                label.text = Mathf.RoundToInt(min + step * v) + unit;
+                float value = min + step * slider.value;
+                string text = unit == "%" ? language.Percent(value) : Measure(value, unit);
+                if (label.text != text) label.text = text;
                 fill.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width * slider.normalizedValue);
             }
-            slider.onValueChanged.AddListener(v => { changed(min + v * step); ShowValue(v); });
-            ShowValue(slider.value);
+            slider.onValueChanged.AddListener(v => { changed(min + v * step); ShowValue(); });
+            ShowValue();
             return slider;
         }
 
         void Switch(string name, int y, Func<bool> read, Action toggle)
         {
-            Text(page.transform, name, 12, y, 485, 44);
-            var label = ButtonAt(page.transform, "", 541, y, 207, 42, toggle);
-            refresh.Add(() => { label.text = read() ? T("On") : T("Off"); label.color = read() ? Gold : Bone; });
+            Text(page.transform, name, 12, y, 510, 48);
+            var label = ButtonAt(page.transform, "", 541, y, 207, 48, toggle);
+            refresh.Add(() =>
+            {
+                bool enabled = read();
+                label.text = T(enabled ? "On" : "Off");
+                label.color = enabled ? Gold : Bone;
+            });
+        }
+
+        void Section(string key, int y)
+        {
+            Paint(page.transform, 0, y, 760, 36, new Color(.22f, .14f, .08f, .85f));
+            Text(page.transform, T(key), 12, y, 736, 36, 20).color = Gold;
         }
 
         bool CanShowShortcut() => Menu.instance && Menu.instance.m_menuDialog.gameObject.activeInHierarchy &&
@@ -136,19 +165,27 @@ namespace SaltyProximityVoiceChat
         {
             languageCheck = Time.realtimeSinceStartup + .5f;
             if (!language.Select(Localization.instance?.GetSelectedLanguage()) || !uiRoot) return;
+            float position = optionsOpen ? scroll.verticalNormalizedPosition : 1;
             // Recreate labels using the current menu font, including its fallback fonts.
             uiRoot.SetActive(false);
             Destroy(uiRoot);
-            badges.Clear(); refresh.Clear(); note = null;
+            badges.Clear(); refresh.Clear();
             CreateUI();
-            if (optionsOpen) { shade.SetActive(true); BuildPage(); }
+            if (optionsOpen)
+            {
+                shade.SetActive(true);
+                BuildPage(position);
+                if (binding < 0 && EventSystem.current)
+                    EventSystem.current.SetSelectedGameObject(tabLabels[tab].transform.parent.gameObject);
+            }
         }
 
         void CreateUI()
         {
             var source = Menu.instance.m_settingsButton;
             var template = source.GetComponentInChildren<TMP_Text>(true);
-            font = template ? template.font : TMP_Settings.defaultFontAsset;
+            font = template && template.font ? template.font : TMP_Settings.defaultFontAsset;
+            SelectFont();
             if (source.image) buttonFace = source.image.sprite;
             foreach (var sprite in Resources.FindObjectsOfTypeAll<Sprite>())
             {
@@ -161,33 +198,100 @@ namespace SaltyProximityVoiceChat
             canvas.sortingOrder = 1200;
             var scaler = uiRoot.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1600, 900);
+            scaler.referenceResolution = new Vector2(1120, 720);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            shortcutText = ButtonAt(uiRoot.transform, "", 38, 40, 264, 52, OpenOptions);
+            shortcutText = ButtonAt(uiRoot.transform, "", 24, 28, 245, 60, OpenOptions);
             shortcut = shortcutText.transform.parent.gameObject;
-            hud = Paint(uiRoot.transform, 0, 0, 452, 48, Shade).gameObject;
+            hud = Paint(uiRoot.transform, 0, 0, 560, 66, Shade).gameObject;
             var anchor = (RectTransform)hud.transform;
             anchor.anchorMin = anchor.anchorMax = anchor.pivot = new Vector2(.5f, 0);
-            anchor.anchoredPosition = new Vector2(0, 107);
-            Paint(anchor, 0, 0, 452, 2, Gold);
-            hudText = Text(anchor, "", 8, 1, 436, 46, 19, true);
+            anchor.anchoredPosition = new Vector2(0, 12);
+            Paint(anchor, 0, 0, 560, 2, Gold);
+            hudText = Text(anchor, "", 12, 4, 536, 56, 20, true);
             shade = Paint(uiRoot.transform, 0, 0, 0, 0, new Color(.015f, .01f, .008f, .68f)).gameObject;
             shade.GetComponent<Image>().raycastTarget = true;
             var cover = (RectTransform)shade.transform;
             cover.anchorMin = Vector2.zero; cover.anchorMax = Vector2.one;
             cover.offsetMin = cover.offsetMax = Vector2.zero;
-            card = Paint(cover, 0, 0, 880, 708, wood ? Color.white : Shade, wood).gameObject;
+            card = Paint(cover, 0, 0, 880, 678, wood ? Color.white : Shade, wood).gameObject;
             var panel = (RectTransform)card.transform;
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
             panel.anchoredPosition = Vector2.zero;
-            Paint(panel, 39, 38, 802, 628, new Color(.06f,.035f,.017f,.65f));
-            Text(panel, T("Title"), 63, 48, 451, 59, 37).color = Gold;
-            info = Text(panel, "", 525, 54, 277, 43, 19, true);
-            Paint(panel, 63, 109, 754, 2, Gold);
-            footer = Text(panel, "", 63, 599, 540, 46, 18);
-            ButtonAt(panel, T("Done"), 623, 597, 187, 48, CloseOptions).color = Gold;
+            Paint(panel, 39, 34, 802, 610, new Color(.06f, .035f, .017f, .87f));
+            Text(panel, T("Title"), 60, 38, 760, 62, 33).color = Gold;
+            Paint(panel, 60, 101, 760, 2, Gold);
+            for (int i = 0; i < Tabs.Length; i++)
+            {
+                int index = i;
+                var heading = ButtonAt(panel, T(Tabs[i]), 60 + i * 192, 112, 184, 48, () =>
+                {
+                    if (tab == index) return;
+                    StopTest(); binding = -1; noteKey = null; tab = index; BuildPage();
+                });
+                tabLabels[i] = heading;
+                tabIndicators[i] = Paint(panel, 67 + i * 192, 160, 170, 3, Gold).gameObject;
+            }
+            const int pageHeight = 353;
+            var area = Box(panel, "Scroll", 60, 174, 780, pageHeight);
+            var hit = area.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            viewport = Box(area, "Viewport", 0, 0, 760, pageHeight);
+            viewport.gameObject.AddComponent<Image>();
+            viewport.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            scroll = area.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport;
+            scroll.horizontal = false;
+            scroll.inertia = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 42;
+            var rail = Paint(area, 765, 0, 15, pageHeight, Shade);
+            rail.raycastTarget = true;
+            var slidingArea = Box(rail.transform, "Sliding Area", 0, 0, 0, 0);
+            slidingArea.anchorMin = Vector2.zero; slidingArea.anchorMax = Vector2.one;
+            slidingArea.offsetMin = new Vector2(2, 1); slidingArea.offsetMax = new Vector2(-2, -1);
+            var thumb = Paint(slidingArea, 0, 0, 0, 0, Gold);
+            thumb.rectTransform.anchorMin = Vector2.zero; thumb.rectTransform.anchorMax = Vector2.one;
+            thumb.rectTransform.offsetMin = thumb.rectTransform.offsetMax = Vector2.zero;
+            var bar = rail.gameObject.AddComponent<Scrollbar>();
+            bar.direction = Scrollbar.Direction.BottomToTop;
+            bar.targetGraphic = thumb;
+            bar.handleRect = thumb.rectTransform;
+            scroll.verticalScrollbar = bar;
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+            Paint(panel, 60, 533, 760, 2, Gold);
+            nearbyText = Text(panel, "", 60, 537, 374, 35, 18, true);
+            worldText = Text(panel, "", 446, 537, 374, 35, 18, true);
+            footer = Text(panel, "", 60, 577, 530, 61, 19);
+            ButtonAt(panel, T("Done"), 607, 579, 213, 55, CloseOptions).color = Gold;
+            // Mouse buttons are valid bindings. Catch clicks before they can also change a setting.
+            var guard = Paint(panel, 0, 0, panel.rect.width, panel.rect.height, Color.clear);
+            guard.raycastTarget = true;
+            bindingGuard = guard.gameObject;
+            bindingGuard.SetActive(binding >= 0);
             shade.SetActive(false);
         }
+
+        void SelectFont()
+        {
+            string face = language.Name switch
+            {
+                "Chinese" or "Chinese_Trad" => "NotoSansSC-Regular SDF",
+                "Japanese" => "NotoSansJP-Regular SDF",
+                "Korean" => "NotoSansKR-Regular SDF",
+                "Hindi" => "NotoSansDevanagari-Regular SDF",
+                "Thai" => "NotoSansThai-Regular SDF",
+                "Georgian" => "NotoSansGeorgian-Regular SDF",
+                _ => "Valheim-AveriaSerifLibre",
+            };
+            var available = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
+            latinFont = Array.Find(available, item => item.name == "Valheim-AveriaSerifLibre");
+            var native = Array.Find(available, item => item.name == face);
+            if (native && native.HasCharacters(T("Title"), out uint[] _, true, true)) font = native;
+            if (!font) font = Array.Find(available, item => item.HasCharacters(T("Title"), out uint[] _, true, true));
+        }
+
+        readonly TMP_Text[] tabLabels = new TMP_Text[4];
+        readonly GameObject[] tabIndicators = new GameObject[4];
 
         void OpenOptions()
         {
@@ -202,6 +306,7 @@ namespace SaltyProximityVoiceChat
             priorAlpha = menuBlock.alpha;
             priorInteractable = menuBlock.interactable;
             priorRaycasts = menuBlock.blocksRaycasts;
+            priorSelection = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
             menuBlock.alpha = 0;
             menuBlock.interactable = menuBlock.blocksRaycasts = false;
             optionsOpen = true;
@@ -211,13 +316,14 @@ namespace SaltyProximityVoiceChat
             shade.SetActive(true);
             shortcut.SetActive(false);
             BuildPage();
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(tabLabels[tab].transform.parent.gameObject);
         }
 
         void CloseOptions()
         {
             optionsOpen = false;
             binding = -1;
-            note = null;
+            noteKey = null;
             if (menuBlock)
             {
                 menuBlock.alpha = priorAlpha;
@@ -226,70 +332,103 @@ namespace SaltyProximityVoiceChat
                 menuBlock = null;
             }
             if (shade) shade.SetActive(false);
+            if (bindingGuard) bindingGuard.SetActive(false);
             if (openedMenu && Menu.instance && Menu.instance.m_root.gameObject.activeSelf) Menu.instance.Hide();
+            if (EventSystem.current)
+                EventSystem.current.SetSelectedGameObject(priorSelection && priorSelection.activeInHierarchy ? priorSelection : null);
+            priorSelection = null;
             openedMenu = false;
             StopTest();
             SaveOptions();
         }
 
-        void BuildPage()
+        void BuildPage(float position = 1)
         {
+            bool focusWasInPage = page && EventSystem.current && EventSystem.current.currentSelectedGameObject &&
+                EventSystem.current.currentSelectedGameObject.transform.IsChildOf(page.transform);
             if (page) { page.SetActive(false); Destroy(page); }
             refresh.Clear();
-            page = Box(card.transform, "Page", 60, 120, 760, 467).gameObject;
+            var content = Box(viewport, "Page", 0, 0, 760, 0);
+            content.anchorMin = new Vector2(0, 1);
+            content.anchorMax = Vector2.one;
+            page = content.gameObject;
             for (int i = 0; i < Tabs.Length; i++)
             {
-                int index = i;
-                var heading = ButtonAt(page.transform, T(Tabs[i]), i * 191, 0, 185, 48, () =>
-                {
-                    StopTest(); binding = -1; note = null; tab = index; BuildPage();
-                });
-                if (tab == i) { heading.color = Gold; Paint(page.transform, i * 191 + 7, 48, 171, 3, Gold); }
+                tabLabels[i].color = tab == i ? Gold : Bone;
+                tabIndicators[i].SetActive(tab == i);
             }
-            switch (tab)
+            int height = tab switch
             {
-                case 0: MicrophonePage(); break;
-                case 1: SoundPage(); break;
-                case 2: PlayersPage(); break;
-                case 3: ControlsPage(); break;
-            }
+                0 => MicrophonePage(),
+                1 => SoundPage(),
+                2 => PlayersPage(),
+                _ => ControlsPage(),
+            };
+            content.sizeDelta = new Vector2(0, height);
+            scroll.content = content;
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = position;
+            scrolledSelection = null;
+            if (focusWasInPage) EventSystem.current.SetSelectedGameObject(tabLabels[tab].transform.parent.gameObject);
             refreshAt = 0;
         }
 
-        void MicrophonePage()
+        void RevealSelectedControl()
+        {
+            var selected = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
+            if (selected == scrolledSelection) return;
+            scrolledSelection = selected;
+            if (!selected || !selected.transform.IsChildOf(page.transform)) return;
+            float travel = scroll.content.rect.height - viewport.rect.height;
+            if (travel <= 0) return;
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, selected.transform);
+            float top = bounds.max.y - viewport.rect.yMax;
+            float bottom = viewport.rect.yMin - bounds.min.y;
+            if (top > 0) scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition + top / travel);
+            else if (bottom > 0) scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition - bottom / travel);
+        }
+
+        int MicrophonePage()
         {
             var root = page.transform;
-            Text(root, T("Source"), 12, 65, 155, 44);
-            ButtonAt(root, "<", 166, 65, 47, 44, () => CycleDevice(-1));
-            ButtonAt(root, string.IsNullOrEmpty(device) ? T("Default") : device, 218, 65, 477, 44, () => CycleDevice(1));
-            ButtonAt(root, ">", 700, 65, 47, 44, () => CycleDevice(1));
+            Section("Input", 0);
+            Text(root, T("Source"), 12, 47, 178, 62);
+            ButtonAt(root, "‹", 198, 50, 45, 54, () => CycleDevice(-1));
+            bool customDevice = !string.IsNullOrWhiteSpace(device);
+            Text(root, customDevice ? device : T("Default"), 253, 47, 430, 62, 20, true, systemText: customDevice);
+            ButtonAt(root, "›", 703, 50, 45, 54, () => CycleDevice(1));
+            SliderAt(T("Gain"), 112, 10, 400, 5, gain * 100, "%", x => gain = x / 100);
+            Switch(T("Level"), 165, () => autoLevel, () => autoLevel = !autoLevel);
+
+            Section("Transmission", 225);
             for (int i = 0; i < Modes.Length; i++)
             {
                 var choice = (Mode)i;
-                var label = ButtonAt(root, T(Modes[i]), i * 186 + 10, 121, 181, 42, () =>
-                { StopTest(); mode = choice; mic?.Speech.Reset(); BuildPage(); });
+                var label = ButtonAt(root, T(Modes[i]), i * 186 + 10, 272, 181, 50, () =>
+                { StopTest(); noteKey = null; mode = choice; mic?.Speech.Reset(); BuildPage(scroll.verticalNormalizedPosition); });
                 if (mode == choice) label.color = Gold;
             }
-            Text(root, T(Hints[(int)mode]), 12, 167, 736, 32, 17, true);
-            SliderAt(T("Gain"), 196, 10, 400, 5, gain * 100, "%", x => gain = x / 100);
-            Switch(T("Level"), 237, () => autoLevel, () => autoLevel = !autoLevel);
-            SliderAt(T("Threshold"), 278, -65, -10, 1, threshold, " " + T("Db"), x => threshold = x);
-            SliderAt(T("Tail"), 319, 50, 1000, 50, tail, " " + T("Ms"), x => tail = (int)x);
-            Paint(root, 12, 371, 572, 14, Shade);
-            var meter = Paint(root, 12, 371, 1, 14, Sage);
-            var marker = Paint(root, 12, 365, 3, 26, Gold);
-            var level = Text(root, "", 590, 356, 158, 44, 18, true);
-            var test = ButtonAt(root, "", 10, 400, 290, 49, () =>
+            Text(root, T(Hints[(int)mode]), 12, 326, 736, 58, 19, true);
+            SliderAt(T("Threshold"), 386, -65, -10, 1, threshold, "Db", x => threshold = x);
+            SliderAt(T("Tail"), 437, 50, 1000, 50, tail, "Ms", x => tail = (int)x);
+
+            Section("Tests", 493);
+            Paint(root, 12, 558, 537, 14, Shade);
+            var meter = Paint(root, 12, 558, 1, 14, Sage);
+            var marker = Paint(root, 12, 552, 3, 26, Gold);
+            var level = Text(root, "", 559, 535, 189, 60, 18, true);
+            var test = ButtonAt(root, "", 12, 595, 350, 54, () =>
             {
+                noteKey = null;
                 if (testing) StopTest();
                 else { testing = true; micRetry = 0; micFailed = false; }
             });
-            var calibrate = ButtonAt(root, "", 310, 400, 438, 49, () =>
+            var calibrate = ButtonAt(root, "", 375, 595, 373, 54, () =>
             {
                 bool cancel = mic.Calibration != null;
                 StopTest();
                 if (cancel) return;
-                note = null; micFailed = false; micRetry = 0;
+                noteKey = null; micFailed = false; micRetry = 0;
                 mic.Calibration = new Calibration();
                 testing = true;
             });
@@ -297,14 +436,15 @@ namespace SaltyProximityVoiceChat
             {
                 bool sampling = mic?.Calibration != null;
                 float db = testing && mic != null ? mic.Speech.Level : -80;
-                meter.rectTransform.sizeDelta = new Vector2(572 * Mathf.InverseLerp(-70, 0, db), 14);
+                meter.rectTransform.sizeDelta = new Vector2(537 * Mathf.InverseLerp(-70, 0, db), 14);
                 meter.color = db > -3 ? Ember : db >= threshold ? Sage : Bone;
-                marker.rectTransform.anchoredPosition = new Vector2(12 + 572 * Mathf.InverseLerp(-70, 0, threshold), -365);
-                level.text = testing ? Mathf.RoundToInt(db) + " " + T("Db") : T("Limit") + ": " + threshold + " " + T("Db");
+                marker.rectTransform.anchoredPosition = new Vector2(12 + 537 * Mathf.InverseLerp(-70, 0, threshold), -552);
+                level.text = testing && !sampling && !micFailed ? Measure(Mathf.RoundToInt(db), "Db") : T("Limit") + "\n" + Measure(threshold, "Db");
                 test.text = testing ? T("Stop") : T("Test");
                 test.color = testing ? Ember : Gold;
-                calibrate.text = sampling ? T("Quiet") + " · " + (mic.Calibration.Remaining * .01f).ToString("0.0") + " " + T("Seconds") : T("Calibrate");
+                calibrate.text = sampling ? T("Quiet") + " · " + Measure(mic.Calibration.Remaining * .01f, "Seconds", "0.0") : T("Calibrate");
             });
+            return 661;
         }
 
         void CycleDevice(int direction)
@@ -312,44 +452,53 @@ namespace SaltyProximityVoiceChat
             StopTest();
             devices = Microphone.devices;
             int n = devices.Length + 1;
-            int i = (Array.IndexOf(devices, device) + 1 + direction + n) % n;
+            int current = Array.IndexOf(devices, device) + 1;
+            int i = current == 0 && !string.IsNullOrWhiteSpace(device) ? 0 : (current + direction + n) % n;
             device = i == 0 ? "" : devices[i - 1];
             micFailed = false; micRetry = 0;
-            BuildPage();
+            noteKey = null;
+            BuildPage(scroll.verticalNormalizedPosition);
         }
 
         float previewStart;
         static readonly string[] Directions = { "Left", "Front", "Right", "Back" };
         int PreviewStep => (int)((Time.realtimeSinceStartup - previewStart) / 2) % 4;
 
-        void SoundPage()
+        int SoundPage()
         {
-            SliderAt(T("Volume"), 68, 0, 300, 5, volume * 100, "%", x => volume = x / 100);
-            var near = SliderAt(T("Near"), 172, 0, radius - 1, 1, fullRange, " " + T("Meters"), x => fullRange = x);
-            SliderAt(T("Range"), 120, 3, 60, 1, radius, " " + T("Meters"), x =>
+            Section("Playback", 0);
+            SliderAt(T("Volume"), 44, 0, 300, 5, volume * 100, "%", x => volume = x / 100);
+            Slider near = null;
+            SliderAt(T("Range"), 95, 3, 60, 1, radius, "Meters", x =>
             { radius = x; near.maxValue = x - 1; fullRange = near.value; });
-            SliderAt(T("Buffer"), 224, 10, 80, 10, buffer, " " + T("Ms"), x => buffer = (int)x);
-            SliderAt(T("Walls"), 276, 0, 100, 5, walls ? wallStrength * 100 : 0, "%",
+            near = SliderAt(T("Near"), 146, 0, radius - 1, 1, fullRange, "Meters", x => fullRange = x);
+
+            Section("Acoustics", 204);
+            SliderAt(T("Walls"), 248, 0, 100, 5, walls ? wallStrength * 100 : 0, "%",
                 x => { walls = x > 0; wallStrength = x / 100; });
-            SliderAt(T("Reflections"), 328, 0, 100, 5, reverb ? roomMix * 100 : 0, "%",
+            SliderAt(T("Reflections"), 299, 0, 100, 5, reverb ? roomMix * 100 : 0, "%",
                 x => { reverb = x > 0; roomMix = x / 100; });
-            var preview = ButtonAt(page.transform, "", 12, 395, 348, 49, () =>
+            Section("Tests", 357);
+            var preview = ButtonAt(page.transform, "", 12, 408, 275, 58, () =>
             {
                 if (testing) { StopTest(); return; }
                 previewStart = Time.realtimeSinceStartup;
                 testing = true; micRetry = 0; micFailed = false;
             });
-            var hint = Text(page.transform, "", 374, 383, 374, 72, 17, true);
+            var hint = Text(page.transform, "", 303, 400, 445, 79, 19);
             refresh.Add(() =>
             {
                 preview.text = testing ? T("Stop") : T("Stereo");
                 preview.color = testing ? Ember : Gold;
-                hint.text = testing ? T(Directions[PreviewStep]) + " · " + T("Speak") + "\n" + T("Room") :
+                hint.text = testing ? T(Directions[PreviewStep]) + " · " + T("Speak") + (reverb && roomMix > 0 ? "\n" + T("Room") : "") :
                     T("Headphones");
             });
+            Section("Advanced", 485);
+            SliderAt(T("Buffer"), 529, 10, 80, 10, buffer, "Ms", x => buffer = (int)x);
+            return 583;
         }
 
-        void PlayersPage()
+        int PlayersPage()
         {
             drawnVersion = rosterVersion;
             var root = page.transform;
@@ -359,49 +508,94 @@ namespace SaltyProximityVoiceChat
             {
                 int i = index++ - playersPage * 5;
                 if (i < 0 || i >= 5) continue;
-                int y = 67 + i * 63;
-                SliderAt(peer.Name, y, 0, 200, 5, peer.Level.Value * 100, "%", x => peer.Level.Value = x / 100, 255, 232);
-                var mute = ButtonAt(root, "", 601, y, 148, 43, () => peer.Muted.Value = !peer.Muted.Value);
-                var status = Text(root, "", 12, y + 34, 400, 22, 15);
+                int y = i * 97;
+                Paint(root, 0, y, 760, 90, Shade);
+                SliderAt(peer.Name, y + 4, 0, 200, 5, peer.Level.Value * 100, "%", x => peer.Level.Value = x / 100, 282, 181, systemText: true);
+                var mute = ButtonAt(root, "", 571, y + 14, 177, 52, () => peer.Muted.Value = !peer.Muted.Value);
+                var status = Text(root, "", 12, y + 47, 541, 40, 18);
                 refresh.Add(() =>
                 {
                     mute.text = peer.Muted.Value ? T("Unmute") : T("Mute");
                     mute.color = peer.Muted.Value ? Ember : Bone;
                     bool speaking = Speaking(peer);
                     status.color = speaking ? Sage : Gold;
-                    status.text = (float.IsInfinity(peer.Distance) ? T("Far") : Mathf.RoundToInt(peer.Distance) + " " + T("Meters")) + "   ·   " +
-                        (peer.ReadyUntil <= Time.realtimeSinceStartup ? T("Disconnected") : Calling(peer) ? T("Call") : peer.Gain == 0 ? T("Outside") : speaking ? T("Speaking") : T("Connected"));
+                    status.text = (float.IsInfinity(peer.Distance) ? T("Far") : Measure(Mathf.RoundToInt(peer.Distance), "Meters")) + " · " +
+                        T(peer.ReadyUntil <= Time.realtimeSinceStartup ? "Disconnected" : Calling(peer) ? "Call" : peer.Gain == 0 ? "Outside" : speaking ? "Speaking" : "Connected");
                 });
             }
-            if (peers.Count == 0) Text(root, T("Empty"), 20, 130, 720, 140, 23, true);
-            if (playersPage > 0) ButtonAt(root, "<", 12, 400, 67, 45, () => { playersPage--; BuildPage(); });
-            if (peers.Count > (playersPage + 1) * 5) ButtonAt(root, ">", 681, 400, 67, 45, () => { playersPage++; BuildPage(); });
-            Text(root, T("Saved"), 83, 395, 593, 55, 17, true);
+            if (peers.Count == 0) Text(root, T("Empty"), 20, 111, 720, 140, 23, true);
+            int bottom = Math.Max(272, Math.Min(5, peers.Count - playersPage * 5) * 97);
+            if (playersPage > 0) ButtonAt(root, "‹", 12, bottom, 60, 48, () => { playersPage--; BuildPage(); });
+            if (peers.Count > (playersPage + 1) * 5) ButtonAt(root, "›", 688, bottom, 60, 48, () => { playersPage++; BuildPage(); });
+            Text(root, T("Saved"), 85, bottom, 590, 55, 18, true);
+            return bottom + 59;
         }
 
-        void ControlsPage()
+        int ControlsPage()
         {
-            string[] names = { T("Talk"), T("Settings"), T("MuteMic"), T("MuteAll"), T("Broadcast") };
+            Section("Bindings", 0);
+            string[] names = { T("Talk"), T("Settings"), T("MuteMic"), T("MuteAll"), T("Call") };
             for (int i = 0; i < keys.Length; i++)
             {
-                int slot = i, y = 59 + i * 46;
-                Text(page.transform, names[i], 12, y, 450, 41);
-                ButtonAt(page.transform, binding == i ? T("Press") : keys[i].Value.ToString(), 499, y, 249, 41, () =>
-                { binding = slot; bindFrame = Time.frameCount; note = null; BuildPage(); });
+                int slot = i, y = 44 + i * 52;
+                Text(page.transform, names[i], 12, y, 450, 46);
+                var label = ButtonAt(page.transform, "", 499, y, 249, 46, () =>
+                {
+                    binding = slot; bindFrame = Time.frameCount; noteKey = null; refreshAt = 0;
+                    bindingGuard.SetActive(true);
+                    if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+                });
+                refresh.Add(() =>
+                {
+                    label.text = binding == slot ? T("Press") : keys[slot].Value == KeyCode.None ? "—" : keys[slot].Value.ToString();
+                    label.color = binding == slot ? Gold : Bone;
+                });
             }
-            Switch(T("Hud"), 294, () => showHud, () => showHud = !showHud);
-            Switch(T("Markers"), 343, () => markers, () => markers = !markers);
-            var mute = ButtonAt(page.transform, "", 12, 399, 355, 47, SetMute);
-            var incoming = ButtonAt(page.transform, "", 380, 399, 368, 47, SetDeaf);
+            Text(page.transform, T("Broadcast") + "\n" + T("Privacy"), 12, 303, 736, 77, 19);
+            var mute = ButtonAt(page.transform, "", 12, 390, 355, 54, SetMute);
+            var incoming = ButtonAt(page.transform, "", 380, 390, 368, 54, SetDeaf);
+            Section("Display", 460);
+            Switch(T("Hud"), 507, () => showHud, () => showHud = !showHud);
+            Switch(T("Markers"), 560, () => markers, () => markers = !markers);
             refresh.Add(() =>
             {
                 mute.text = muted ? T("EnableMic") : T("MuteMic");
                 incoming.text = deaf ? T("EnableAll") : T("MuteAll");
             });
+            return 620;
         }
 
         static bool Speaking(Peer p) => p.Speaker != null && Time.realtimeSinceStartup - p.Speaker.LastSpeech < .22f;
         static bool Calling(Peer p) => p.Call != null && Time.realtimeSinceStartup - p.Call.LastSpeech < .22f;
+
+        string SettingsStatus()
+        {
+            if (micFailed) return T("Error");
+            if (testing) return T("Local");
+            if (noteKey == "Result") return language.Format("Result", Measure(calibratedThreshold, "Db"));
+            if (noteKey != null) return T(noteKey);
+            if (rules.Received && (tab == 1 || tab == 3))
+                return T("Server") + ": " + Measure(rules.Radius, "Meters") + "\n" + T("Call") + ": " + T(rules.AllowShout ? "On" : "Off");
+            return T("Mic") + ": " + (muted ? T("Off") : T(Modes[(int)mode])) + " · " + T("Voices") + ": " + T(deaf ? "Off" : "On");
+        }
+
+        string HudStatus(float now, bool callKey, bool noOne)
+        {
+            string incomingMuted = deaf ? "\n" + T("Deaf") : "";
+            if (muted) return T("Muted") + incomingMuted;
+            if (micFailed) return T("Signal") + incomingMuted;
+            if (shout.Active)
+                return T("Call") + " · " + Measure(Mathf.Max(0, Mathf.CeilToInt(shout.EndsAt - now)), "Seconds") + "\n" + T("World") + ": " + worldListeners;
+            if (callKey)
+            {
+                if (!rules.AllowShout) return T("Blocked");
+                if (now < shout.ReadyAt) return language.Format("Wait", Measure(Mathf.CeilToInt(shout.ReadyAt - now), "Seconds"));
+                return T(worldListeners == 0 ? "Nobody" : "Again");
+            }
+            if (noOne) return T("Alone") + incomingMuted;
+            if (held) return T(mic.Speech.Open ? "Sending" : "Waiting") + " · " + T("Nearby") + ": " + listeners + incomingMuted;
+            return T("Deaf");
+        }
 
         void LateUpdate()
         {
@@ -422,37 +616,34 @@ namespace SaltyProximityVoiceChat
             if (!uiRoot) CreateUI();
             bool show = !optionsOpen && CanShowShortcut();
             if (shortcut.activeSelf != show) shortcut.SetActive(show);
-            if (optionsOpen && tab == 2 && drawnVersion != rosterVersion) BuildPage();
+            if (optionsOpen && tab == 2 && drawnVersion != rosterVersion) BuildPage(scroll.verticalNormalizedPosition);
+            if (optionsOpen)
+            {
+                if (bindingGuard.activeSelf && binding < 0 && !Input.GetMouseButton(0)) bindingGuard.SetActive(false);
+                RevealSelectedControl();
+            }
             bool playing = !optionsOpen && !Menu.IsVisible() && Hud.instance && Hud.instance.IsVisible();
             float now = Time.realtimeSinceStartup;
-            bool noOne = listeners == 0 && Input.GetKey(key);
-            bool callKey = playing && ShoutPressed();
+            bool inputAllowed = playing && Application.isFocused && !Console.IsVisible() && !(Chat.instance && Chat.instance.HasFocus());
+            bool noOne = inputAllowed && listeners == 0 && (mode == Mode.Hold || mode == Mode.Toggle) && Input.GetKey(key);
+            bool callKey = inputAllowed && ShoutPressed();
             bool display = playing && (shout.Active || showHud && (held || muted || deaf || noOne || micFailed || callKey));
             if (hud.activeSelf != display) hud.SetActive(display);
             if (now >= refreshAt)
             {
                 refreshAt = now + .06f;
-                if (show) shortcutText.text = T("Title") + "   [" + menuKey.Value + "]";
+                if (show) shortcutText.text = T("Title") + (menuKey.Value == KeyCode.None ? "" : "\n[" + menuKey.Value + "]");
                 if (optionsOpen)
                 {
-                    info.text = T("Nearby") + ": " + listeners + " · " + T("World") + ": " + worldListeners;
-                    footer.text = micFailed ? T("Error") : testing ? T("Local") :
-                        note ?? (rules.Received && (tab == 1 || tab == 3) ?
-                            T("Server") + ": " + rules.Radius + " " + T("Meters") + " · " + T("Call") + ": " + (rules.AllowShout ? T("Allowed") : T("Off")) :
-                            tab == 3 ? T("Privacy") :
-                            T("Mic") + ": " + (muted ? T("Off") : T(Modes[(int)mode])) + " · " + T("Voices") + ": " + T(deaf ? "Off" : "On"));
-                    footer.color = micFailed || note != null ? Ember : Gold;
+                    nearbyText.text = T("Nearby") + ": " + listeners;
+                    worldText.text = T("World") + ": " + worldListeners;
+                    footer.text = SettingsStatus();
+                    footer.color = micFailed || noteKey == "Conflict" ? Ember : Gold;
                     foreach (var update in refresh) update();
                 }
                 if (display)
                 {
-                    string nearby = " · " + T("Nearby") + ": " + listeners;
-                    hudText.text = muted ? T("Muted") : micFailed ? T("Signal") :
-                        shout.Active ? T("Call") + " · " + T("World") + ": " + worldListeners + " · " + Mathf.CeilToInt(shout.EndsAt - now) + " " + T("Seconds") :
-                        callKey && !rules.AllowShout ? T("Blocked") :
-                        callKey && now < shout.ReadyAt ? T("Wait") + ": " + Mathf.CeilToInt(shout.ReadyAt - now) + " " + T("Seconds") + (held ? nearby : "") :
-                        callKey && worldListeners == 0 ? T("Nobody") : callKey ? T("Again") : noOne ? T("Alone") :
-                        held ? T(mic.Speech.Open ? "Sending" : "Waiting") + nearby + (deaf ? " · " + T("Deaf") : "") : T("Deaf");
+                    hudText.text = HudStatus(now, callKey, noOne);
                     hudText.color = muted || micFailed ? Ember : shout.Active || callKey ? Gold : held && mic.Speech.Open ? Sage : Gold;
                 }
             }

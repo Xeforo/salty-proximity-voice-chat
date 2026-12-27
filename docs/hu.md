@@ -6,7 +6,7 @@
 
 Telepítse a modot minden játékos számítógépére. Használd a Valheim Steam verzióját kikapcsolt keresztjáték mellett. A mod nélküli játékosok csatlakozhatnak, de nem használhatják a hangcsevegést.
 
-Zárd be a játékot. Telepítse a BepInExPack Valheimet és ezt a modot az r2modman segítségével. Kézi telepítéshez bontsa ki a következő archívumot a játékba vagy a profilmappába: `SaltyProximityVoiceChat.zip`
+Zárd be a játékot. Az r2modmanban telepítse a BepInExPack Valheim csomagot és a modot. A helyi `*-Thunderstore.zip` csomaghoz válassza a **Settings → Import local mod** lehetőséget, majd indítsa a játékot a **Start modded** gombbal. Kézi telepítésnél előbb telepítse a BepInExet, majd bontsa ki a `SaltyProximityVoiceChat.zip` fájlt a játék vagy a profil gyökérmappájába.
 
 Frissítéskor először távolítsa el a régi bővítményt. Tartsa meg konfigurációs fájlját: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -18,36 +18,36 @@ Frissítéskor először távolítsa el a régi bővítményt. Tartsa meg konfig
 - **F9** — Mikrofon némítása
 - **F10** — Más játékosok némítása
 - **V** — Beszélj
-- **B** — Hívja az összes játékost (tartsa lenyomva 10 másodpercig)
+- **B** — Világhívás · A híváshoz tartsd lenyomva legfeljebb 10 másodpercig.
 
-Nyomja meg az aktuális gombot a vezérlők lapon, majd egy új billentyűt a kötés módosításához. Mentse el a változtatásokat a jobb alsó sarokban található gombbal.
+A játékvilágban nyomja meg az F8 billentyűt. Görgessen a lapon a további beállításokhoz. A „Irányítás → Billentyűkiosztás” alatt kattintson a jelenlegi hozzárendelésre, majd nyomja meg az új billentyűt. Válassza a „Mentés és bezárás” gombot.
 
 ## Mikrofon módok
 
 - **Nyomva tartás** — Beszéd közben tartsa lenyomva a gombot.
 - **Váltás** — Nyomja meg egyszer a beszélgetéshez és még egyszer a leállításhoz.
-- **Hangaktiválás** — Ha a játékosok a közelben vannak, csak a küszöb feletti hangok kerülnek elküldésre.
+- **Hangaktiválás** — Ha hallótávolságon belül vannak hallgatók, az adás a küszöb elérésekor indul.
 - **Mindig bekapcsolva** — Az összes hangot akkor küldi el, amikor a hallgatók a közelben vannak.
 
-Válassza ki a beviteli eszközt a nyilakkal. Tesztelje a mikrofont fejhallgatóval, és állítsa be az erősítést. A teszt némítva is használja a mikrofont, de a hang a számítógépen marad.
+**Mikrofon → Bemenet / Tesztek** · Válassza ki a beviteli eszközt a nyilakkal. Tesztelje a mikrofont fejhallgatóval, és állítsa be az erősítést. A teszt némítva is használja a mikrofont, de a hang a számítógépen marad.
 
 Az automatikus hangerő-beállítás növeli a halk beszédet és korlátozza a csúcsokat. Csökkentse az erősítést, ha a háttérzaj túl erős.
 
-**Állítsa be a küszöböt a szobazaj segítségével** · Hangos aktiváláshoz indítsa el a kalibrálást, és maradjon csendben 2,5 másodpercig. Ha szükséges, állítsa be a küszöböt és a beszéd utáni késleltetést.
+**Küszöb kalibrálása** · Hangos aktiváláshoz indítsa el a kalibrálást, és maradjon csendben 2,5 másodpercig. Ha szükséges, állítsa be a küszöböt és a beszéd utáni késleltetést.
 
-## Hang és lejátszók
+## Hang és játékosok
 
 A két hangtartomány közül a rövidebb érvényes. A hangok elhalkulnak a távolságtól. Fordítsa el a kamerát a hallgatási irány megváltoztatásához. A falak, a víz és a helyiségek befolyásolják a hangot.
 
-**Sztereó teszt mikrofonnal** · Használjon sztereó fejhallgatót. A sztereó teszt alatt folyamatosan beszéljen. Az irány két másodpercenként változik.
+**Hang → Tesztek → Sztereó teszt mikrofonnal** · Használjon sztereó fejhallgatót. A sztereó teszt alatt folyamatosan beszéljen. Az irány két másodpercenként változik.
 
-Növelje a bejövő hangerőt 300%-ra, vagy állítsa be az egyes lejátszókat külön 200%-ig. Ha a hang megszakad, próbálja meg növelni a puffert 30-ról 50 ezredmásodpercre.
+**Hang / Játékosok** · Növelje a bejövő hangerőt 300%-ra, vagy állítsa be az egyes lejátszókat külön 200%-ig. Ha a hang megszakad, próbálja meg növelni a puffert 30-ról 50 ezredmásodpercre.
 
 Csatlakozz ugyanahhoz a világhoz, állj néhány méterre egymástól, és várd meg, amíg a Steam csatlakozik. Felváltva beszéljen. A menü megnyitása, a chatbe való beírás vagy másik ablakra váltás leállítja az átvitelt.
 
 ## Hívások és magánélet
 
-Tartsa lenyomva a hívás gombot, hogy akár 10 másodpercig beszélhessen az összes csatlakoztatott mod-felhasználóval. Engedje el a leállításhoz. Várjon 60 másodpercet a hívás kezdetétől, mielőtt újra megnyomja.
+**Világhívás** · Tartsa lenyomva a hívás gombot, hogy akár 10 másodpercig beszélhessen az összes csatlakoztatott mod-felhasználóval. Engedje el a leállításhoz. Várjon 60 másodpercet a hívás kezdetétől, mielőtt újra megnyomja.
 
 A hívások 8 méteres lépésekben osztják meg hozzávetőleges koordinátáit, még akkor is, ha pozíciója rejtve van a térképen. A normál beszédcsomagok nem tartalmaznak koordinátákat. A mikrofon elnémítása a hívásokat is blokkolja.
 
@@ -68,9 +68,9 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-A szerver a hatótávolságot 3 és 60 méter közé tudja korlátozni. A következő beállítás mindenki számára letiltja a hívásokat: `AllowShout = false`
+A `MaxRadius` a normál beszéd hatótávjának felső határát adja meg 3–60 m között. Az `AllowShout = false` letiltja a világhívások küldését és fogadását a kompatibilis klienseken.
 
-A kompatibilis ügyfelek a mentett beállítások módosítása nélkül alkalmazzák ezeket a szabályokat. A régebbi vagy módosított ügyfelek figyelmen kívül hagyhatják őket. A szerverszabályokat csak szimulált kapcsolatokkal tesztelték.
+A kompatibilis ügyfelek a mentett beállítások módosítása nélkül alkalmazzák ezeket a szabályokat. A régebbi vagy módosított kliensek figyelmen kívül hagyhatják őket. A szerverszabályokat csak szimulált kapcsolatokkal tesztelték.
 
 ## Konfiguráció és hibaelhárítás
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Az első három méter teljes hangerőn van. A játékos vagy a szerver által választott rövidebb tartomány érvényes. A hang ekkora távolságban elnémul.
+Alapértelmezés szerint az első 3 méteren a távolság nem halkítja a hangot. A két játékos hatótávja és a szerverkorlát közül a legkisebb érvényes. Ezen a határon a hang elnémul.
 
 A mikrofon erősítése alapértelmezés szerint 400%. Az automatikus szintezés a kódolás előtt működik, és a hívásokra is vonatkozik. A mérő és a kalibrálás az automatikus korrekció előtti szintet használja.
 
-A hangpuffer 10 és 80 milliszekundum között állítható be 10-es lépésekben. A változtatások akkor lépnek érvénybe, amikor a következő hangforrás egy másodpercnél hosszabb szünet után elindul.
+A hangpuffer 10 és 80 ms között, 10 ms-os lépésekben állítható. A változás az új hangforrásokra érvényes. A normál beszéd hangforrása egy másodpercnyi csomaghiány után megszűnik.
 
-A kő több hangot blokkol, mint a fa. Csökkentse a fal tompítását, hogy tisztábban hallja a hangokat. Nullánál az akadályérzékelés le van tiltva. Szilárd sorompó elrejti a jelzőt a hangszóró felett.
+A kő jobban tompítja a beszédet, mint a fa. Az érthetőségért csökkentse a falak tompítását. 0%-nál a mod nem ellenőrzi az akadályokat. Egy tömör akadály eltakarja a beszélő játékos fölötti jelölőt.
 
 A tükröződések a legerősebbek bent és a föld alatt. A visszaverődések nullára állítása nem tiltja le a hívások külön visszhangját. Víz alatt a magas frekvenciák csillapodnak.
 
@@ -109,7 +109,7 @@ A távolságot a karakteredtől mérik. Ha mindkét oldal azonos hangzású a sz
 
 Tesztelj két játékossal, ugyanazt a mod verziót használva. Várjon tíz másodpercet, beszéljen halkan és normálisan, majd hasonlítson össze egy nyitott ajtót és egy zárt ajtót azonos távolságra. Jegyezze fel az esetleges megszakítások idejét.
 
-Lépjen ki a játékból a szokásos módon, és mentse el a munkamenet teljes mappáját minden számítógépről. Az utolsó öt ülés megmarad. Keresse az összefoglaló és eseményfájlokat ebben a mappában: `BepInEx/SaltyProximityVoiceChatLogs/` → `summary.txt`, `events-*.csv`
+Lépjen ki a játékból a szokásos módon, és mentse el a munkamenet teljes mappáját minden számítógépről. Az utolsó öt munkamenet naplója marad meg. Keresse az összefoglaló és eseményfájlokat ebben a mappában: `BepInEx/SaltyProximityVoiceChatLogs/` → `summary.txt`, `events-*.csv`
 
 Ha a mappa hiányzik, ellenőrizze a következő naplót a betöltési hibákért. Ez a napló személyes adatokat tartalmazhat. `BepInEx/LogOutput.log`
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 A csomagszámok 65536 képkockánként ismétlődnek. A hézagokat szűrés vagy a távolság változása okozhatja. A Steam jelenti az oda-vissza út idejét. A mérések a Unity keverőnél érnek véget, és nem tudják meghatározni a pontos késleltetést a mikrofontól a fejhallgatóig.
 
-## Építés a forrásból
+## Fordítás forráskódból
 
 Linux rendszeren telepítse a következő eszközöket, és használja az alábbi parancsokat. Állítsa be a két környezeti változót, ha a játék és a profil különböző útvonalakat használ. A tesztek szimulált adatokat használnak.
 

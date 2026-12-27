@@ -2,11 +2,13 @@
 
 [Languages / Языки](./README.md) · [GitHub](https://github.com/Xeforo/salty-proximity-voice-chat) · AGPL-3.0-only
 
+The short Western Abenaki labels are experimental. The English text explains what the controls do. [Terminology reference](https://mfw.us/blog/wp-content/uploads/2021/04/0320Dictionary.pdf).
+
 ## Môja · Valheim — Installation
 
 Azitta pazgo · Steam · Crossplay: ôda — Install the mod on each player's computer. Use the Steam version of Valheim with crossplay turned off. Players without the mod can join but cannot use voice chat.
 
-Akwi Valheim · r2modman → BepInExPack Valheim → SaltyProximityVoiceChat — Close the game. Install BepInExPack Valheim and this mod with r2modman. For manual installation, extract the following archive into your game or profile folder: `SaltyProximityVoiceChat.zip`
+Akwi Valheim · r2modman → BepInExPack Valheim → SaltyProximityVoiceChat — Close the game. In r2modman, install BepInExPack Valheim, then install the mod from the catalogue or import the `*-Thunderstore.zip` package through **Settings → Import local mod**. Use **Start modded**. For a manual installation, install BepInEx first, then extract `SaltyProximityVoiceChat.zip` into the game directory or the modded profile root.
 
 Azwatôzik · .cfg — When upgrading, remove the old plugin first. Keep your configuration file: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -14,30 +16,30 @@ Azwatôzik · .cfg — When upgrading, remove the old plugin first. Keep your co
 
 ## Patnesal — Default keys
 
-- **F8** — Klolômek · Azwatôzik
-- **F9** — Mic · Chigabi
-- **F10** — Akwi tbestawa
-- **V** — Klozi
-- **B** — Saskwawôgan · Azitta pazgo · Kagalna 10 s
+- **F8** — Klolômek · Azwatôzik — Voice settings in a world
+- **F9** — Mic · Chigabi — Mute microphone
+- **F10** — Akwi tbestawa — Mute incoming voices
+- **V** — Klozi — Talk or toggle
+- **B** — Saskwawôgan · Kagalna 10 s — Hold to call for up to 10 seconds
 
-Alimôjahazik → Patnes → Pildowi patnes → Dagwagwto — Press the current key in the controls tab, then press a new key to change the binding. Save your changes with the button at the bottom right.
+Alimôjahazik → Patnes → Pildowi patnes → Dagwagwto — Press F8 in a world and scroll within a tab to see all its controls. In the key bindings section, click the current binding and press the new key. Save and close with the bottom-right button.
 
 ## Mic · Klozimek — Microphone modes
 
-- **Kagalna** — Kagalna patnes · Klozi
-- **Môja / Akwi** — Patnes: klozi · Mina: akwi
-- **Klozimek** — Pasojiwi · Klozimek > dB
-- **Askami** — Pasojiwi · Askami: alkwazik
+- **Kagalna** — Kagalna patnes · Klozi — Hold the key to talk.
+- **Môja / Akwi** — Patnes: klozi · Mina: akwi — Press once to send, then again to stop.
+- **Klozimek** — Pasojiwi · Klozimek > dB — With listeners in range, sending starts when input reaches the threshold.
+- **Askami** — Pasojiwi · Askami: alkwazik — Sends all microphone audio while listeners are in range.
 
 Mic → Kwagwatsido → Klozi · Ôda Steam — Choose your input device with the arrows. Test your microphone with headphones and adjust the gain. The test uses your microphone even when muted, but the sound stays on your computer.
 
 Mic ± · Piwôdwa — Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gain if background noise is too loud.
 
-**Alômsagw · Kwagwatsido dB** · Alômsagw → Chigabi 2.5 s → dB — For voice activation, start calibration and stay silent for 2.5 seconds. Adjust the threshold and the delay after speech if needed.
+**Alômsagw · dB** · Alômsagw → Chigabi 2.5 s → dB — For voice activation, start calibration and stay silent for 2.5 seconds. Adjust the threshold and the delay after speech if needed.
 
 ## Alkwazik · Wskitgamigwinnowak — Sound and players
 
-Wagôlosen · Nebi · Alômigwôma → Alkwazik — The shorter of the two voice ranges applies. Voices fade with distance. Turn the camera to change the listening direction. Walls, water and rooms affect the sound.
+Wagôlosen · Nebi · Alômigwôma → Alkwazik — The smallest of both players’ ranges and the server limit applies. Voices fade with distance. Turn the camera to change the listening direction. Walls, water and rooms affect the sound.
 
 **Kwagwatsido mic · Stereo** · Klozi · Tbestamasi · Pôjiwi → Nikôniwi → Alnakaiwi → Wazwawi — Use stereo headphones. During the stereo test, speak continuously. The direction changes every two seconds.
 
@@ -49,7 +51,7 @@ Pasojiwi · Skawi · Klozi · Tbestawa — Join the same world, stand a few metr
 
 Kagalna ≤ 10 s → Skawi 60 s → Mina — Hold the call key to speak to all connected mod users for up to 10 seconds. Release to stop. Wait 60 seconds from the start of the call before pressing again.
 
-Saskwawôgan → Aki (x,y,z) ±8 m · Agwanigen! · Klolômek → Ôda (x,y,z) — Calls share your approximate coordinates in steps of 8 metres even if your position is hidden on the map. Normal speech packets contain no coordinates. Muting the microphone also blocks calls.
+Saskwawôgan → Aki (x,y,z) 8 m · Agwanigen! · Klolômek → Ôda (x,y,z) — Calls share your approximate coordinates in steps of 8 metres even if your position is hidden on the map. Normal speech packets contain no coordinates. Muting the microphone also blocks calls.
 
 Steam · Ôda awighôzik: alkwazik · .cfg: Steam ID · Kôjiwi! — Voice is sent directly between players via Steam. Local diagnostics log timings, levels and distances without recording audio. Keep your configuration private because it contains Steam identifiers. To disable logging, set:
 
@@ -68,7 +70,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-3–60 m · Ôda saskwawôgan — The server can limit the range to between 3 and 60 metres. The following setting disables calls for everyone: `AllowShout = false`
+3–60 m · Ôda saskwawôgan — The server can limit the range to between 3 and 60 metres. `AllowShout = false` disables sending and receiving calls for compatible clients.
 
 Adalmôwhlômek · Kwagwatsido — Compatible clients apply these rules without changing their saved settings. Older or modified clients can ignore them. Server rules have only been tested with simulated connections.
 
@@ -93,13 +95,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-The first three metres are at full volume. The shorter range chosen by either player or the server applies. The sound fades to silence at that distance.
+By default, distance does not reduce volume within the first 3 m. The smallest of the two players’ ranges and the server limit applies. The voice fades to silence at that boundary.
 
 The microphone gain is 400% by default. Automatic levelling acts before encoding and also applies to calls. The meter and calibration use the level before automatic correction.
 
-The sound buffer can be set from 10 to 80 milliseconds in steps of 10. Changes take effect when the next audio source starts after a pause of more than one second.
+The audio buffer can be set from 10 to 80 ms in steps of 10 ms. Existing streams keep their initial setting. The new value applies when a voice source is next created; an ordinary voice source expires after one second without packets.
 
-Stone blocks more sound than wood. Reduce wall muffling to hear voices more clearly. At zero, obstacle detection is disabled. A solid barrier hides the marker above the speaker.
+Stone muffles speech more than wood. Reduce wall muffling for clearer speech. At 0%, the mod skips obstacle checks. A solid barrier can hide the marker above the player who is speaking.
 
 Reflections are strongest indoors and underground. Setting reflections to zero does not disable the separate echo for calls. Underwater, high frequencies are attenuated.
 
@@ -123,7 +125,7 @@ Packet numbers repeat every 65536 frames. Gaps can be caused by filtering or cha
 
 ## Building from source
 
-On Linux, install the following tools and use the commands below. Set the two environment variables if your game and profile use different paths. The tests use simulated data.
+Run the commands below from the project directory on Linux. `./build.sh` uses the normal Steam path and the r2modman **Default** profile unless you override them. The tests use simulated data outside Unity.
 
 .NET SDK 8 · Python 3.9+ · curl · unzip
 

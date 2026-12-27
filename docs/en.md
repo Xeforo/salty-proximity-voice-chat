@@ -6,48 +6,48 @@
 
 Install the mod on each player's computer. Use the Steam version of Valheim with crossplay turned off. Players without the mod can join but cannot use voice chat.
 
-Close the game. Install BepInExPack Valheim and this mod with r2modman. For manual installation, extract the following archive into your game or profile folder: `SaltyProximityVoiceChat.zip`
+Close the game. In r2modman, install BepInExPack Valheim, then install the mod from the catalogue or import the `*-Thunderstore.zip` package through **Settings → Import local mod**. Use **Start modded**. For a manual installation, install BepInEx first, then extract `SaltyProximityVoiceChat.zip` into the game directory or the modded profile root.
 
-When upgrading, remove the old plugin first. Keep your configuration file: `BepInEx/config/salty.proximitychat.cfg`
+Keep `BepInEx/config/salty.proximitychat.cfg` when upgrading. Keep only one copy of the mod in `BepInEx/plugins`, including any copy under the old name `SaltyProximityChat`.
 
-**The interface follows the game language. The microphone is open by default. All sounds, including background noise, are sent automatically to nearby listeners within 60 metres.**
+**The interface follows Valheim’s language. The microphone is open by default:** it sends microphone audio, including background noise, when a compatible player is in range (up to 60 m by default). Press **F9** to stop transmitting.
 
 ## Default keys
 
 - **F8** — Voice settings
 - **F9** — Mute microphone
 - **F10** — Mute incoming voices
-- **V** — Talk
-- **B** — Call everyone: hold for up to 10 seconds
+- **V** — Talk / toggle
+- **B** — World call · Hold to call for up to 10 seconds.
 
-Press the current key in the controls tab, then press a new key to change the binding. Save your changes with the button at the bottom right.
+Open the panel in a world with **F8** or choose **Voice chat** in the pause menu. Scroll through a tab to reach all its settings. In **Controls → Key bindings**, click the current binding and press the new key or mouse button. Click **Save and close** to return to the game. Closing the panel with **F8** or **Esc** also saves changes.
 
 ## Microphone modes
 
 - **Push to talk** — Hold the key while speaking.
-- **Toggle** — Press once to talk and again to stop.
-- **Voice activation** — When players are nearby, audio is sent above the threshold.
-- **Open mic** — All audio is sent while listeners are nearby.
+- **Press to toggle** — Press once to talk and again to stop.
+- **Voice activation** — With listeners in range, sending starts when the input reaches the threshold.
+- **Open mic** — All microphone audio, including background noise, is sent while listeners are in range.
 
-Choose your input device with the arrows. Test your microphone with headphones and adjust the gain. The test uses your microphone even when muted, but the sound stays on your computer.
+**Microphone → Input / Tests** · Choose your input device with the arrows. Test your microphone with headphones and adjust the gain. The test uses your microphone even when muted, but the sound stays on your computer.
 
 Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gain if background noise is too loud.
 
-**Set threshold using room noise** · For voice activation, start calibration and stay silent for 2.5 seconds. Adjust the threshold and the delay after speech if needed.
+**Calibrate threshold** measures 2.5 seconds of background noise. Stay quiet until the result appears. To change how early transmission starts or how long it continues after speech, adjust **Activation threshold** and **Voice activation hold time** under **Transmission**.
 
-## Sound and players
+## Audio and players
 
-The shorter of the two voice ranges applies. Voices fade with distance. Turn the camera to change the listening direction. Walls, water and rooms affect the sound.
+The smallest of both players’ ranges and the server limit applies. Distance is measured from your character; left and right follow the camera. Walls, water and rooms affect how voices sound.
 
-**Stereo test with microphone** · Use stereo headphones. During the stereo test, speak continuously. The direction changes every two seconds.
+Under **Audio → Tests**, wear stereo headphones and start **Stereo test**. Keep speaking as the sound moves left, front, right and back every two seconds. If the channels sound the same, check your system or headset’s mono audio setting. Switching tabs, closing the panel or losing window focus stops the test.
 
-Increase incoming volume up to 300% or adjust each player separately up to 200%. If sound breaks up, try increasing the buffer from 30 to 50 milliseconds.
+**Audio → Playback** controls overall incoming volume (0–300%). In **Players**, set each player’s volume (0–200%) or mute them. Distance can be unknown if the character is not loaded. Voice connection status indicates that the mod recently heard from a compatible peer. It does not confirm that the peer can hear you. If voices break up, try 50 ms instead of 30 ms under **Audio → Advanced → Audio buffer**.
 
-Join the same world, stand a few metres apart and wait for Steam to connect. Take turns speaking. Opening the menu, typing in chat or switching to another window stops transmission.
+Join the same world, stand a few metres apart and wait for voice chat to connect. Take turns speaking. Transmission pauses while the game loses focus or while the pause menu, chat input or console is open. In **Controls → Display**, you can hide the voice status indicator or speaker markers separately. An active world call is shown even with the indicator disabled.
 
 ## Calls and privacy
 
-Hold the call key to speak to all connected mod users for up to 10 seconds. Release to stop. Wait 60 seconds from the start of the call before pressing again.
+**World call** · Hold the call key to speak to all connected mod users for up to 10 seconds. Release to stop. Wait 60 seconds from the start of the call before pressing again.
 
 Calls share your approximate coordinates in steps of 8 metres even if your position is hidden on the map. Normal speech packets contain no coordinates. Muting the microphone also blocks calls.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-The server can limit the range to between 3 and 60 metres. The following setting disables calls for everyone: `AllowShout = false`
+`MaxRadius` caps the range of ordinary voice chat at 3–60 m. `AllowShout = false` disables sending and receiving world calls on compatible clients. Received rules are shown at the bottom of **Audio** and **Controls**. The server does not relay audio.
 
 Compatible clients apply these rules without changing their saved settings. Older or modified clients can ignore them. Server rules have only been tested with simulated connections.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-The first three metres are at full volume. The shorter range chosen by either player or the server applies. The sound fades to silence at that distance.
+By default, distance does not reduce volume within the first 3 m. The smallest of the two players’ ranges and the server limit applies. The voice fades to silence at that boundary.
 
 The microphone gain is 400% by default. Automatic levelling acts before encoding and also applies to calls. The meter and calibration use the level before automatic correction.
 
-The sound buffer can be set from 10 to 80 milliseconds in steps of 10. Changes take effect when the next audio source starts after a pause of more than one second.
+The audio buffer can be set from 10 to 80 ms in steps of 10 ms. Existing streams keep their initial setting. The new value applies when a voice source is next created; an ordinary voice source expires after one second without packets.
 
-Stone blocks more sound than wood. Reduce wall muffling to hear voices more clearly. At zero, obstacle detection is disabled. A solid barrier hides the marker above the speaker.
+Stone muffles speech more than wood. Reduce wall muffling for clearer speech. At 0%, the mod skips obstacle checks. A solid barrier can hide the marker above the player who is speaking.
 
 Reflections are strongest indoors and underground. Setting reflections to zero does not disable the separate echo for calls. Underwater, high frequencies are attenuated.
 
@@ -123,7 +123,7 @@ Packet numbers repeat every 65536 frames. Gaps can be caused by filtering or cha
 
 ## Building from source
 
-On Linux, install the following tools and use the commands below. Set the two environment variables if your game and profile use different paths. The tests use simulated data.
+Run the commands below from the project directory on Linux. `./build.sh` uses the normal Steam path and the r2modman **Default** profile unless you override them. The tests use simulated data outside Unity.
 
 .NET SDK 8 · Python 3.9+ · curl · unzip
 

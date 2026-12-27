@@ -6,7 +6,7 @@
 
 Modu her oyuncunun bilgisayarına yükleyin. Çapraz oyun kapalıyken Valheim'ın Steam sürümünü kullanın. Modu olmayan oyuncular katılabilir ancak sesli sohbeti kullanamazlar.
 
-Oyunu kapatın. BepInExPack Valheim'ı ve bu modu r2modman ile yükleyin. Manuel kurulum için aşağıdaki arşivi oyununuza veya profil klasörünüze çıkarın: `SaltyProximityVoiceChat.zip`
+Oyunu kapatın. r2modman’da BepInExPack Valheim’i ve modu kurun. Yerel `*-Thunderstore.zip` paketini **Settings → Import local mod** ile içe aktarın, oyunu **Start modded** ile başlatın. Elle kurulum için önce BepInEx’i kurun, sonra `SaltyProximityVoiceChat.zip` dosyasını oyun veya profil kök klasörüne çıkarın.
 
 Yükseltme yaparken öncelikle eski eklentiyi kaldırın. Yapılandırma dosyanızı saklayın: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -18,36 +18,36 @@ Yükseltme yaparken öncelikle eski eklentiyi kaldırın. Yapılandırma dosyan�
 - **F9** — Mikrofonun sesini kapat
 - **F10** — Diğer oyuncuların sesini kapat
 - **V** — Konuşma
-- **B** — Tüm oyuncuları arayın (10 saniyeye kadar basılı tutun)
+- **B** — Dünya çağrısı · Çağrı için tuşu en fazla 10 saniye basılı tutun.
 
-Kontroller sekmesinde geçerli tuşa basın, ardından bağlamayı değiştirmek için yeni bir tuşa basın. Sağ alttaki butonu kullanarak değişikliklerinizi kaydedin.
+Oyun dünyasında F8’e basın. Tüm ayarları görmek için sekmeyi kaydırın. “Kontroller → Tuş atamaları” bölümünde mevcut tuşa tıklayın ve yeni tuşa basın. “Kaydet ve kapat” seçeneğini seçin.
 
 ## Mikrofon modları
 
 - **Bas konuş** — Konuşurken tuşu basılı tutun.
 - **Değiştir** — Konuşmak için bir kez, durdurmak için bir kez daha basın.
-- **Ses aktivasyonu** — Oyuncular yakında olduğunda yalnızca eşiğin üzerindeki sesler gönderilir.
+- **Ses aktivasyonu** — Menzilde dinleyici varsa, ses eşiğe ulaştığında iletim başlar.
 - **Her zaman açık** — Tüm sesler dinleyiciler yakındayken gönderilir.
 
-Oklarla giriş cihazınızı seçin. Mikrofonunuzu kulaklıkla test edin ve kazancı ayarlayın. Test, sessiz durumdayken bile mikrofonunuzu kullanır ancak ses bilgisayarınızda kalır.
+**Mikrofon → Giriş / Testler** · Oklarla giriş cihazınızı seçin. Mikrofonunuzu kulaklıkla test edin ve kazancı ayarlayın. Test, sessiz durumdayken bile mikrofonunuzu kullanır ancak ses bilgisayarınızda kalır.
 
-Otomatik ses ayarı, sessiz konuşmayı artırır ve zirveleri sınırlandırır. Arka plan gürültüsü çok yüksekse kazancı azaltın.
+Otomatik seviye ayarı, alçak sesle konuşmayı güçlendirir ve ani ses yükselmelerini sınırlar. Arka plan gürültüsü çok yüksekse kazancı azaltın.
 
-**Oda gürültüsünü kullanarak eşiği ayarlayın** · Sesli aktivasyon için kalibrasyonu başlatın ve 2,5 saniye sessiz kalın. Gerekirse eşiği ve konuşma sonrası gecikmeyi ayarlayın.
+**Eşiği kalibre et** · Sesli aktivasyon için kalibrasyonu başlatın ve 2,5 saniye sessiz kalın. Gerekirse eşiği ve konuşma sonrası gecikmeyi ayarlayın.
 
 ## Ses ve oyuncular
 
 İki ses aralığından kısa olanı geçerlidir. Uzaklaştıkça sesler kaybolur. Dinleme yönünü değiştirmek için kamerayı çevirin. Duvarlar, su ve odalar sesi etkiler.
 
-**Mikrofonla stereo testi** · Stereo kulaklık kullanın. Stereo testi sırasında sürekli konuşun. Yön her iki saniyede bir değişir.
+**Ses → Testler → Mikrofonla stereo testi** · Stereo kulaklık kullanın. Stereo testi sırasında sürekli konuşun. Yön her iki saniyede bir değişir.
 
-Gelen ses seviyesini %300'e kadar artırın veya her oynatıcıyı ayrı ayrı %200'e kadar ayarlayın. Ses kesilirse arabellek süresini 30'dan 50 milisaniyeye çıkarmayı deneyin.
+**Ses / Oyuncular** · Gelen ses seviyesini %300'e kadar artırın veya her oynatıcıyı ayrı ayrı %200'e kadar ayarlayın. Ses kesilirse arabellek süresini 30'dan 50 milisaniyeye çıkarmayı deneyin.
 
 Aynı dünyaya katılın, birkaç metre uzakta durun ve Steam'in bağlanmasını bekleyin. Sırayla konuşun. Menüyü açmak, sohbete yazmak veya başka bir pencereye geçmek iletimi durdurur.
 
 ## Aramalar ve gizlilik
 
-Bağlı tüm mod kullanıcılarıyla 10 saniyeye kadar konuşmak için arama tuşunu basılı tutun. Durdurmak için bırakın. Tekrar basmadan önce aramanın başlangıcından itibaren 60 saniye bekleyin.
+**Dünya çağrısı** · Bağlı tüm mod kullanıcılarıyla 10 saniyeye kadar konuşmak için arama tuşunu basılı tutun. Durdurmak için bırakın. Tekrar basmadan önce aramanın başlangıcından itibaren 60 saniye bekleyin.
 
 Aramalar, konumunuz haritada gizli olsa bile 8 metrelik adımlarla yaklaşık koordinatlarınızı paylaşır. Normal konuşma paketleri koordinat içermez. Mikrofonun sesini kapatmak aynı zamanda aramaları da engeller.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Sunucu aralığı 3 ila 60 metre arasında sınırlayabilir. Aşağıdaki ayar aramaları herkes için devre dışı bırakır: `AllowShout = false`
+`MaxRadius` normal konuşma menziline 3–60 m arasında üst sınır koyar. `AllowShout = false`, uyumlu istemcilerde dünya çağrılarının gönderilmesini ve alınmasını kapatır.
 
 Uyumlu istemciler, kayıtlı ayarlarını değiştirmeden bu kuralları uygular. Daha eski veya değiştirilmiş istemciler bunları göz ardı edebilir. Sunucu kuralları yalnızca simüle edilmiş bağlantılarla test edilmiştir.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-İlk üç metre tam ses seviyesindedir. Oyuncu veya sunucu tarafından seçilen daha kısa aralık geçerlidir. Bu mesafeden ses giderek sessizleşiyor.
+Varsayılan olarak ilk 3 metrede mesafe sesi azaltmaz. İki oyuncunun menzilleri ile sunucu sınırından en kısası geçerlidir. Sınırda ses tamamen kaybolur.
 
 Mikrofon kazancı varsayılan olarak %400'dür. Otomatik seviyelendirme, kodlamadan önce çalışır ve çağrılar için de geçerlidir. Ölçme cihazı ve kalibrasyon, otomatik düzeltmeden önceki seviyeyi kullanır.
 
-Ses arabelleği, 10'luk adımlarla 10 ila 80 milisaniye arasında ayarlanabilir. Değişiklikler, bir saniyeden uzun bir duraklamanın ardından bir sonraki ses kaynağı başlatıldığında etkili olur.
+Ses arabelleği 10–80 ms arasında 10 ms adımlarla ayarlanır. Yeni değer, yeni oluşturulan ses kaynaklarına uygulanır. Normal konuşma kaynağı bir saniye boyunca paket gelmezse kaldırılır.
 
-Taş, ahşaptan daha fazla sesi engeller. Sesleri daha net duymak için duvar susturucusunu azaltın. Sıfırda engel algılama devre dışı bırakılır. Sağlam bir bariyer, işaretleyiciyi hoparlörün üzerinde gizler.
+Taş, konuşmayı ahşaptan daha çok sönümler. Konuşmaları daha net duymak için duvar etkisini azaltın. %0 değerinde engel denetimi yapılmaz. Katı bir engel, konuşan oyuncunun üzerindeki işareti gizler.
 
 Yansımalar iç mekanda ve yeraltında en güçlüdür. Yansımaları sıfıra ayarlamak çağrılar için ayrı yankıyı devre dışı bırakmaz. Sualtında yüksek frekanslar zayıflatılır.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Paket numaraları her 65536 karede bir tekrarlanır. Boşluklar filtreleme veya mesafedeki değişikliklerden kaynaklanabilir. Steam gidiş-dönüş süresini bildiriyor. Ölçümler Unity mikserinde sona eriyor ve mikrofondan kulaklığa olan gecikmenin tamını belirleyemiyor.
 
-## Kaynaktan inşa etmek
+## Kaynak koddan derleme
 
 Linux üzerinde aşağıdaki araçları kurun ve aşağıdaki komutları kullanın. Oyununuz ve profiliniz farklı yollar kullanıyorsa iki ortam değişkenini ayarlayın. Testler simüle edilmiş verileri kullanır.
 

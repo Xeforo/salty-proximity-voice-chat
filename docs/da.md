@@ -4,9 +4,9 @@
 
 ## Installation
 
-Installer mod'et på hver spillers computer. Brug Steam-versionen af ​​Valheim med krydsspil slået fra. Spillere uden mod kan deltage, men kan ikke bruge voice chat.
+Installer mod'et på hver spillers computer. Brug Steam-versionen af Valheim med krydsspil slået fra. Spillere uden mod kan deltage, men kan ikke bruge voice chat.
 
-Luk spillet. Installer BepInExPack Valheim og denne mod med r2modman. For manuel installation skal du udpakke følgende arkiv i din spil- eller profilmappe: `SaltyProximityVoiceChat.zip`
+Luk spillet. Installer BepInExPack Valheim og moddet i r2modman. Importér et lokalt `*-Thunderstore.zip` via **Settings → Import local mod**, og start med **Start modded**. Ved manuel installation skal du først installere BepInEx og derefter udpakke `SaltyProximityVoiceChat.zip` i spillets mappe eller profilmappens rod.
 
 Når du opgraderer, skal du først fjerne det gamle plugin. Behold din konfigurationsfil: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -18,36 +18,36 @@ Når du opgraderer, skal du først fjerne det gamle plugin. Behold din konfigura
 - **F9** — Slå mikrofon fra
 - **F10** — Slå lyden fra for andre spillere
 - **V** — Snak
-- **B** — Ring til alle spillere (hold i op til 10 sekunder)
+- **B** — Kald til hele verden · Hold nede for at kalde i op til 10 sekunder.
 
-Tryk på den aktuelle tast i kontrolfanen, og tryk derefter på en ny tast for at ændre bindingen. Gem dine ændringer med knappen nederst til højre.
+Tryk på F8 i verdenen. Rul i fanen for at se alle indstillinger. Under „Styringer → Tastebindinger“ skal du klikke på den nuværende tast og trykke på den nye. Vælg „Gem og luk“.
 
 ## Mikrofontilstande
 
 - **Hold for at tale** — Hold tasten nede, mens du taler.
 - **Skift** — Tryk én gang for at tale og igen for at stoppe.
-- **Stemmeaktivering** — Når spillere er i nærheden, sendes kun lyde over tærsklen.
+- **Stemmeaktivering** — Lyden sendes fra tærsklen nås, hvis der er lyttere i nærheden.
 - **Altid tændt** — Al lyd sendes, mens lytterne er i nærheden.
 
-Vælg din inputenhed med pilene. Test din mikrofon med hovedtelefoner og juster forstærkningen. Testen bruger din mikrofon, selv når den er slået fra, men lyden forbliver på din computer.
+**Mikrofon → Input / Test** · Vælg din inputenhed med pilene. Test din mikrofon med hovedtelefoner og juster forstærkningen. Testen bruger din mikrofon, selv når den er slået fra, men lyden forbliver på din computer.
 
-Automatisk lydstyrkejustering øger stille tale og begrænser peaks. Reducer forstærkningen, hvis baggrundsstøjen er for høj.
+Automatisk lydstyrkejustering forstærker svag tale og begrænser lydtoppe. Reducer forstærkningen, hvis baggrundsstøjen er for høj.
 
-**Indstil tærskel ved hjælp af rumstøj** · For stemmeaktivering skal du starte kalibreringen og forblive stille i 2,5 sekunder. Juster tærsklen og forsinkelsen efter tale, hvis det er nødvendigt.
+**Kalibrer tærskel** · For stemmeaktivering skal du starte kalibreringen og forblive stille i 2,5 sekunder. Juster tærsklen og forsinkelsen efter tale, hvis det er nødvendigt.
 
-## Lyd og afspillere
+## Lyd og spillere
 
 Det korteste af de to lydområder gælder. Stemmer falmer med afstand. Drej kameraet for at ændre lytteretningen. Vægge, vand og rum påvirker lyden.
 
-**Stereo test med mikrofon** · Brug stereohovedtelefoner. Tal kontinuerligt under stereotesten. Retningen skifter hvert andet sekund.
+**Lyd → Test → Stereo test med mikrofon** · Brug stereohovedtelefoner. Tal kontinuerligt under stereotesten. Retningen skifter hvert andet sekund.
 
-Øg indgående lydstyrke op til 300 % eller juster hver afspiller separat op til 200 %. Hvis lyden bryder op, kan du prøve at øge bufferen fra 30 til 50 millisekunder.
+**Lyd / Spillere** · Øg indgående lydstyrke op til 300 % eller juster hver afspiller separat op til 200 %. Hvis lyden bryder op, kan du prøve at øge bufferen fra 30 til 50 millisekunder.
 
 Slut dig til den samme verden, stå et par meter fra hinanden, og vent på, at Steam får forbindelse. Skift til at tale. Åbning af menuen, indtastning i chat eller skift til et andet vindue stopper transmissionen.
 
 ## Opkald og privatliv
 
-Hold opkaldstasten nede for at tale med alle tilsluttede mod-brugere i op til 10 sekunder. Slip for at stoppe. Vent 60 sekunder fra starten af ​​opkaldet, før du trykker igen.
+**Kald til hele verden** · Hold opkaldstasten nede for at tale med alle tilsluttede mod-brugere i op til 10 sekunder. Slip for at stoppe. Vent 60 sekunder fra starten af kaldet, før du trykker igen.
 
 Opkald deler dine omtrentlige koordinater i trin på 8 meter, selvom din position er skjult på kortet. Normale talepakker indeholder ingen koordinater. Slukning af mikrofonen blokerer også opkald.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Serveren kan begrænse rækkevidden til mellem 3 og 60 meter. Følgende indstilling deaktiverer opkald for alle: `AllowShout = false`
+`MaxRadius` sætter en øvre grænse på 3–60 m for almindelig tale. `AllowShout = false` slår afsendelse og modtagelse af kald fra for kompatible klienter.
 
 Kompatible klienter anvender disse regler uden at ændre deres gemte indstillinger. Ældre eller ændrede klienter kan ignorere dem. Serverregler er kun blevet testet med simulerede forbindelser.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-De første tre meter er på fuld volumen. Den kortere rækkevidde valgt af enten spilleren eller serveren gælder. Lyden forsvinder til stilhed på den afstand.
+Som standard dæmpes lyden ikke inden for 3 m. Den korteste rækkevidde fra de to spilleres indstillinger og serverens grænse gælder. Lyden forsvinder ved den grænse.
 
 Mikrofonforstærkningen er som standard 400 %. Automatisk nivellering virker før indkodning og gælder også for opkald. Måleren og kalibreringen bruger niveauet før automatisk korrektion.
 
-Lydbufferen kan indstilles fra 10 til 80 millisekunder i trin på 10. Ændringer træder i kraft, når den næste lydkilde starter efter en pause på mere end et sekund.
+Lydbufferen kan indstilles fra 10 til 80 ms i trin på 10 ms. Den nye værdi gælder for nye stemmekilder. En kilde til almindelig tale udløber efter et sekund uden pakker.
 
-Sten blokerer mere lyd end træ. Reducer vægdæmpning for at høre stemmer tydeligere. Ved nul er forhindringsdetektion deaktiveret. En solid barriere skjuler markøren over højttaleren.
+Sten dæmper stemmen mere end træ. Skru ned for dæmpning gennem vægge for at høre talen tydeligere. Ved 0 % kontrolleres forhindringer ikke. En tæt barriere skjuler mærket over den spiller, der taler.
 
 Refleksioner er stærkest indendørs og under jorden. Indstilling af refleksioner til nul deaktiverer ikke det separate ekko for opkald. Under vandet dæmpes høje frekvenser.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Pakkenumre gentages for hver 65536 rammer. Huller kan være forårsaget af filtrering eller ændringer i afstand. Steam rapporterer tur-retur tid. Målingerne slutter ved Unity mixeren og kan ikke bestemme den nøjagtige forsinkelse fra mikrofon til hovedtelefoner.
 
-## Byg fra kilden
+## Byg fra kildekoden
 
 På Linux skal du installere følgende værktøjer og bruge kommandoerne nedenfor. Indstil de to miljøvariabler, hvis dit spil og din profil bruger forskellige stier. Testene bruger simulerede data.
 

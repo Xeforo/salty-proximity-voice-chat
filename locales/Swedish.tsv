@@ -8,7 +8,7 @@ Voice	Röstaktivering
 Open	Alltid på
 HoldHint	Håll ned tangenten medan du talar.
 ToggleHint	Tryck en gång för att prata och igen för att stoppa.
-VoiceHint	När spelare är i närheten skickas endast ljud över tröskeln.
+VoiceHint	Om det finns lyssnare inom räckvidd börjar sändningen när ljudet når tröskeln.
 OpenHint	Allt ljud skickas medan lyssnarna är i närheten.
 On	Aktiverad
 Off	Inaktiverad
@@ -17,14 +17,14 @@ Done	Spara och stäng
 Source	Inmatningsenhet
 Default	Standardmikrofon
 Gain	Mikrofonförstärkning
-Level	Justera min mikrofonvolym automatiskt
+Level	Automatisk mikrofonnivå
 Threshold	Rösttröskel
-Tail	Fördröjning efter tal
+Tail	Eftersändning efter tal
 Limit	Tröskel
 Stop	Stoppa testet
 Test	Testa mikrofonen
 Quiet	Var tyst
-Calibrate	Ställ in tröskeln med hjälp av rumsljud
+Calibrate	Kalibrera tröskeln
 Left	Vänster
 Front	Framför
 Right	Höger
@@ -33,29 +33,29 @@ Volume	Andra spelares röster
 Near	Full volym upp till
 Range	Talavstånd
 Buffer	Ljudbuffert
-Walls	Dämpning vid väggar
+Walls	Dämpning genom väggar
 Reflections	Ljudreflektioner
 Stereo	Stereotest med mikrofon
-Speak	Säg några ord
+Speak	Fortsätt prata
 Room	Ekon inomhus
 Headphones	Bär hörlurar. Din röst ändrar riktning varannan sekund.
 Unmute	Slå på ljudet
 Mute	Ljud av
-Far	Långt borta
-Disconnected	Frånkopplad
-Call	Världsupprop
+Far	Okänt avstånd
+Disconnected	Ingen röstanslutning
+Call	Världsrop
 Outside	Utanför räckvidd
 Speaking	Talar
 Connected	Ansluten
 Empty	Det finns inga andra Steam-spelare i denna värld än.
-Saved	Dina volym- och tysta val sparas separat för varje spelare.
+Saved	Volym och tystning sparas per spelare.
 Talk	Prata
 Settings	Röstinställningar
-MuteMic	Stäng av mikrofonen
-MuteAll	Stäng av andra spelare
-Broadcast	Ring alla spelare (håll i upp till 10 sekunder)
+MuteMic	Tysta mikrofonen
+MuteAll	Tysta andra spelare
+Broadcast	Håll ned tangenten i upp till 10 sekunder.
 Press	Tryck på en tangent...
-Hud	Mikrofonindikator
+Hud	Röstchattindikator
 Markers	Visa markörer ovanför spelare som talar
 EnableMic	Aktivera mikrofon
 EnableAll	Slå på ljudet för andra spelare
@@ -64,22 +64,29 @@ World	I den här världen
 Error	Mikrofonfel. Kontrollera inmatningsenheten.
 Local	Lokalt test. Överföring blockerad.
 Server	Servergräns
-Allowed	Ett samtal per minut med ungefärliga koordinater.
-Privacy	Ett samtal per minut. Delar ungefärliga koordinater.
+Privacy	Ett världsrop per minut. Ungefärliga koordinater skickas även om din position är dold på kartan.
 Voices	Röster
 Muted	Mikrofon avstängd
 Signal	Ingen mikrofonsignal
 Blocked	Samtal inaktiverade av servern
-Wait	Tid till nästa samtal
+Wait	Nästa världsrop om {0}
 Nobody	Inga lyssnare i denna värld
-Again	Tryck igen för att ringa
+Again	Släpp tangenten och tryck igen för att ropa
 Alone	Inga lyssnare i närheten
-Sending	Du talar
+Sending	Sänder ljud
 Waiting	Väntar på röstinmatning
 Deaf	Inkommande röster är tysta
-Conflict	Denna kortkommando används redan för röstchatt.
-Result	Tröskel baserad på rumsljud
-Db	dB
+Conflict	Tangenten används redan för en annan åtgärd i röstchatten.
+Result	Tröskel baserad på rumsljud: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Ingång
+Transmission	Sändning
+Tests	Tester
+Playback	Uppspelning
+Acoustics	Akustik
+Advanced	Avancerat
+Bindings	Tangentbindningar
+Display	Visning

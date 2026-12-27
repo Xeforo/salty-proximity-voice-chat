@@ -6,7 +6,7 @@
 
 Instala el mod en la computadora de cada jugador. Usa la versión Steam de Valheim con el juego cruzado desactivado. Los jugadores sin el mod pueden unirse pero no pueden usar el chat de voz.
 
-Cierra el juego. Instale BepInExPack Valheim y este mod con r2modman. Para la instalación manual, extraiga el siguiente archivo en la carpeta de su juego o perfil: `SaltyProximityVoiceChat.zip`
+Cierre el juego. Instale BepInExPack Valheim y el mod en r2modman. Para importar `*-Thunderstore.zip`, use **Settings → Import local mod**. Inicie con **Start modded**. Para instalar manualmente, instale BepInEx y descomprima `SaltyProximityVoiceChat.zip` en la carpeta del juego o en la raíz del perfil.
 
 Al actualizar, elimine primero el complemento anterior. Mantenga su archivo de configuración: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -17,37 +17,37 @@ Al actualizar, elimine primero el complemento anterior. Mantenga su archivo de c
 - **F8** — Configuraciones de voz
 - **F9** — Silenciar micrófono
 - **F10** — Silenciar a otros jugadores
-- **V** — hablar
-- **B** — Llamar a todos los jugadores (mantener presionado por hasta 10 segundos)
+- **V** — Hablar / alternar
+- **B** — Llamamiento a todo el mundo · Mantenga pulsada la tecla hasta 10 segundos.
 
-Presione la tecla actual en la pestaña de controles, luego presione una nueva tecla para cambiar el enlace. Guarde sus cambios con el botón en la parte inferior derecha.
+Pulse F8 en el mundo. Desplácese por la pestaña para ver todos los ajustes. En «Controles → Asignación de teclas», haga clic en la asignación actual y pulse la nueva tecla. Seleccione «Guardar y cerrar».
 
 ## Modos de micrófono
 
 - **Mantener pulsado** — Mantenga presionada la tecla mientras habla.
 - **Alternar** — Presione una vez para hablar y nuevamente para detenerse.
-- **Activación por voz** — Cuando los jugadores están cerca, solo se envían sonidos por encima del umbral.
+- **Activación por voz** — Si hay oyentes al alcance, la transmisión empieza cuando el sonido alcanza el umbral.
 - **Siempre encendido** — Todo el audio se envía mientras los oyentes están cerca.
 
-Elija su dispositivo de entrada con las flechas. Pruebe su micrófono con auriculares y ajuste la ganancia. La prueba utiliza su micrófono incluso cuando está silenciado, pero el sonido permanece en su computadora.
+**Micrófono → Entrada / Pruebas** · Elija su dispositivo de entrada con las flechas. Pruebe su micrófono con auriculares y ajuste la ganancia. La prueba utiliza su micrófono incluso cuando está silenciado, pero el sonido permanece en su computadora.
 
 El ajuste automático del volumen potencia el habla tranquila y limita los picos. Reduzca la ganancia si el ruido de fondo es demasiado alto.
 
-**Establecer un umbral utilizando el ruido ambiental** · Para activación por voz, inicie la calibración y permanezca en silencio durante 2,5 segundos. Ajuste el umbral y el retraso después del discurso si es necesario.
+**Calibrar umbral** · Para activación por voz, inicie la calibración y permanezca en silencio durante 2,5 segundos. Ajuste el umbral y la duración de transmisión tras hablar si es necesario.
 
-## Sonido y reproductores
+## Sonido y jugadores
 
 Se aplica el rango de voz más corto de los dos. Las voces se desvanecen con la distancia. Gire la cámara para cambiar la dirección de escucha. Las paredes, el agua y las habitaciones influyen en el sonido.
 
-**Prueba estéreo con micrófono** · Utilice auriculares estéreo. Durante la prueba estéreo, hable continuamente. La dirección cambia cada dos segundos.
+**Sonido → Pruebas → Prueba estéreo con micrófono** · Utilice auriculares estéreo. Durante la prueba estéreo, hable continuamente. La dirección cambia cada dos segundos.
 
-Aumente el volumen entrante hasta un 300% o ajuste cada reproductor por separado hasta un 200%. Si el sonido se interrumpe, intente aumentar el búfer de 30 a 50 milisegundos.
+**Sonido / Jugadores** · Aumente el volumen entrante hasta un 300% o ajuste cada jugador por separado hasta un 200%. Si el sonido se interrumpe, intente aumentar el búfer de 30 a 50 milisegundos.
 
 Únete al mismo mundo, mantente a unos metros de distancia y espera a que Steam se conecte. Túrnense para hablar. Abrir el menú, escribir en el chat o cambiar a otra ventana detiene la transmisión.
 
 ## Llamadas y privacidad
 
-Mantenga presionada la tecla de llamada para hablar con todos los usuarios de mod conectados durante hasta 10 segundos. Suelte para parar. Espere 60 segundos desde el inicio de la llamada antes de presionar nuevamente.
+**Llamamiento a todo el mundo** · Mantenga presionada la tecla de llamada para hablar con todos los usuarios de mod conectados durante hasta 10 segundos. Suelte para parar. Espere 60 segundos desde el inicio de la llamada antes de presionar nuevamente.
 
 Las llamadas comparten tus coordenadas aproximadas en pasos de 8 metros incluso si tu posición está oculta en el mapa. Los paquetes de voz normales no contienen coordenadas. Silenciar el micrófono también bloquea las llamadas.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-El servidor puede limitar el alcance entre 3 y 60 metros. La siguiente configuración desactiva las llamadas para todos: `AllowShout = false`
+`MaxRadius` fija un límite de 3 a 60 m para la conversación normal. `AllowShout = false` desactiva el envío y la recepción de llamamientos en los clientes compatibles.
 
 Los clientes compatibles aplican estas reglas sin cambiar sus configuraciones guardadas. Los clientes antiguos o modificados pueden ignorarlos. Las reglas del servidor sólo se han probado con conexiones simuladas.
 
@@ -93,13 +93,13 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Los primeros tres metros están a todo volumen. Se aplica el rango más corto elegido por el jugador o el servidor. El sonido se desvanece hasta convertirse en silencio a esa distancia.
+De forma predeterminada, la distancia no atenúa la voz en los primeros 3 m. Se usa el menor alcance entre ambos jugadores y el límite del servidor. La voz se apaga al llegar a ese límite.
 
 La ganancia del micrófono es del 400% por defecto. La nivelación automática actúa antes de la codificación y también se aplica a las llamadas. El medidor y la calibración utilizan el nivel antes de la corrección automática.
 
-El búfer de sonido se puede configurar de 10 a 80 milisegundos en pasos de 10. Los cambios entran en vigor cuando comienza la siguiente fuente de audio después de una pausa de más de un segundo.
+El búfer de audio admite valores de 10 a 80 ms en pasos de 10 ms. El nuevo valor se aplica a las fuentes de voz nuevas. Una fuente de conversación normal caduca tras un segundo sin paquetes.
 
-Los bloques de piedra son más sanos que la madera. Reduzca la amortiguación de las paredes para escuchar las voces con mayor claridad. En cero, la detección de obstáculos está desactivada. Una barrera sólida oculta el marcador sobre el altavoz.
+La piedra atenúa más la voz que la madera. Reduzca la atenuación por paredes para oír mejor. Al 0 %, no se comprueban obstáculos. Una barrera sólida oculta el marcador sobre el jugador que habla.
 
 Los reflejos son más fuertes en interiores y bajo tierra. Establecer los reflejos en cero no desactiva el eco separado para las llamadas. Bajo el agua las altas frecuencias se atenúan.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Los números de paquetes se repiten cada 65536 fotogramas. Los espacios pueden deberse a filtrado o cambios de distancia. Steam informa el tiempo de ida y vuelta. Las mediciones finalizan en el mezclador Unity y no pueden determinar el retardo exacto entre el micrófono y los auriculares.
 
-## Construyendo desde la fuente
+## Compilación desde el código fuente
 
 En Linux, instale las siguientes herramientas y utilice los siguientes comandos. Establece las dos variables de entorno si tu juego y tu perfil usan rutas diferentes. Las pruebas utilizan datos simulados.
 

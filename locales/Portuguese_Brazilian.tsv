@@ -1,5 +1,5 @@
 Mic	Microfone
-Sound	Som
+Sound	Áudio
 Players	Jogadores
 Controls	Controles
 Hold	Segure para falar
@@ -8,7 +8,7 @@ Voice	Ativação por voz
 Open	Sempre ligado
 HoldHint	Segure a tecla enquanto fala.
 ToggleHint	Pressione uma vez para falar e novamente para parar.
-VoiceHint	Quando os jogadores estão próximos, apenas sons acima do limite são enviados.
+VoiceHint	Se houver ouvintes no alcance, a transmissão começa quando o áudio atinge o limiar.
 OpenHint	Todo o áudio é enviado enquanto os ouvintes estão por perto.
 On	Habilitado
 Off	Desativado
@@ -17,69 +17,76 @@ Done	Salvar e fechar
 Source	Dispositivo de entrada
 Default	Microfone padrão
 Gain	Ganho do microfone
-Level	Ajustar automaticamente o volume do meu microfone
-Threshold	Limiar de voz
-Tail	Atraso após o discurso
+Level	Nível automático do microfone
+Threshold	Limiar de ativação
+Tail	Transmissão após a fala
 Limit	Limite
 Stop	Parar teste
-Test	Microfone de teste
+Test	Testar microfone
 Quiet	Fique em silêncio
-Calibrate	Definir limite usando ruído ambiente
+Calibrate	Calibrar limiar
 Left	Esquerda
 Front	Na frente
 Right	Direita
 Back	Atrás
 Volume	Vozes de outros jogadores
-Near	Volume total até
+Near	Volume máximo até
 Range	Distância de fala
 Buffer	Buffer de áudio
 Walls	Abafamento pelas paredes
 Reflections	Reflexões sonoras
 Stereo	Teste estéreo com microfone
-Speak	Diga algumas palavras
+Speak	Continue falando
 Room	Ecos internos
 Headphones	Use fones de ouvido. Sua voz muda de direção a cada 2 segundos.
 Unmute	Ativar som
 Mute	Silenciar
-Far	Longe
-Disconnected	Desconectado
-Call	Chamada mundial
+Far	Distância desconhecida
+Disconnected	Sem conexão de voz
+Call	Chamado mundial
 Outside	Fora de alcance
 Speaking	Falando
 Connected	Conectado
 Empty	Ainda não há outros jogadores Steam neste mundo.
-Saved	Suas opções de volume e mudo são salvas separadamente para cada player.
+Saved	O volume e o silenciamento são salvos por jogador.
 Talk	Conversar
 Settings	Configurações de voz
-MuteMic	Microfone mudo
+MuteMic	Silenciar microfone
 MuteAll	Silenciar outros jogadores
-Broadcast	Chame todos os jogadores (segure por até 10 segundos)
+Broadcast	Segure a tecla por até 10 segundos.
 Press	Pressione uma tecla…
-Hud	Indicador de microfone
+Hud	Indicador do bate-papo por voz
 Markers	Mostrar marcadores acima dos jogadores que estão falando
 EnableMic	Ativar microfone
-EnableAll	Ativar o som de outros jogadores
+EnableAll	Voltar a ouvir jogadores
 Nearby	Perto
 World	Neste mundo
 Error	Erro no microfone. Verifique o dispositivo de entrada.
 Local	Teste local. Transmissão bloqueada.
 Server	Limite do servidor
-Allowed	Uma chamada por minuto com coordenadas aproximadas.
-Privacy	Uma chamada por minuto. Compartilha coordenadas aproximadas.
+Privacy	Um chamado por minuto. Envia coordenadas aproximadas mesmo que sua posição esteja oculta no mapa.
 Voices	Vozes
 Muted	Microfone silenciado
 Signal	Sem sinal de microfone
 Blocked	Chamadas desabilitadas pelo servidor
-Wait	Tempo até a próxima chamada
+Wait	Próximo chamado em {0}
 Nobody	Não há ouvintes neste mundo
-Again	Pressione novamente para ligar
+Again	Solte a tecla e pressione de novo para chamar
 Alone	Nenhum ouvinte por perto
-Sending	Você está falando
+Sending	Transmitindo áudio
 Waiting	Aguardando entrada de voz
 Deaf	Vozes recebidas silenciadas
 Conflict	Este atalho de teclado já está em uso para bate-papo por voz.
-Result	Limite baseado no ruído da sala
-Db	dB
+Result	Limiar calibrado: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Entrada
+Transmission	Transmissão
+Tests	Testes
+Playback	Reprodução
+Acoustics	Acústica
+Advanced	Avançado
+Bindings	Atalhos
+Display	Exibição

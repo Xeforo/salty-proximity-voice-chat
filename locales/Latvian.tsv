@@ -1,14 +1,14 @@
 Mic	Mikrofons
 Sound	Skaņa
 Players	Spēlētāji
-Controls	Vadības ierīces
+Controls	Vadība
 Hold	Turiet, lai runātu
 Toggle	Pārslēgt
 Voice	Balss aktivizēšana
 Open	Vienmēr ieslēgts
 HoldHint	Runāšanas laikā turiet taustiņu.
 ToggleHint	Nospiediet vienu reizi, lai runātu, un vēlreiz, lai pārtrauktu.
-VoiceHint	Kad spēlētāji atrodas tuvumā, tiek sūtītas tikai skaņas, kas pārsniedz slieksni.
+VoiceHint	Ja tuvumā ir klausītāji, pārraide sākas, kad skaņa sasniedz slieksni.
 OpenHint	Viss audio tiek nosūtīts, kamēr klausītāji atrodas tuvumā.
 On	Iespējots
 Off	Atspējots
@@ -17,14 +17,14 @@ Done	Saglabājiet un aizveriet
 Source	Ievades ierīce
 Default	Noklusējuma mikrofons
 Gain	Mikrofona pastiprinājums
-Level	Automātiski pielāgot mana mikrofona skaļumu
+Level	Automātisks mikrofona līmenis
 Threshold	Balss slieksnis
-Tail	Kavēšanās pēc runas
+Tail	Pārraides ilgums pēc runas
 Limit	Slieksnis
 Stop	Pārtraukt pārbaudi
-Test	Testa mikrofonu
-Quiet	Paliec klusu
-Calibrate	Iestatiet slieksni, izmantojot telpas troksni
+Test	Pārbaudīt mikrofonu
+Quiet	Ievērojiet klusumu
+Calibrate	Kalibrēt slieksni
 Left	Pa kreisi
 Front	Priekšā
 Right	Pa labi
@@ -36,26 +36,26 @@ Buffer	Audio buferis
 Walls	Slāpēšana pie sienām
 Reflections	Skaņu atspulgi
 Stereo	Stereo tests ar mikrofonu
-Speak	Pasaki dažus vārdus
+Speak	Turpiniet runāt
 Room	Iekštelpu atbalsis
 Headphones	Valkājiet austiņas. Jūsu balss maina virzienu ik pēc 2 sekundēm.
 Unmute	Ieslēgt skaņu
 Mute	Izslēgt skaņu
-Far	Tālu prom
-Disconnected	Atvienots
-Call	Pasaules zvans
-Outside	Ārpus diapazona
-Speaking	Runājot
+Far	Attālums nav zināms
+Disconnected	Nav balss savienojuma
+Call	Sauciens visai pasaulei
+Outside	Ārpus dzirdamības
+Speaking	Runā
 Connected	Savienots
 Empty	Šajā pasaulē vēl nav citu Steam spēlētāju.
-Saved	Skaļuma un klusuma izvēles tiek saglabātas katram atskaņotājam atsevišķi.
-Talk	Runājiet
+Saved	Skaļums un skaņas izslēgšana tiek saglabāti katram spēlētājam.
+Talk	Runāt / pārslēgt
 Settings	Balss iestatījumi
 MuteMic	Izslēgt mikrofonu
 MuteAll	Izslēdziet skaņu citiem spēlētājiem
-Broadcast	Zvanīt visiem spēlētājiem (turiet līdz 10 sekundēm)
+Broadcast	Turiet nospiestu līdz 10 sekundēm.
 Press	Nospiediet taustiņu…
-Hud	Mikrofona indikators
+Hud	Balss tērzēšanas indikators
 Markers	Rādīt marķierus virs spēlētājiem, kuri runā
 EnableMic	Iespējot mikrofonu
 EnableAll	Ieslēgt citu spēlētāju skaņu
@@ -64,22 +64,29 @@ World	Šajā pasaulē
 Error	Mikrofona kļūda. Pārbaudiet ievades ierīci.
 Local	Vietējais tests. Pārraide bloķēta.
 Server	Servera ierobežojums
-Allowed	Viens zvans minūtē ar aptuvenām koordinātām.
-Privacy	Viens zvans minūtē. Dalās aptuvenās koordinātas.
+Privacy	Viens sauciens minūtē. Aptuvenās koordinātas tiek sūtītas arī tad, ja atrašanās vieta kartē ir paslēpta.
 Voices	Balsis
 Muted	Mikrofons izslēgts
 Signal	Nav mikrofona signāla
 Blocked	Serveris atspējo zvanus
-Wait	Laiks līdz nākamajam zvanam
+Wait	Līdz nākamajam saucienam: {0}
 Nobody	Nav klausītāju šajā pasaulē
-Again	Nospiediet vēlreiz, lai piezvanītu
+Again	Atlaidiet un nospiediet taustiņu vēlreiz, lai sauktu
 Alone	Tuvumā nav neviena klausītāja
-Sending	Jūs runājat
+Sending	Notiek pārraide
 Waiting	Gaida balss ievadi
 Deaf	Ienākošās balsis ir izslēgtas
 Conflict	Šis īsinājumtaustiņš jau tiek izmantots balss tērzēšanai.
-Result	Slieksnis, pamatojoties uz telpas troksni
-Db	dB
+Result	Slieksnis, pamatojoties uz telpas troksni: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Ievade
+Transmission	Pārraide
+Tests	Pārbaudes
+Playback	Atskaņošana
+Acoustics	Akustika
+Advanced	Papildu iestatījumi
+Bindings	Taustiņu piesaiste
+Display	Rādījumi

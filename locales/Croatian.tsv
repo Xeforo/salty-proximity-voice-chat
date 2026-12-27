@@ -1,5 +1,5 @@
 Mic	Mikrofon
-Sound	zvuk
+Sound	Zvuk
 Players	Igrači
 Controls	Kontrole
 Hold	Držite za razgovor
@@ -8,7 +8,7 @@ Voice	Glasovna aktivacija
 Open	Uvijek uključeno
 HoldHint	Držite tipku dok govorite.
 ToggleHint	Pritisnite jednom za razgovor i ponovo za prekid.
-VoiceHint	Kada su igrači u blizini, šalju se samo zvukovi iznad praga.
+VoiceHint	Prijenos počinje kad zvuk dosegne prag, ako su slušatelji u blizini.
 OpenHint	Sav zvuk se šalje dok su slušatelji u blizini.
 On	Uključeno
 Off	Isključeno
@@ -16,46 +16,46 @@ Title	Glasovni chat
 Done	Spremi i zatvori
 Source	Ulazni uređaj
 Default	Zadani mikrofon
-Gain	Dobitak mikrofona
-Level	Automatski prilagodi glasnoću mog mikrofona
+Gain	Pojačanje mikrofona
+Level	Automatsko ujednačavanje
 Threshold	Glasovni prag
-Tail	Odgoda nakon govora
+Tail	Zadržavanje nakon govora
 Limit	Prag
 Stop	Zaustavi test
-Test	Testni mikrofon
-Quiet	šuti
-Calibrate	Postavite prag pomoću sobne buke
-Left	lijevo
+Test	Isprobaj mikrofon
+Quiet	Ne govori
+Calibrate	Kalibriraj prag
+Left	Lijevo
 Front	Ispred
 Right	Desno
 Back	Iza
 Volume	Glasovi drugih igrača
-Near	Puni volumen do
+Near	Puna glasnoća do
 Range	Govorna udaljenost
 Buffer	Audio međuspremnik
 Walls	Prigušivanje zidovima
 Reflections	Refleksije zvuka
 Stereo	Stereo test s mikrofonom
-Speak	Reci nekoliko riječi
+Speak	Nastavi govoriti
 Room	Odjeci u zatvorenom prostoru
 Headphones	Nosite slušalice. Vaš glas mijenja smjer svake 2 sekunde.
 Unmute	Uključi zvuk
 Mute	Isključi zvuk
-Far	daleko
-Disconnected	Isključeno
-Call	Svjetski poziv
+Far	Udaljenost nepoznata
+Disconnected	Nema glasovne veze
+Call	Poziv cijelom svijetu
 Outside	Izvan dometa
-Speaking	govoreći
+Speaking	Govori
 Connected	Povezan
 Empty	Još nema drugih Steam igrača na ovom svijetu.
-Saved	Vaš izbor glasnoće i isključivanja zvuka sprema se zasebno za svakog igrača.
-Talk	razgovarati
+Saved	Glasnoća i utišavanje spremaju se za svakog igrača.
+Talk	Govor / prebacivanje
 Settings	Glasovne postavke
 MuteMic	Isključi mikrofon
 MuteAll	Isključite zvuk drugih igrača
-Broadcast	Pozovite sve igrače (držite do 10 sekundi)
+Broadcast	Držite tipku za poziv do 10 sekundi.
 Press	Pritisnite tipku...
-Hud	Indikator mikrofona
+Hud	Pokazatelj glasovnog chata
 Markers	Prikaži markere iznad igrača koji govore
 EnableMic	Uključi mikrofon
 EnableAll	Uključi zvuk drugih igrača
@@ -64,22 +64,29 @@ World	U ovom svijetu
 Error	Greška mikrofona. Provjerite ulazni uređaj.
 Local	Lokalni test. Prijenos blokiran.
 Server	Ograničenje poslužitelja
-Allowed	Jedan poziv u minuti sa približnim koordinatama.
-Privacy	Jedan poziv u minuti. Dijeli približne koordinate.
+Privacy	Jedan poziv u minuti. Približne koordinate šalju se čak i kad je položaj skriven na karti.
 Voices	Glasovi
 Muted	Mikrofon isključen
 Signal	Nema signala mikrofona
 Blocked	Pozive je onemogućio poslužitelj
-Wait	Vrijeme do sljedećeg poziva
+Wait	Do sljedećeg poziva: {0}
 Nobody	Nema slušatelja na ovom svijetu
-Again	Pritisnite ponovo za poziv
+Again	Otpustite pa ponovno pritisnite za poziv
 Alone	Nema slušatelja u blizini
-Sending	Vi govorite
+Sending	Prijenos zvuka
 Waiting	Čeka se glasovni unos
 Deaf	Dolazni glasovi isključeni
 Conflict	Ovaj tipkovnički prečac već se koristi za glasovni chat.
-Result	Prag temeljen na sobnoj buci
-Db	dB
+Result	Prag temeljen na sobnoj buci: {0}
+Db	dBFS
 Ms	ms
 Meters	m
 Seconds	s
+Input	Ulaz
+Transmission	Prijenos
+Tests	Provjere
+Playback	Reprodukcija
+Acoustics	Akustika
+Advanced	Napredno
+Bindings	Tipke
+Display	Prikaz

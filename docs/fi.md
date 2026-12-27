@@ -6,7 +6,7 @@
 
 Asenna mod jokaisen pelaajan tietokoneelle. Käytä Valheimin Steam-versiota crossplay pois päältä. Pelaajat ilman modia voivat liittyä, mutta eivät voi käyttää äänichattia.
 
-Sulje peli. Asenna BepInExPack Valheim ja tämä mod r2modmanilla. Manuaalista asennusta varten pura seuraava arkisto peliisi tai profiilikansioosi: `SaltyProximityVoiceChat.zip`
+Sulje peli. Asenna BepInExPack Valheim ja modi r2modmanilla. Tuo paikallinen `*-Thunderstore.zip` kohdasta **Settings → Import local mod** ja käynnistä **Start modded** -painikkeella. Käsin asennettaessa asenna ensin BepInEx ja pura `SaltyProximityVoiceChat.zip` pelin kansioon tai profiilin juureen.
 
 Kun päivität, poista ensin vanha laajennus. Säilytä määritystiedostosi: `BepInEx/config/salty.proximitychat.cfg`
 
@@ -18,36 +18,36 @@ Kun päivität, poista ensin vanha laajennus. Säilytä määritystiedostosi: `B
 - **F9** — Mykistä mikrofoni
 - **F10** — Mykistä muut pelaajat
 - **V** — Puhu
-- **B** — Soita kaikille pelaajille (pidä painettuna enintään 10 sekuntia)
+- **B** — Kutsu koko maailmaan · Pidä näppäintä painettuna enintään 10 sekuntia.
 
-Paina nykyistä näppäintä säätimet-välilehdellä ja paina sitten uutta näppäintä muuttaaksesi sidontaa. Tallenna muutokset oikeassa alakulmassa olevalla painikkeella.
+Avaa asetukset maailmassa F8-näppäimellä. Vieritä välilehteä nähdäksesi kaikki asetukset. Napsauta kohdassa ”Näppäinasetukset → Näppäimet” nykyistä näppäintä ja paina uutta. Valitse ”Tallenna ja sulje”.
 
 ## Mikrofonitilat
 
 - **Pidä painettuna** — Pidä näppäintä painettuna puhuessasi.
 - **Vaihda** — Paina kerran puhuaksesi ja uudelleen lopettaaksesi.
-- **Ääniaktivointi** — Kun pelaajat ovat lähellä, vain kynnyksen ylittävät äänet lähetetään.
+- **Ääniaktivointi** — Lähetys alkaa, kun ääni saavuttaa kynnyksen ja lähistöllä on kuulijoita.
 - **Aina päällä** — Kaikki ääni lähetetään, kun kuuntelijat ovat lähellä.
 
-Valitse syöttölaitteesi nuolilla. Testaa mikrofoniasi kuulokkeilla ja säädä vahvistusta. Testi käyttää mikrofoniasi, vaikka se olisi mykistetty, mutta ääni jää tietokoneellesi.
+**Mikrofoni → Äänitulo / Testit** · Valitse syöttölaitteesi nuolilla. Testaa mikrofoniasi kuulokkeilla ja säädä vahvistusta. Testi käyttää mikrofoniasi, vaikka se olisi mykistetty, mutta ääni jää tietokoneellesi.
 
 Automaattinen äänenvoimakkuuden säätö lisää hiljaista puhetta ja rajoittaa huippuja. Pienennä vahvistusta, jos taustamelu on liian kovaa.
 
-**Aseta kynnys käyttämällä huoneen melua** · Ääniaktivointia varten käynnistä kalibrointi ja ole hiljaa 2,5 sekuntia. Säädä kynnystä ja viivettä puheen jälkeen tarvittaessa.
+**Kalibroi kynnys** · Ääniaktivointia varten käynnistä kalibrointi ja ole hiljaa 2,5 sekuntia. Säädä kynnystä ja viivettä puheen jälkeen tarvittaessa.
 
-## Ääni ja soittimet
+## Ääni ja pelaajat
 
 Lyhyempi kahdesta äänialueesta on voimassa. Äänet haalistuvat etäisyyden myötä. Käännä kameraa vaihtaaksesi kuuntelusuuntaa. Seinät, vesi ja huoneet vaikuttavat ääneen.
 
-**Stereotesti mikrofonilla** · Käytä stereokuulokkeita. Puhu jatkuvasti stereotestin aikana. Suunta vaihtuu kahden sekunnin välein.
+**Äänet → Testit → Stereotesti mikrofonilla** · Käytä stereokuulokkeita. Puhu jatkuvasti stereotestin aikana. Suunta vaihtuu kahden sekunnin välein.
 
-Lisää saapuvan äänenvoimakkuutta 300 %:iin tai säädä jokaista pelaajaa erikseen jopa 200 %:iin. Jos ääni katkeaa, yritä lisätä puskuria 30 millisekunnista 50 millisekuntiin.
+**Äänet / Pelaajat** · Lisää saapuvan äänenvoimakkuutta 300 %:iin tai säädä jokaista pelaajaa erikseen jopa 200 %:iin. Jos ääni katkeaa, yritä lisätä puskuria 30 millisekunnista 50 millisekuntiin.
 
-Liity samaan maailmaan, seiso muutaman metrin päässä toisistaan ​​ja odota, että Steam muodostaa yhteyden. Puhu vuorotellen. Valikon avaaminen, chatissa kirjoittaminen tai toiseen ikkunaan vaihtaminen pysäyttää lähetyksen.
+Liity samaan maailmaan, seiso muutaman metrin päässä toisistaan ja odota, että Steam muodostaa yhteyden. Puhu vuorotellen. Valikon avaaminen, chatissa kirjoittaminen tai toiseen ikkunaan vaihtaminen pysäyttää lähetyksen.
 
 ## Puhelut ja yksityisyys
 
-Pidä soittonäppäintä painettuna puhuaksesi kaikille yhdistetyille mod-käyttäjille jopa 10 sekunnin ajan. Vapauta lopettaaksesi. Odota 60 sekuntia puhelun alusta ennen kuin painat uudelleen.
+**Kutsu koko maailmaan** · Pidä soittonäppäintä painettuna puhuaksesi kaikille yhdistetyille mod-käyttäjille jopa 10 sekunnin ajan. Vapauta lopettaaksesi. Odota 60 sekuntia puhelun alusta ennen kuin painat uudelleen.
 
 Puhelut jakavat likimääräiset koordinaatit 8 metrin välein, vaikka sijaintisi olisi piilotettu kartalla. Normaalit puhepaketit eivät sisällä koordinaatteja. Mikrofonin mykistäminen estää myös puhelut.
 
@@ -68,7 +68,7 @@ MaxRadius = 60
 AllowShout = true
 ```
 
-Palvelin voi rajoittaa kantaman 3-60 metriin. Seuraava asetus poistaa puhelut käytöstä kaikilta: `AllowShout = false`
+`MaxRadius` asettaa tavallisen puheen enimmäiskantaman välille 3–60 m. `AllowShout = false` estää kutsujen lähettämisen ja vastaanottamisen yhteensopivilla asiakkailla.
 
 Yhteensopivat asiakkaat soveltavat näitä sääntöjä muuttamatta tallennettuja asetuksiaan. Vanhemmat tai muokatut asiakkaat voivat jättää ne huomiotta. Palvelinsääntöjä on testattu vain simuloiduilla yhteyksillä.
 
@@ -93,15 +93,15 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-Ensimmäiset kolme metriä ovat täydellä äänenvoimakkuudella. Jommankumman pelaajan tai palvelimen valitsema lyhyempi alue on voimassa. Ääni vaimenee hiljaiseksi sillä etäisyydellä.
+Oletuksena etäisyys ei vaimenna ääntä ensimmäisten 3 metrin matkalla. Käytössä on pienin kantama kahden pelaajan asetuksista ja palvelimen rajasta. Ääni vaimenee kokonaan tällä rajalla.
 
-Mikrofonin vahvistus on oletusarvoisesti 400 %. Automaattinen vaaitus toimii ennen koodausta ja koskee myös puheluita. Mittari ja kalibrointi käyttävät tasoa ennen automaattista korjausta.
+Mikrofonin vahvistus on oletusarvoisesti 400 %. Automaattinen tasonsäätö toimii ennen koodausta ja koskee myös puheluita. Mittari ja kalibrointi käyttävät tasoa ennen automaattista korjausta.
 
-Äänipuskuri voidaan asettaa välille 10-80 millisekuntia 10:n välein. Muutokset astuvat voimaan, kun seuraava äänilähde alkaa yli sekunnin tauon jälkeen.
+Äänipuskurin voi asettaa välille 10–80 ms 10 ms:n välein. Muutos koskee uusia äänilähteitä. Tavallisen puheen äänilähde poistuu, kun paketteja ei ole saatu sekuntiin.
 
-Kivi estää enemmän ääntä kuin puu. Vähennä seinän vaimennusta kuullaksesi äänet selkeämmin. Nollassa esteentunnistus ei ole käytössä. Kiinteä este piilottaa merkin kaiuttimen yläpuolelle.
+Kivi vaimentaa puhetta enemmän kuin puu. Vähennä seinien vaimennusta, jos puheesta on vaikea saada selvää. Arvolla 0 % esteitä ei tarkisteta. Kiinteä este piilottaa puhuvan pelaajan merkin.
 
-Heijastukset ovat voimakkaimpia sisällä ja maan alla. Heijastuksen asettaminen nollaan ei poista puheluiden erillistä kaikua. Vedenalaiset korkeat taajuudet vaimentuvat.
+Heijastukset ovat voimakkaimpia sisällä ja maan alla. Heijastuksen asettaminen nollaan ei poista maailmankutsun erillistä kaikua. Vedenalaiset korkeat taajuudet vaimentuvat.
 
 Etäisyys mitataan hahmostasi. Jos molemmat puolet kuulostavat samalta stereotestissä, tarkista, onko monoääni käytössä järjestelmässäsi tai kuulokkeissasi.
 
@@ -121,7 +121,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Pakettinumerot toistuvat 65536 kehyksen välein. Aukot voivat johtua suodatuksesta tai etäisyyden muutoksista. Steam raportoi edestakaisen matka-ajan. Mittaukset päättyvät Unity-mikseriin eivätkä pysty määrittämään tarkkaa viivettä mikrofonista kuulokkeisiin.
 
-## Rakentaminen lähteestä
+## Kääntäminen lähdekoodista
 
 Asenna Linuxissa seuraavat työkalut ja käytä alla olevia komentoja. Aseta kaksi ympäristömuuttujaa, jos pelisi ja profiilisi käyttävät eri polkuja. Testit käyttävät simuloitua dataa.
 
