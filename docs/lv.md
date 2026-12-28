@@ -35,6 +35,8 @@ Automātiskā skaļuma regulēšana uzlabo klusu runu un ierobežo maksimumus. S
 
 **F8 → Mikrofons → Trokšņu slāpēšana** · Slāpē pastāvīgu fona troksni, piemēram, ventilatora dūkoņu. Noklusējums: 60 %. Izvēlieties 0 %, lai izslēgtu filtru.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Teksta lielums** · − / + · 90–120%
 
 **Kalibrēt slieksni** · Lai aktivizētu balsi, sāciet kalibrēšanu un klusējiet 2,5 sekundes. Ja nepieciešams, pielāgojiet slieksni un aizkavi pēc runas.
@@ -129,7 +131,7 @@ Pakešu numuri atkārtojas ik pēc 65536 kadriem. Atstarpes var izraisīt filtr�
 
 Operētājsistēmā Linux instalējiet tālāk norādītos rīkus un izmantojiet tālāk norādītās komandas. Iestatiet divus vides mainīgos, ja jūsu spēle un profils izmanto dažādus ceļus. Pārbaudēs tiek izmantoti simulēti dati.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

@@ -35,6 +35,8 @@
 
 **F8 → 마이크 → 소음 억제** · 팬 소리처럼 일정하게 들리는 배경 소음을 줄입니다. 기본값은 60%이며 0%로 설정하면 꺼집니다.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → 글자 크기** · − / + · 90–120%
 
 **임계값 보정** · 음성 활성화를 위해 보정을 시작하고 2.5초 동안 침묵을 유지하세요. 필요한 경우 임계값과 음성 후 지연을 조정합니다.
@@ -129,7 +131,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Linux에서는 다음 도구를 설치하고 아래 명령을 사용합니다. 게임과 프로필이 다른 경로를 사용하는 경우 두 가지 환경 변수를 설정하세요. 테스트에서는 시뮬레이션된 데이터를 사용합니다.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

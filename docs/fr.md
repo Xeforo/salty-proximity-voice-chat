@@ -35,6 +35,8 @@ Le réglage automatique du volume amplifie les voix faibles et limite les pics. 
 
 **F8 → Micro → Réduction du bruit** · Atténue les bruits constants, comme celui d’un ventilateur. Réglage par défaut : 60 %. Choisissez 0 % pour désactiver le filtre.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Taille du texte** · − / + · 90–120%
 
 **Calibrer le seuil** · Pour l'activation vocale, démarrez l'étalonnage et restez silencieux pendant 2,5 secondes. Ajustez le seuil et le délai après la parole si nécessaire.
@@ -129,7 +131,7 @@ Les numéros de paquets se répètent toutes les 65 536 images. Des écarts pe
 
 Sous Linux, installez les outils suivants et utilisez les commandes ci-dessous. Définissez les deux variables d'environnement si votre jeu et votre profil utilisent des chemins différents. Les tests utilisent des données simulées.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

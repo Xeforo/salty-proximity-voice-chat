@@ -35,6 +35,8 @@ Automatisk volymjustering ökar tyst tal och begränsar toppar. Minska förstär
 
 **F8 → Mikrofon → Brusreducering** · Dämpar jämnt bakgrundsljud från till exempel en fläkt. Standard: 60 %. Välj 0 % för att stänga av.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Textstorlek** · − / + · 90–120%
 
 **Kalibrera tröskeln** · För röstaktivering, starta kalibreringen och håll tyst i 2,5 sekunder. Justera tröskeln och fördröjningen efter tal om det behövs.
@@ -129,7 +131,7 @@ Paketnummer upprepas var 65536 bildruta. Luckor kan orsakas av filtrering eller 
 
 På Linux, installera följande verktyg och använd kommandona nedan. Ställ in de två miljövariablerna om ditt spel och din profil använder olika vägar. Testerna använder simulerade data.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

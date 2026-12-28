@@ -35,6 +35,8 @@ Automatisk volumjustering øker stille tale og begrenser topper. Reduser forster
 
 **F8 → Mikrofon → Støyreduksjon** · Demper jevn bakgrunnsstøy, for eksempel fra en vifte. Standard: 60 %. Velg 0 % for å slå av filteret.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Tekststørrelse** · − / + · 90–120%
 
 **Kalibrer terskelen** · For stemmeaktivering, start kalibrering og hold deg stille i 2,5 sekunder. Juster terskelen og forsinkelsen etter tale om nødvendig.
@@ -129,7 +131,7 @@ Pakkenumre gjentas hver 65536 rammer. Huller kan være forårsaket av filtrering
 
 På Linux, installer følgende verktøy og bruk kommandoene nedenfor. Angi de to miljøvariablene hvis spillet og profilen din bruker forskjellige baner. Testene bruker simulerte data.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

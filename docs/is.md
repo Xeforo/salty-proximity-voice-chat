@@ -35,6 +35,8 @@ Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Drag
 
 **F8 → Hljóðnemi → Suðdeyfing** · Dregur úr stöðugum bakgrunnshljóðum, til dæmis frá viftu. Sjálfgefið: 60%. Veldu 0% til að slökkva á síunni.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Textastærð** · − / + · 90–120%
 
 **Kvarða þröskuld** · Fyrir raddvirkjun, byrjaðu kvörðun og vertu hljóður í 2,5 sekúndur. Stilltu þröskuldinn og seinkun eftir ræðu ef þörf krefur.
@@ -129,7 +131,7 @@ Pakkanúmer endurtaka hverja 65536 ramma. Bil geta stafað af síun eða breytin
 
 Í Linux skaltu setja upp eftirfarandi verkfæri og nota skipanirnar hér að neðan. Stilltu umhverfisbreyturnar tvær ef leikurinn þinn og prófíllinn nota mismunandi leiðir. Prófin nota hermagögn.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

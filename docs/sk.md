@@ -35,6 +35,8 @@ Automatické nastavenie hlasitosti zosilňuje tichú reč a obmedzuje špičky. 
 
 **F8 → Mikrofón → Potlačenie šumu** · Tlmí stály hluk v pozadí, napríklad hučanie ventilátora. Predvolená hodnota: 60 %. Nastavením na 0 % filter vypnete.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Veľkosť textu** · − / + · 90–120%
 
 **Kalibrovať prah** · Ak chcete aktivovať hlas, spustite kalibráciu a zostaňte ticho na 2,5 sekundy. V prípade potreby upravte prah a dobeh po dohovorení.
@@ -129,7 +131,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 V systéme Linux nainštalujte nasledujúce nástroje a použite nižšie uvedené príkazy. Nastavte dve premenné prostredia, ak vaša hra a profil používajú rôzne cesty. Testy využívajú simulované dáta.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

@@ -1,0 +1,126 @@
+using System;
+using System.IO;
+using System.Runtime.InteropServices;
+
+namespace SaltyProximityVoiceChat
+{
+    // One instance per capture stream. Load only the library beside the plugin,
+    // including when a mod manager installs it outside the game directory.
+    internal sealed class NeuralFilter : IDisposable
+    {
+        [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern IntPtr LoadLibraryW(string path);
+        [DllImport("kernel32", ExactSpelling = true)] static extern IntPtr GetProcAddress(IntPtr lib, string name);
+        [DllImport("kernel32")] static extern bool FreeLibrary(IntPtr lib);
+        [DllImport("libdl.so.2")] static extern IntPtr dlopen(string path, int flags);
+        [DllImport("libdl.so.2")] static extern IntPtr dlsym(IntPtr lib, string name);
+        [DllImport("libdl.so.2")] static extern int dlclose(IntPtr lib);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int FrameSize();
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate IntPtr Create(IntPtr model);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Init(IntPtr state, IntPtr model);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate void Destroy(IntPtr state);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate float Run(IntPtr state, [Out] float[] output, [In] float[] input);
+
+        readonly bool windows = Environment.OSVersion.Platform == PlatformID.Win32NT;
+        IntPtr library, state;
+        readonly Init init;
+        readonly Destroy destroy;
+        readonly Run run;
+        const int Frame = 480;
+        // The spectral branch already delays the 24 kHz signal by 120 samples.
+        // Delay it by another 360 samples to align it to RNNoise (20 ms).
+        const int Block = Frame / 2;
+        readonly float[] mono = new float[Frame], clean = new float[Frame], delayed = new float[360];
+        readonly float[] detail = new float[Block];
+        readonly NoiseSuppressor spectral = new NoiseSuppressor();
+        float mix, power, floor = 1;
+        int offset;
+        bool active;
+
+        T Resolve<T>(string name) where T : Delegate
+        {
+            var address = windows ? GetProcAddress(library, name) : dlsym(library, name);
+            if (address == IntPtr.Zero) throw new EntryPointNotFoundException(name);
+            return Marshal.GetDelegateForFunctionPointer<T>(address);
+        }
+
+        internal NeuralFilter(string directory)
+        {
+            string path = Path.Combine(Path.GetFullPath(directory), windows ? "salty_rnnoise.dll" : "libsalty_rnnoise.so");
+            library = windows ? LoadLibraryW(path) : dlopen(path, 2);
+            if (library == IntPtr.Zero) throw new DllNotFoundException(Path.GetFileName(path));
+            try
+            {
+                if (Resolve<FrameSize>("rnnoise_get_frame_size")() != Frame) throw new InvalidOperationException("RNNoise frame size");
+                init = Resolve<Init>("rnnoise_init");
+                destroy = Resolve<Destroy>("rnnoise_destroy");
+                run = Resolve<Run>("rnnoise_process_frame");
+                state = Resolve<Create>("rnnoise_create")(IntPtr.Zero);
+                if (state == IntPtr.Zero) throw new InvalidOperationException("RNNoise model initialization failed");
+            }
+            catch { Dispose(); throw; }
+        }
+
+        internal void Reset()
+        {
+            if (!active) return;
+            if (init(state, IntPtr.Zero) != 0) throw new InvalidOperationException("RNNoise reset failed");
+            Array.Clear(delayed, 0, delayed.Length);
+            spectral.Reset();
+            power = mix = 0;
+            floor = 1;
+            offset = 0;
+            active = false;
+        }
+
+        // RNNoise expects mono at 48 kHz in signed PCM units.
+        internal void Process(float[] input, int percent)
+        {
+            int channels = input.Length / Frame;
+            if (state == IntPtr.Zero || channels == 0 || input.Length % Frame != 0)
+                throw new InvalidOperationException("Invalid RNNoise capture frame");
+            for (int i = 0, k = 0; i < Frame; i++)
+            {
+                float sum = 0;
+                for (int c = 0; c < channels; c++) sum += input[k++];
+                mono[i] = sum * (32768f / channels);
+            }
+            run(state, clean, mono);
+            for (int i = 0; i < Block; i++) detail[i] = (mono[2 * i] + mono[2 * i + 1]) / 65536f;
+            spectral.Process(detail, percent);
+
+            // Preserve consonants when the residual background is already very
+            // quiet (~ -80 dBFS). Track the minimum over a rolling interval,
+            // letting the estimate rise even after a digital silence.
+            float energy = 0;
+            foreach (float v in detail) energy += v * v;
+            energy /= Block;
+            power = active ? power + .2f * (energy - power) : energy;
+            floor = Math.Min(power, floor * 1.006f + 1e-12f);
+            float remaining = 1 - percent * .01f;
+            float baseline = remaining * (.25f + .75f * remaining);
+            float target = baseline + (1 - baseline) * Math.Min(1, 2 * remaining) / (1 + floor / 1e-8f);
+            if (!active) mix = target;
+            active = true;
+            float step = (target - mix) / Block;
+            for (int i = 0; i < Block; i++)
+            {
+                float wet = (clean[2 * i] + clean[2 * i + 1]) / 65536f;
+                mix += step;
+                input[i] = wet + mix * (delayed[offset] - wet);
+                delayed[offset] = detail[i];
+                if (++offset == delayed.Length) offset = 0;
+            }
+            mix = target;
+        }
+
+        public void Dispose()
+        {
+            if (state != IntPtr.Zero) destroy(state);
+            state = IntPtr.Zero;
+            if (library == IntPtr.Zero) return;
+            if (windows) FreeLibrary(library); else dlclose(library);
+            library = IntPtr.Zero;
+            active = false;
+        }
+    }
+}

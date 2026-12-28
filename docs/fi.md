@@ -35,6 +35,8 @@ Automaattinen äänenvoimakkuuden säätö lisää hiljaista puhetta ja rajoitta
 
 **F8 → Mikrofoni → Kohinanvaimennus** · Vaimentaa tasaista taustamelua, kuten tuulettimen huminaa. Oletus: 60 %. Poista käytöstä valitsemalla 0 %.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Tekstin koko** · − / + · 90–120%
 
 **Kalibroi kynnys** · Ääniaktivointia varten käynnistä kalibrointi ja ole hiljaa 2,5 sekuntia. Säädä kynnystä ja viivettä puheen jälkeen tarvittaessa.
@@ -129,7 +131,7 @@ Pakettinumerot toistuvat 65536 kehyksen välein. Aukot voivat johtua suodatukses
 
 Asenna Linuxissa seuraavat työkalut ja käytä alla olevia komentoja. Aseta kaksi ympäristömuuttujaa, jos pelisi ja profiilisi käyttävät eri polkuja. Testit käyttävät simuloitua dataa.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

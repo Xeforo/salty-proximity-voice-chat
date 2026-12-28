@@ -138,6 +138,8 @@ def build():
     for doc in ('README.md', 'CHANGELOG.md'):
         (store / doc).read_text(encoding='utf-8')
     common = {plugin / name: dist / plugin / name for name in ('SaltyProximityVoiceChat.dll', 'Concentus.dll', 'LICENSE', 'LICENSE-Concentus.txt')}
+    for name in ('salty_rnnoise.dll', 'libsalty_rnnoise.so', 'LICENSE-RNNoise.txt'):
+        common[plugin / name] = dist / plugin / name
     common.update({plugin / 'docs' / path.name: path for path in guides(root)})
     archives = {
         'SaltyProximityVoiceChat.zip': {

@@ -1,3 +1,9 @@
+## 0.9.3
+
+- Added local RNNoise microphone noise suppression for Windows, Proton and Linux x86-64. Enabled by default under F8 → Microphone.
+- The hybrid filter adds 20 ms of delay. Disable RNNoise for the previous 5 ms filter, or set suppression to 0% to bypass both. The previous filter also takes over if RNNoise cannot load.
+- Updated all 36 guides. Existing settings and voice packets remain compatible with 0.9.2.
+
 ## 0.9.2
 
 - Matched the F8 panel to Valheim's settings window, including its dimensions, UI scaling, wood finish, type, tabs, sliders and checkboxes.

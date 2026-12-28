@@ -35,6 +35,8 @@ Reglarea automată a volumului sporește vorbirea liniștită și limitează vâ
 
 **F8 → Microfon → Reducerea zgomotului** · Atenuează zgomotele constante, cum ar fi cel al unui ventilator. Valoare implicită: 60%. Alege 0% pentru dezactivare.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Mărimea textului** · − / + · 90–120%
 
 **Calibrează pragul** · Pentru activarea vocală, începeți calibrarea și rămâneți tăcut timp de 2,5 secunde. Ajustați pragul și întârzierea după vorbire, dacă este necesar.
@@ -129,7 +131,7 @@ Numerele pachetelor se repetă la fiecare 65536 cadre. Golurile pot fi cauzate d
 
 Pe Linux, instalați următoarele instrumente și utilizați comenzile de mai jos. Setați cele două variabile de mediu dacă jocul și profilul dvs. folosesc căi diferite. Testele folosesc date simulate.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

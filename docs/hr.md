@@ -35,6 +35,8 @@ Automatsko podešavanje glasnoće pojačava tihi govor i ograničava vršne zvuk
 
 **F8 → Mikrofon → Smanjenje šuma** · Prigušuje stalnu pozadinsku buku, primjerice šum ventilatora. Zadano: 60 %. Postavite na 0 % za isključivanje filtra.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Veličina teksta** · − / + · 90–120%
 
 **Kalibriraj prag** · Za glasovnu aktivaciju pokrenite kalibraciju i ostanite tihi 2,5 sekunde. Po potrebi prilagodite prag i odgodu nakon govora.
@@ -129,7 +131,7 @@ Brojevi paketa ponavljaju se svakih 65536 okvira. Praznine mogu biti uzrokovane 
 
 U sustavu Linux instalirajte sljedeće alate i koristite naredbe u nastavku. Postavite dvije varijable okruženja ako vaša igra i profil koriste različite putanje. Testovi koriste simulirane podatke.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

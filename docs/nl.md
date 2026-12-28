@@ -35,6 +35,8 @@ Automatische volumeaanpassing versterkt zachte spraak en beperkt pieken. Verlaag
 
 **F8 → Microfoon → Ruisonderdrukking** · Dempt constant achtergrondgeluid, zoals het gezoem van een ventilator. Standaard: 60%. Kies 0% om het filter uit te schakelen.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Tekstgrootte** · − / + · 90–120%
 
 **Drempel kalibreren** · Voor stemactivering start u de kalibratie en blijft u 2,5 seconden stil. Pas indien nodig de drempelwaarde en de vertraging na spraak aan.
@@ -129,7 +131,7 @@ Pakketnummers worden elke 65536 frames herhaald. Hiaten kunnen worden veroorzaak
 
 Installeer op Linux de volgende hulpprogramma's en gebruik de onderstaande opdrachten. Stel de twee omgevingsvariabelen in als uw game en profiel verschillende paden gebruiken. Bij de tests wordt gebruik gemaakt van gesimuleerde gegevens.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

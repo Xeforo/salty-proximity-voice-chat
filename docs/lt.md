@@ -35,6 +35,8 @@ Automatinis garsumo reguliavimas sustiprina tylią kalbą ir apriboja garsumo š
 
 **F8 → Mikrofonas → Triukšmo slopinimas** · Slopina nuolatinį foninį triukšmą, pvz., ventiliatoriaus ūžesį. Numatytoji vertė – 60 %. Norėdami išjungti, pasirinkite 0 %.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Teksto dydis** · − / + · 90–120%
 
 **Kalibruoti slenkstį** · Norėdami suaktyvinti balsu, pradėkite kalibravimą ir tylėkite 2,5 sekundės. Jei reikia, pakoreguokite slenkstį ir delsą po kalbos.
@@ -129,7 +131,7 @@ Paketų numeriai kartojasi kas 65536 kadrus. Spragas gali sukelti filtravimas ar
 
 Linux sistemoje įdiekite šiuos įrankius ir naudokite toliau pateiktas komandas. Jei žaidime ir profilyje naudojami skirtingi keliai, nustatykite du aplinkos kintamuosius. Testuose naudojami imituoti duomenys.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

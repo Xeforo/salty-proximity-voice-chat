@@ -35,6 +35,8 @@ Az automatikus hangerő-beállítás növeli a halk beszédet és korlátozza a 
 
 **F8 → Mikrofon → Zajszűrés** · Csökkenti az állandó háttérzajt, például a ventilátor zúgását. Alapérték: 60%. A kikapcsoláshoz állítsd 0%-ra.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Szövegméret** · − / + · 90–120%
 
 **Küszöb kalibrálása** · Hangos aktiváláshoz indítsa el a kalibrálást, és maradjon csendben 2,5 másodpercig. Ha szükséges, állítsa be a küszöböt és a beszéd utáni késleltetést.
@@ -129,7 +131,7 @@ A csomagszámok 65536 képkockánként ismétlődnek. A hézagokat szűrés vagy
 
 Linux rendszeren telepítse a következő eszközöket, és használja az alábbi parancsokat. Állítsa be a két környezeti változót, ha a játék és a profil különböző útvonalakat használ. A tesztek szimulált adatokat használnak.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

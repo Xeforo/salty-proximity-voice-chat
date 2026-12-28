@@ -35,6 +35,8 @@ Die automatische Lautstärkeanpassung verstärkt leise Sprache und begrenzt Laut
 
 **F8 → Mikrofon → Rauschunterdrückung** · Dämpft gleichmäßige Hintergrundgeräusche wie Lüfterrauschen. Standard: 60 %. Mit 0 % deaktivieren.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Textgröße** · − / + · 90–120%
 
 **Schwelle kalibrieren** · Starten Sie zur Sprachaktivierung die Kalibrierung und bleiben Sie 2,5 Sekunden lang stumm. Passen Sie bei Bedarf den Schwellenwert und die Verzögerung nach dem Sprechen an.
@@ -129,7 +131,7 @@ Die Paketnummern wiederholen sich alle 65536 Frames. Lücken können durch Filte
 
 Installieren Sie unter Linux die folgenden Tools und verwenden Sie die folgenden Befehle. Legen Sie die beiden Umgebungsvariablen fest, wenn Ihr Spiel und Ihr Profil unterschiedliche Pfade verwenden. Die Tests verwenden simulierte Daten.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

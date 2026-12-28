@@ -35,6 +35,8 @@ Automatyczna regulacja głośności wzmacnia cichą mowę i ogranicza szczyty. Z
 
 **F8 → Mikrofon → Redukcja szumów** · Tłumi stałe odgłosy tła, np. szum wentylatora. Domyślnie: 60%. Ustaw 0%, aby wyłączyć filtr.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Rozmiar tekstu** · − / + · 90–120%
 
 **Skalibruj próg** · Aby aktywować głos, rozpocznij kalibrację i zachowaj ciszę przez 2,5 sekundy. W razie potrzeby dostosuj próg i czas nadawania po wypowiedzi.
@@ -129,7 +131,7 @@ Numery pakietów powtarzają się co 65536 ramek. Luki mogą być spowodowane fi
 
 W systemie Linux zainstaluj następujące narzędzia i użyj poniższych poleceń. Ustaw dwie zmienne środowiskowe, jeśli Twoja gra i profil korzystają z różnych ścieżek. W testach wykorzystywane są symulowane dane.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

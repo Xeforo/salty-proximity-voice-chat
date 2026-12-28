@@ -35,6 +35,8 @@
 
 **F8 → 麥克風 → 麥克風降噪** · 減弱風扇聲等持續的背景噪音。預設為 60%，設為 0% 即可關閉降噪。
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → 文字大小** · − / + · 90–120%
 
 **校準閾值** · 對於語音激活，開始校準並保持安靜 2.5 秒。如果需要，調整閾值和語音後的延遲。
@@ -129,7 +131,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 在 Linux 上，安裝以下工具並使用以下命令。如果您的遊戲和設定檔使用不同的路徑，請設定兩個環境變數。測試使用模擬數據。
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

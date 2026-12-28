@@ -17,6 +17,8 @@ namespace SaltyProximityVoiceChat
         int lastPosition;
         internal readonly Speech Speech = new Speech();
         readonly MicLeveler leveler = new MicLeveler();
+        internal NeuralFilter Filter { get; private set; }
+        internal bool UseNeural;
         internal bool AutoLevel;
         internal int Suppression;
         internal float Gain = 1, Threshold = -42;
@@ -35,12 +37,20 @@ namespace SaltyProximityVoiceChat
             encoder.Complexity = 5;
         }
 
+        internal void LoadFilter(string directory)
+        {
+            Filter = new NeuralFilter(directory);
+            log?.Log("rnnoise_ready");
+        }
+
         internal void Start(string name)
         {
             device = string.IsNullOrWhiteSpace(name) ? null : name;
             requested = Diagnostics.Tick;
             first = true;
             encoder.ResetState();
+            leveler.Neural = UseNeural ? Filter : null;
+            log?.Log("mic_filter", a: Suppression, b: leveler.Neural != null && Suppression > 0 ? 20 : Suppression > 0 ? 5 : 0);
             log?.Log("mic_request", a: device == null ? 0 : 1);
             clip = Microphone.Start(device, true, 1, 48000);
             if (!clip) throw new InvalidOperationException("Microphone.Start failed");
@@ -58,6 +68,7 @@ namespace SaltyProximityVoiceChat
             if (!clip) return;
             log?.Log("mic_stop", 0, Diagnostics.Since(requested), first ? 1 : 0);
             Speech.Reset();
+            leveler.Reset();
             try { Microphone.End(device); }
             finally { UnityEngine.Object.Destroy(clip); clip = null; }
         }

@@ -147,6 +147,12 @@ namespace SaltyProximityVoiceChat
                     request = Callback<SteamNetworkingMessagesSessionRequest_t>.Create(OnSession);
                     memory = Marshal.AllocHGlobal(MaxPacket);
                     mic = new MicrophoneInput(log);
+                    try { mic.LoadFilter(Path.GetDirectoryName(Info.Location)); }
+                    catch (Exception ex)
+                    {
+                        Logger.LogWarning("RNNoise unavailable; using built-in filter. " + ex.Message);
+                        log?.Error("rnnoise_load", ex);
+                    }
                     previousGc = GC.CollectionCount(0);
                     SetState("active");
                     log?.Log("devices", a: Microphone.devices.Length);
@@ -468,6 +474,8 @@ namespace SaltyProximityVoiceChat
             lastInput = -1;
             lastUpdate = 0;
             mic?.Stop();
+            mic?.Filter?.Dispose();
+            mic = null;
             request?.Dispose();
             request = null;
             if (memory != IntPtr.Zero) Marshal.FreeHGlobal(memory);

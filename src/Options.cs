@@ -13,6 +13,8 @@ namespace SaltyProximityVoiceChat
         ConfigEntry<float> wallStrengthSetting, roomMixSetting;
         ConfigEntry<int> bufferSetting, tailSetting, suppressionSetting, textSizeSetting;
         int suppression, textSize;
+        ConfigEntry<bool> neuralSetting;
+        bool neural;
         ConfigEntry<bool> wallSetting, reverbSetting, hudSetting, markerSetting, muteSetting, deafSetting, autoLevelSetting;
         Mode mode;
         float fullRange, gain, threshold, micRetry;
@@ -44,7 +46,9 @@ namespace SaltyProximityVoiceChat
             bufferSetting = Config.Bind("Voice", "BufferMs", 30, "10 to 80 ms, steps of 10");
             gainSetting = Config.Bind("Voice", "Gain", 4f, "Input multiplier");
             autoLevelSetting = Config.Bind("Voice", "AutoLevel", true, "Lift soft speech and control microphone peaks before encoding");
-            suppressionSetting = Config.Bind("Voice", "NoiseSuppression", 60, "Stationary microphone noise reduction, 0 (off) to 100 percent");
+            suppressionSetting = Config.Bind("Voice", "NoiseSuppression", 60, "Microphone noise reduction, 0 (off) to 100 percent");
+            neuralSetting = Config.Bind("Voice", "RNNoise", true, "Use local RNNoise (20 ms) instead of the spectral filter (5 ms)");
+            neural = neuralSetting.Value;
             textSizeSetting = Config.Bind("Voice", "TextSize", 100, "Voice UI text size in percent, 90 to 120");
             thresholdSetting = Config.Bind("Voice", "ThresholdDb", -41f, "Activation threshold, dBFS");
             tailSetting = Config.Bind("Voice", "TailMs", 250, "Voice activation release");
@@ -87,6 +91,7 @@ namespace SaltyProximityVoiceChat
                 volumeSetting.Value = volume; gainSetting.Value = gain;
                 autoLevelSetting.Value = autoLevel;
                 suppressionSetting.Value = suppression; textSizeSetting.Value = textSize;
+                neuralSetting.Value = neural;
                 bufferSetting.Value = buffer; thresholdSetting.Value = threshold; tailSetting.Value = tail;
                 wallSetting.Value = walls; reverbSetting.Value = reverb;
                 wallStrengthSetting.Value = wallStrength; roomMixSetting.Value = roomMix;
@@ -161,6 +166,7 @@ namespace SaltyProximityVoiceChat
                 mic.Gain = gain; mic.Threshold = threshold; mic.Tail = tail;
                 mic.AutoLevel = autoLevel;
                 mic.Suppression = suppression;
+                mic.UseNeural = neural;
                 bool call = shout.Active && !testing;
                 mic.Gated = !call && mode == Mode.Voice;
                 if (!mic.Active) mic.Start(device);

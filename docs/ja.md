@@ -35,6 +35,8 @@
 
 **F8 → マイク → ノイズ抑制** · ファンの音など、持続する雑音を抑えます。初期値は 60% です。0% にすると無効になります。
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → 文字サイズ** · − / + · 90–120%
 
 **しきい値を調整** · 音声アクティベーションの場合は、調整を開始し、2.5 秒間静かにしてください。必要に応じて、しきい値と発話後の遅延を調整します。
@@ -129,7 +131,7 @@ python3 analyze.py SESSION_A SESSION_B
 
 Linux では、次のツールをインストールし、以下のコマンドを使用します。ゲームとプロファイルで異なるパスを使用する場合は、2 つの環境変数を設定します。テストではシミュレートされたデータが使います。
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

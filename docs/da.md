@@ -35,6 +35,8 @@ Automatisk lydstyrkejustering forstærker svag tale og begrænser lydtoppe. Redu
 
 **F8 → Mikrofon → Støjreduktion** · Dæmper konstant baggrundsstøj, f.eks. fra en blæser. Standard: 60 %. Vælg 0 % for at slå filteret fra.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Tekststørrelse** · − / + · 90–120%
 
 **Kalibrer tærskel** · For stemmeaktivering skal du starte kalibreringen og forblive stille i 2,5 sekunder. Juster tærsklen og forsinkelsen efter tale, hvis det er nødvendigt.
@@ -129,7 +131,7 @@ Pakkenumre gentages for hver 65536 rammer. Huller kan være forårsaget af filtr
 
 På Linux skal du installere følgende værktøjer og bruge kommandoerne nedenfor. Indstil de to miljøvariabler, hvis dit spil og din profil bruger forskellige stier. Testene bruger simulerede data.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

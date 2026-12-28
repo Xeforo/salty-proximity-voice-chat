@@ -35,6 +35,8 @@ Otomatik seviye ayarı, alçak sesle konuşmayı güçlendirir ve ani ses yükse
 
 **F8 → Mikrofon → Gürültü bastırma** · Fan sesi gibi sürekli arka plan gürültülerini azaltır. Varsayılan: %60. Kapatmak için %0 seçin.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Metin boyutu** · − / + · %90–120
 
 **Eşiği kalibre et** · Sesli aktivasyon için kalibrasyonu başlatın ve 2,5 saniye sessiz kalın. Gerekirse eşiği ve konuşma sonrası gecikmeyi ayarlayın.
@@ -129,7 +131,7 @@ Paket numaraları her 65536 karede bir tekrarlanır. Boşluklar filtreleme veya 
 
 Linux üzerinde aşağıdaki araçları kurun ve aşağıdaki komutları kullanın. Oyununuz ve profiliniz farklı yollar kullanıyorsa iki ortam değişkenini ayarlayın. Testler simüle edilmiş verileri kullanır.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

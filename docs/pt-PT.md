@@ -35,6 +35,8 @@ O ajuste automático do volume aumenta a fala silenciosa e limita os picos. Redu
 
 **F8 → Microfone → Redução de ruído** · Atenua ruídos constantes, como o de uma ventoinha. Valor predefinido: 60%. Selecione 0% para desativar.
 
+**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
 **F8 → Tamanho do texto** · − / + · 90–120%
 
 **Calibrar limiar** · Para ativação por voz, inicie a calibração e mantenha-se em silêncio durante 2,5 segundos. Ajuste o limite e o atraso após a fala, se necessário.
@@ -129,7 +131,7 @@ Os números dos pacotes repetem-se a cada 65 536 fotogramas. As folgas podem s
 
 No Linux, instale as seguintes ferramentas e utilize os comandos abaixo. Defina as duas variáveis de ambiente se o seu jogo e perfil utilizarem caminhos diferentes. Os testes utilizam dados simulados.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

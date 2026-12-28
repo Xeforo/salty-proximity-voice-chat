@@ -7,6 +7,56 @@ static class NoiseTests
 {
     static double Db(double power) => 10 * Math.Log10(power);
 
+    static void CheckNeural()
+    {
+        string directory = System.IO.Path.Combine(AppContext.BaseDirectory, "../../../../dist/BepInEx/plugins/SaltyProximityVoiceChat");
+        using var neural = new NeuralFilter(directory);
+        var leveler = new MicLeveler { Neural = neural };
+        var frame = new float[480];
+        var stereo = new float[960];
+        var pcm = new short[240];
+        var random = new Random(231);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        double input = 0, output = 0;
+        long before = 0;
+        for (int n = 0; n < 1100; n++)
+        {
+            if (n == 100) { watch.Restart(); before = GC.GetAllocatedBytesForCurrentThread(); }
+            for (int i = 0; i < frame.Length; i++) frame[i] = (float)(random.NextDouble() - .5) * .03f;
+            leveler.Process(frame, pcm, 1, false, 60);
+            if (n >= 100)
+            {
+                input += leveler.InputRms * leveler.InputRms;
+                output += leveler.FilteredRms * leveler.FilteredRms;
+            }
+        }
+        long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+        watch.Stop();
+        double db = Db(output / input);
+        if (!(db < -20) || bytes != 0) throw new Exception($"RNNoise: {db} dB, {bytes} B");
+        leveler.Reset();
+        Array.Fill(stereo, .05f);
+        for (int n = 0; n < 3; n++)
+        {
+            if (n != 0) Array.Clear(stereo);
+            leveler.Process(stereo, pcm, 1, false, 5);
+            // The overlapping analysis window can produce faint pre-ringing.
+            if (n < 2 ? leveler.Peak > 32 : leveler.Peak < 500) throw new Exception("RNNoise alignment or route reset");
+        }
+        Array.Fill(frame, .1f);
+        leveler.Process(frame, pcm, 1, false, 60);
+        Array.Fill(frame, .1f);
+        leveler.Process(frame, pcm, 1, false, 0);
+        if (leveler.Peak < 3000) throw new Exception("RNNoise bypass");
+        Array.Clear(frame);
+        for (int i = 0; i < 4; i++)
+        {
+            leveler.Process(frame, pcm, 1, false, 60);
+            if (leveler.Peak != 0) throw new Exception("RNNoise stale samples after bypass");
+        }
+        Console.WriteLine($"OK: RNNoise stereo, reset, bypass, 20 ms, hiss {db:F1} dB; {watch.Elapsed.TotalMilliseconds:F1} us/10 ms, {bytes} B allocated");
+    }
+
     static void CheckTransientAndVowel()
     {
         // Feed the same 1 s room tone before a key strike, a sustained
@@ -52,6 +102,7 @@ static class NoiseTests
 
     public static void Run()
     {
+        CheckNeural();
         var filter = new NoiseSuppressor();
         float[] block = new float[240];
         block[0] = .7f;

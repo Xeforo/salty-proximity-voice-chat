@@ -35,6 +35,8 @@ Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gai
 
 **F8 → Microphone → Noise suppression** · Reduces steady background noise, especially during pauses, and softens some keyboard clicks. Default: 60%. Set to 0% to turn it off.
 
+**RNNoise** (default, 20 ms) runs locally on Windows/Proton and Linux x86-64. Uncheck it for the original filter (5 ms). A disabled checkbox indicates fallback to that filter. At 0% both are bypassed. Recalibrate voice activation after changing filters.
+
 **F8 → Text size** · − / + · 90–120%
 
 **Calibrate threshold** measures 2.5 seconds of background noise. Stay quiet until the result appears. To change how early transmission starts or how long it continues after speech, adjust **Activation threshold** and **Voice activation hold time** under **Transmission**.
@@ -129,7 +131,7 @@ Packet numbers repeat every 65536 frames. Gaps can be caused by filtering or cha
 
 Run the commands below from the project directory on Linux. `./build.sh` uses the normal Steam path and the r2modman **Default** profile unless you override them. The tests use simulated data outside Unity.
 
-.NET SDK 8 · Python 3.9+ · curl · unzip
+.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 

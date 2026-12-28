@@ -204,7 +204,12 @@ namespace SaltyProximityVoiceChat
         void Switch(string name, int y, Func<bool> read, Action toggle)
         {
             Setting(name, y);
-            var field = Paint(page.transform, 320, y, 160, 40, Color.clear);
+            CheckBox(320, y, read, toggle);
+        }
+
+        Button CheckBox(int x, int y, Func<bool> read, Action toggle)
+        {
+            var field = Paint(page.transform, x, y, 140, 40, Color.clear);
             field.raycastTarget = true;
             var face = Paint(field.transform, 10, 10, 20, 20, checkbox ? Color.white : Shade, checkbox);
             var mark = Paint(field.transform, 10, 10, 20, 20, Caption, markerFace);
@@ -213,6 +218,7 @@ namespace SaltyProximityVoiceChat
             button.targetGraphic = face;
             button.onClick.AddListener(() => { toggle(); mark.enabled = read(); });
             refresh.Add(() => mark.enabled = read());
+            return button;
         }
 
         void Section(string key, int y)
@@ -449,6 +455,14 @@ namespace SaltyProximityVoiceChat
                 if (mic?.Calibration != null) StopTest();
                 suppression = (int)x;
             });
+            bool available = mic?.Filter != null;
+            var engine = CheckBox(736, 116, () => available && neural, () =>
+            {
+                StopTest();
+                neural = !neural;
+            });
+            engine.interactable = available;
+            Text(engine.transform, "RNNoise", 36, 0, 100, 40, 14, systemText: true).color = available ? Caption : Color.gray;
             Switch(T("Level"), 156, () => autoLevel, () => autoLevel = !autoLevel);
 
             Section("Tests", 196);
