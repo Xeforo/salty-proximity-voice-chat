@@ -118,13 +118,16 @@ namespace SaltyProximityVoiceChat
             colors.pressedColor = new Color(.68f, .57f, .43f);
             button.colors = colors;
             button.onClick.AddListener(() => click());
-            return Text(face.transform, value, 7, 0, w - 14, h, 23, true);
+            var label = Text(face.transform, value, 7, 0, w - 14, h, 23, true);
+            if (w >= 100) StyleMenu(label);
+            return label;
         }
 
         Slider SliderAt(string name, float y, float min, float max, float step, float current, string unit, Action<float> changed,
             float left = 360, float width = 435, bool systemText = false)
         {
-            Text(page.transform, name, 16, y, left - 32, 54, systemText: systemText);
+            var caption = Text(page.transform, name, 16, y, left - 32, 54, systemText: systemText);
+            if (!systemText) StyleMenu(caption);
             var field = Paint(page.transform, left, y, width, 54, Color.clear);
             field.raycastTarget = true;
             Paint(field.transform, 0, 23, width, 8, new Color(.35f, .27f, .18f));
@@ -159,7 +162,7 @@ namespace SaltyProximityVoiceChat
 
         void Switch(string name, int y, Func<bool> read, Action toggle)
         {
-            Text(page.transform, name, 16, y, 633, 54);
+            StyleMenu(Text(page.transform, name, 16, y, 633, 54));
             var label = ButtonAt(page.transform, "", 664, y, 260, 54, toggle);
             var light = Paint(label.transform.parent, 3, 10, 4, 34, Sage);
             refresh.Add(() =>
@@ -175,7 +178,9 @@ namespace SaltyProximityVoiceChat
         {
             Paint(page.transform, 0, y, 940, 42, new Color(.28f, .18f, .09f, .88f));
             Paint(page.transform, 0, y, 4, 42, Gold);
-            Text(page.transform, T(key), 16, y, 908, 42, 25).color = Gold;
+            var label = Text(page.transform, T(key), 16, y, 908, 42, 26);
+            StyleMenu(label);
+            label.color = Gold;
         }
 
         bool CanShowShortcut() => Menu.instance && Menu.instance.m_menuDialog.gameObject.activeInHierarchy &&
@@ -238,10 +243,12 @@ namespace SaltyProximityVoiceChat
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
             panel.anchoredPosition = Vector2.zero;
             Paint(panel, 36, 28, 988, 640, new Color(.065f, .042f, .023f, .94f));
-            var title = Text(panel, T("Title"), 60, 32, 480, 60, 36);
-            if (headingFont) title.font = headingFont;
+            var title = Text(panel, T("Title"), 60, 32, 480, 60, 40);
+            StyleMenu(title, 40);
             title.color = Gold;
-            Text(panel, T("TextSize"), 548, 32, 242, 60, 21).alignment = TextAlignmentOptions.Right;
+            var sizeCaption = Text(panel, T("TextSize"), 548, 32, 242, 60, 21);
+            StyleMenu(sizeCaption);
+            sizeCaption.alignment = TextAlignmentOptions.Right;
             ButtonAt(panel, "−", 802, 39, 49, 48, () => ChangeTextSize(-10));
             sizeText = Text(panel, language.Percent(textSize), 852, 35, 98, 56, 22, true);
             ButtonAt(panel, "+", 951, 39, 49, 48, () => ChangeTextSize(10));
@@ -299,6 +306,14 @@ namespace SaltyProximityVoiceChat
             shade.SetActive(false);
         }
 
+        void StyleMenu(TMP_Text label, int size = 31)
+        {
+            // FejdStartup's main menu uses Norsebold at 31 with normal weight.
+            if (!headingFont || !headingFont.HasCharacters(label.text, out uint[] _, false, true)) return;
+            label.font = headingFont;
+            SetTextSize(label, size);
+        }
+
         void SelectFont()
         {
             string face = language.Name switch
@@ -309,15 +324,15 @@ namespace SaltyProximityVoiceChat
                 "Hindi" => "NotoSansDevanagari-Regular SDF",
                 "Thai" => "NotoSansThai-Regular SDF",
                 "Georgian" => "NotoSansGeorgian-Regular SDF",
-                _ => "Valheim-AveriaSansLibre",
+                _ => "Valheim-AveriaSerifLibre",
             };
             var available = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
             latinFont = Array.Find(available, item => item.name == "Valheim-AveriaSansLibre");
-            headingFont = Array.Find(available, item => item.name == "Valheim-AveriaSerifLibre");
+            headingFont = Array.Find(available, item => item.name == "Valheim-Norsebold");
+            if (headingFont && !headingFont.HasCharacters(T("Title"), out uint[] _, false, true)) headingFont = null;
             var native = Array.Find(available, item => item.name == face);
             if (native && native.HasCharacters(T("Title"), out uint[] _, true, true)) font = native;
             if (!font) font = Array.Find(available, item => item.HasCharacters(T("Title"), out uint[] _, true, true));
-            if (font != latinFont || !headingFont || !headingFont.HasCharacters(T("Title"), out uint[] _, true, true)) headingFont = font;
         }
 
         readonly TMP_Text[] tabLabels = new TMP_Text[4];
@@ -422,10 +437,11 @@ namespace SaltyProximityVoiceChat
         {
             var root = page.transform;
             Section("Input", 0);
-            Text(root, T("Source"), 16, 48, 260, 70);
+            StyleMenu(Text(root, T("Source"), 16, 48, 260, 70));
             ButtonAt(root, "‹", 290, 55, 55, 56, () => CycleDevice(-1));
             bool customDevice = !string.IsNullOrWhiteSpace(device);
-            Text(root, customDevice ? device : T("Default"), 355, 48, 504, 70, 23, true, systemText: customDevice);
+            var inputName = Text(root, customDevice ? device : T("Default"), 355, 48, 504, 70, 23, true, systemText: customDevice);
+            if (!customDevice) StyleMenu(inputName);
             ButtonAt(root, "›", 869, 55, 55, 56, () => CycleDevice(1));
             SliderAt(T("Gain"), 120, 10, 400, 5, gain * 100, "%", x =>
             {
@@ -581,7 +597,7 @@ namespace SaltyProximityVoiceChat
             for (int i = 0; i < keys.Length; i++)
             {
                 int slot = i, y = 50 + i * 62;
-                Text(page.transform, names[i], 16, y, 575, 56);
+                StyleMenu(Text(page.transform, names[i], 16, y, 575, 56));
                 var label = ButtonAt(page.transform, "", 610, y, 314, 56, () =>
                 {
                     binding = slot; bindFrame = Time.frameCount; noteKey = null; refreshAt = 0;
