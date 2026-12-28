@@ -13,10 +13,12 @@ OpenHint	All microphone audio, including background noise, is sent while listene
 On	Enabled
 Off	Disabled
 Title	Voice chat
+TextSize	Text size
 Done	Save and close
 Source	Input device
 Default	Default microphone
 Gain	Microphone gain
+Noise	Noise suppression
 Level	Automatic mic levelling
 Threshold	Activation threshold
 Tail	Voice activation hold time

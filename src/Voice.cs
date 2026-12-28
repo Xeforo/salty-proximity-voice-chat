@@ -18,6 +18,7 @@ namespace SaltyProximityVoiceChat
         internal readonly Speech Speech = new Speech();
         readonly MicLeveler leveler = new MicLeveler();
         internal bool AutoLevel;
+        internal int Suppression;
         internal float Gain = 1, Threshold = -42;
         internal int Tail = 250;
         internal bool Gated;
@@ -82,6 +83,7 @@ namespace SaltyProximityVoiceChat
             if (available > 2880)
             {
                 log?.Log("capture_skip", a: available - 2880);
+                leveler.Reset();
                 available = 2880;
                 cursor = (position - available + clip.samples) % clip.samples;
             }
@@ -92,11 +94,17 @@ namespace SaltyProximityVoiceChat
                 if (!clip.GetData(input, cursor)) throw new InvalidOperationException("Microphone read failed");
                 cursor = (cursor + 480) % clip.samples;
                 available -= 480;
-                leveler.Process(input, pcm, Gain, AutoLevel);
-                float gateRms = Math.Min(1, leveler.InputRms * Gain);
+                leveler.Process(input, pcm, Gain, AutoLevel, Suppression);
+                float gateRms = Math.Min(1, leveler.FilteredRms * Gain);
+                if (log != null && Time.realtimeSinceStartup >= nextLevelLog)
+                {
+                    nextLevelLog = Time.realtimeSinceStartup + .1f;
+                    log.Log("mic_level", 0, (int)(leveler.InputRms * 32767), (int)leveler.OutputRms,
+                        (int)(Gain * 100), (int)(leveler.Multiplier * 100), AutoLevel ? 1 : 0, (int)(leveler.FilteredRms * 32767));
+                }
                 if (Calibration != null)
                 {
-                    Calibration.Add(gateRms);
+                    Calibration.Add(gateRms, Suppression > 0);
                     continue;
                 }
                 if (!Speech.Evaluate(gateRms, Gated, Threshold, Tail))
@@ -108,12 +116,6 @@ namespace SaltyProximityVoiceChat
                 int size = encoder.Encode(pcm, 0, pcm.Length, packet, offset, packet.Length - offset) + offset;
                 log?.Log("capture", 0, Diagnostics.Us(encode - read), Diagnostics.Since(encode), available,
                     (int)leveler.OutputRms, leveler.Peak, leveler.Over);
-                if (log != null && Time.realtimeSinceStartup >= nextLevelLog)
-                {
-                    nextLevelLog = Time.realtimeSinceStartup + .1f;
-                    log.Log("mic_level", 0, (int)(leveler.InputRms * 32767), (int)leveler.OutputRms,
-                        (int)(Gain * 100), (int)(leveler.Multiplier * 100), AutoLevel ? 1 : 0);
-                }
                 send(size);
             }
         }

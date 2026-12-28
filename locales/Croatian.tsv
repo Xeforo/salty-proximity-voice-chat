@@ -13,10 +13,12 @@ OpenHint	Sav zvuk se šalje dok su slušatelji u blizini.
 On	Uključeno
 Off	Isključeno
 Title	Glasovni chat
+TextSize	Veličina teksta
 Done	Spremi i zatvori
 Source	Ulazni uređaj
 Default	Zadani mikrofon
 Gain	Pojačanje mikrofona
+Noise	Smanjenje šuma
 Level	Automatsko ujednačavanje
 Threshold	Glasovni prag
 Tail	Zadržavanje nakon govora

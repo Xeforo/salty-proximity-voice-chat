@@ -13,10 +13,12 @@ OpenHint	附近有听众时，麦克风会传送所有声音。
 On	启用
 Off	关闭
 Title	语音聊天
+TextSize	文字大小
 Done	保存并关闭
 Source	输入设备
 Default	默认麦克风
 Gain	麦克风增益
+Noise	麦克风降噪
 Level	自动调节麦克风音量
 Threshold	声音阈值
 Tail	停说后继续发送

@@ -1,0 +1,122 @@
+using System;
+using System.Diagnostics;
+using System.Linq;
+using SaltyProximityVoiceChat;
+
+static class NoiseTests
+{
+    static double Db(double power) => 10 * Math.Log10(power);
+
+    public static void Run()
+    {
+        var filter = new NoiseSuppressor();
+        float[] block = new float[240];
+        block[0] = .7f;
+        filter.Process(block, 0);
+        if (block[0] != .7f || block.Skip(1).Any(x => x != 0)) throw new Exception("Filter bypass");
+        filter.Process(block, 60);
+        if (Array.IndexOf(block, block.Max()) != 120) throw new Exception("Unexpected suppressor delay");
+        Array.Fill(block, .4f);
+        filter.Process(block, 60);
+        filter.Reset();
+        Array.Clear(block);
+        filter.Process(block, 60);
+        if (block.Any(x => x != 0)) throw new Exception("Old audio after route change");
+        // A quiet voice may start immediately after push-to-talk, without
+        // room tone to train on. A changing pitch should survive the startup.
+        filter.Reset();
+        double phaseRad = 0, clean = 0, processed = 0;
+        for (int frame = 0; frame < 35; frame++)
+        {
+            for (int i = 0; i < block.Length; i++)
+            {
+                phaseRad += 2 * Math.PI * (165 + frame * 1.5) / 24000;
+                block[i] = (float)(.006 * Math.Sin(phaseRad) + .003 * Math.Sin(3 * phaseRad));
+                clean += block[i] * block[i];
+            }
+            filter.Process(block, 60);
+            foreach (float sample in block) processed += sample * sample;
+        }
+        if (!(Db(processed / clean) > -2)) throw new Exception("Quiet push-to-talk onset attenuated");
+        Array.Fill(block, .25f);
+        filter.Process(block, 0);
+        if (block.Any(x => x != .25f)) throw new Exception("Live bypass changed samples");
+        Array.Clear(block);
+        filter.Process(block, 60);
+        if (block.Any(x => x != 0)) throw new Exception("Stale samples on re-enable");
+
+        foreach (int strength in new[] { 30, 60, 100 })
+        {
+            filter.Reset();
+            var random = new Random(608);
+            double input = 0, output = 0, voiceIn = 0, voiceOut = 0, noiseIn = 0, noiseOut = 0;
+            // Steady fan hum + hiss, then three quiet, voiced bursts over that noise.
+            for (int frame = 0; frame < 360; frame++)
+            {
+                bool speaking = frame >= 180 && frame % 60 < 36;
+                for (int i = 0; i < 240; i++)
+                {
+                    int n = frame * 240 + i;
+                    double phase = 2 * Math.PI * n / 24000;
+                    double background = .003 * Math.Sin(200 * phase) + .008 * (random.NextDouble() - .5);
+                    double voice = speaking ? .009 * Math.Sin(700 * phase) + .005 * Math.Sin(1400 * phase) : 0;
+                    block[i] = (float)(background + voice);
+                    if (frame >= 100 && frame < 180) input += background * background;
+                    if (speaking && frame % 60 >= 2)
+                    {
+                        voiceIn += block[i] * Math.Sin(700 * phase);
+                        noiseIn += block[i] * Math.Sin(200 * phase);
+                    }
+                }
+                filter.Process(block, strength);
+                for (int i = 0; i < 240; i++)
+                {
+                    if (!float.IsFinite(block[i])) throw new Exception("Invalid filter output");
+                    if (frame >= 100 && frame < 180) output += block[i] * block[i];
+                    if (speaking && frame % 60 >= 2)
+                    {
+                        double phase = 2 * Math.PI * (frame * 240 + i - 120) / 24000;
+                        voiceOut += block[i] * Math.Sin(700 * phase);
+                        noiseOut += block[i] * Math.Sin(200 * phase);
+                    }
+                }
+            }
+            double backgroundDb = Db(output / input), activeDb = 2 * Db(noiseOut / noiseIn), voiceDb = 2 * Db(voiceOut / voiceIn);
+            Console.WriteLine($"  Filter {strength}%: background {backgroundDb:F1} dB, hum under voice {activeDb:F1} dB, speech harmonic {voiceDb:F1} dB");
+            if (!(backgroundDb < -.15 * strength && activeDb < -.1 * strength && voiceDb > -2 && voiceDb < 1))
+                throw new Exception("Noise reduction or speech preservation");
+        }
+
+        var leveler = new MicLeveler();
+        var calibration = new Calibration();
+        var gate = new Speech();
+        var pcm = new short[240];
+        var raw = new float[480];
+        for (int frame = 0; frame < 280; frame++)
+        {
+            for (int i = 0; i < raw.Length; i++)
+                raw[i] = .004f * (float)Math.Sin(2 * Math.PI * 200 * i / 48000);
+            leveler.Process(raw, pcm, 4, true, 60);
+            calibration.Add(leveler.FilteredRms * 4, true);
+            if (frame >= 250 && (gate.Evaluate(leveler.FilteredRms * 4, true, -41, 250) || leveler.Multiplier > 4.01f))
+                throw new Exception("Stationary noise triggered voice or automatic gain");
+        }
+        if (calibration.Threshold() > -40) throw new Exception($"Calibration dominated by startup noise: {calibration.Threshold()}");
+        for (int i = 0; i < raw.Length; i++) raw[i] = .014f * (float)Math.Sin(2 * Math.PI * 700 * i / 48000);
+        leveler.Process(raw, pcm, 4, true, 60);
+        if (!gate.Evaluate(leveler.FilteredRms * 4, true, -41, 250)) throw new Exception("Missed speech onset");
+
+        const int frames = 4000;
+        var watch = Stopwatch.StartNew();
+        long start = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < frames; i++)
+        {
+            Array.Copy(raw, block, block.Length);
+            filter.Process(block, 60);
+        }
+        long bytes = GC.GetAllocatedBytesForCurrentThread() - start;
+        watch.Stop();
+        if (bytes != 0) throw new Exception($"Suppressor allocated {bytes} bytes");
+        Console.WriteLine($"OK: bypass, 5 ms delay, route reset, noise, gate and calibration; {watch.Elapsed.TotalMicroseconds/frames:F1} us/10 ms frame, {bytes} B allocated");
+    }
+}

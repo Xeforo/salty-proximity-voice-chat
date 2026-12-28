@@ -33,6 +33,10 @@ Apăsați F8 în lumea jocului. Derulați fila pentru a vedea toate setările. �
 
 Reglarea automată a volumului sporește vorbirea liniștită și limitează vârfurile. Reduceți câștigul dacă zgomotul de fundal este prea puternic.
 
+**F8 → Microfon → Reducerea zgomotului** · Atenuează zgomotele constante, cum ar fi cel al unui ventilator. Valoare implicită: 60%. Alege 0% pentru dezactivare.
+
+**F8 → Mărimea textului** · − / + · 90–120%
+
 **Calibrează pragul** · Pentru activarea vocală, începeți calibrarea și rămâneți tăcut timp de 2,5 secunde. Ajustați pragul și întârzierea după vorbire, dacă este necesar.
 
 ## Sunet și jucători

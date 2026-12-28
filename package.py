@@ -90,6 +90,9 @@ def guides(root):
             raise ValueError(f'Ambiguous directions or modes: {path}')
         page = docs / f'{code}.md'
         text = page.read_text(encoding='utf-8')
+        for key in ('Noise', 'TextSize'):
+            if current[key] not in text:
+                raise ValueError(f'Missing UI label in guide: {page}: {key}')
         if not all(token in text for token in ('F8', 'F9', 'F10', 'MaxRadius', 'AllowShout', 'Enabled = false',
                    'BepInEx/config/salty.proximitychat.cfg', 'BepInEx/SaltyProximityVoiceChatLogs/', 'BepInEx/LogOutput.log')):
             raise ValueError(f'Incomplete guide: {page}')

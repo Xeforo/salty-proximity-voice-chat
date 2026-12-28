@@ -13,10 +13,12 @@ OpenHint	Viss audio tiek nosūtīts, kamēr klausītāji atrodas tuvumā.
 On	Iespējots
 Off	Atspējots
 Title	Balss tērzēšana
+TextSize	Teksta lielums
 Done	Saglabājiet un aizveriet
 Source	Ievades ierīce
 Default	Noklusējuma mikrofons
 Gain	Mikrofona pastiprinājums
+Noise	Trokšņu slāpēšana
 Level	Automātisks mikrofona līmenis
 Threshold	Balss slieksnis
 Tail	Pārraides ilgums pēc runas

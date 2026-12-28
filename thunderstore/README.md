@@ -2,7 +2,7 @@
 
 Talk to nearby Vikings in Steam Valheim. Voices follow camera direction and fade with distance. Walls, doors, water and rooms change how you hear other players. Hold **B** for a world-wide call with a distant echo.
 
-**Open microphone by default.** Your microphone transmits automatically when another compatible player is in range (up to 60 m by default). **F9** stops transmission. **F8** opens the settings in a world. The interface follows Valheim’s language. The package includes a guide for each of the 36 languages next to the DLL under `docs/`. [Online guides](https://github.com/Xeforo/salty-proximity-voice-chat/tree/v0.8.1/docs). Most translations are machine-assisted; the Western Abenaki interface is experimental and its guide includes English explanations.
+**Open microphone by default.** Your microphone transmits automatically when another compatible player is in range (up to 60 m by default). **F9** stops transmission. **F8** opens the settings in a world. The interface follows Valheim’s language. The package includes a guide for each of the 36 languages next to the DLL under `docs/`. [Online guides](https://github.com/Xeforo/salty-proximity-voice-chat/tree/main/docs). Most translations are machine-assisted; the Western Abenaki interface is experimental and its guide includes English explanations.
 
 ## Installation
 
@@ -23,6 +23,8 @@ Steam players only. Use a world with crossplay disabled. Voice travels directly 
 | B | Hold to call all connected mod users for up to 10 seconds, once a minute |
 
 Use **F8 → Microphone → Transmission → Push to talk** to use **V** only while held. Scroll within each tab to reach all its settings. In **Audio**, adjust volume, range and acoustics, or run the stereo test with headphones. Use **Players** for individual volume and mute, and **Controls** for key bindings and indicators.
+
+**F8 → Microphone → Noise suppression** reduces steady background noise such as fans and hiss (default: 60%). The filter adds 5 ms. Set it to 0% to bypass it. Recalibrate voice activation after adjusting the filter. Use **− / +** at the top of the panel to adjust text size (90–120%).
 
 ## Privacy
 
@@ -46,8 +48,10 @@ AllowShout = true
 
 [Русская инструкция и исходники](https://github.com/Xeforo/salty-proximity-voice-chat) · [Report an issue](https://github.com/Xeforo/salty-proximity-voice-chat/issues)
 
+**F8 → Микрофон → Шумоподавление** ослабляет постоянный фон, например гул вентилятора. По умолчанию — 60%, при 0% фильтр отключается. Кнопки **− / +** вверху окна меняют размер текста от 90 до 120%.
+
 ## License
 
-SaltyProximityVoiceChat is distributed under the [GNU Affero General Public License v3.0 only](https://github.com/Xeforo/salty-proximity-voice-chat/blob/main/LICENSE) (`AGPL-3.0-only`). [Corresponding source and build scripts for 0.8.1](https://github.com/Xeforo/salty-proximity-voice-chat/tree/v0.8.1).
+SaltyProximityVoiceChat is distributed under the [GNU Affero General Public License v3.0 only](https://github.com/Xeforo/salty-proximity-voice-chat/blob/main/LICENSE) (`AGPL-3.0-only`). [Source code and build scripts](https://github.com/Xeforo/salty-proximity-voice-chat).
 
 Uses [Concentus](https://github.com/lostromb/concentus) for Opus audio. The package includes its separate license. Code and icon created with AI assistance.

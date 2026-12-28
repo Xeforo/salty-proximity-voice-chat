@@ -33,6 +33,10 @@ Tryck på F8 i spelvärlden. Bläddra i fliken för att se alla inställningar. 
 
 Automatisk volymjustering ökar tyst tal och begränsar toppar. Minska förstärkningen om bakgrundsljudet är för högt.
 
+**F8 → Mikrofon → Brusreducering** · Dämpar jämnt bakgrundsljud från till exempel en fläkt. Standard: 60 %. Välj 0 % för att stänga av.
+
+**F8 → Textstorlek** · − / + · 90–120%
+
 **Kalibrera tröskeln** · För röstaktivering, starta kalibreringen och håll tyst i 2,5 sekunder. Justera tröskeln och fördröjningen efter tal om det behövs.
 
 ## Ljud och spelare

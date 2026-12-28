@@ -13,10 +13,12 @@ OpenHint	Kaikki ääni lähetetään, kun kuuntelijat ovat lähellä.
 On	Käytössä
 Off	Ei käytössä
 Title	Äänichat
+TextSize	Tekstin koko
 Done	Tallenna ja sulje
 Source	Syöttölaite
 Default	Oletusmikrofoni
 Gain	Mikrofonin vahvistus
+Noise	Kohinanvaimennus
 Level	Automaattinen tasonsäätö
 Threshold	Äänen kynnys
 Tail	Lähetyksen jatkoaika

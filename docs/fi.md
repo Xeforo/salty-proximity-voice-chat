@@ -33,6 +33,10 @@ Avaa asetukset maailmassa F8-näppäimellä. Vieritä välilehteä nähdäksesi 
 
 Automaattinen äänenvoimakkuuden säätö lisää hiljaista puhetta ja rajoittaa huippuja. Pienennä vahvistusta, jos taustamelu on liian kovaa.
 
+**F8 → Mikrofoni → Kohinanvaimennus** · Vaimentaa tasaista taustamelua, kuten tuulettimen huminaa. Oletus: 60 %. Poista käytöstä valitsemalla 0 %.
+
+**F8 → Tekstin koko** · − / + · 90–120%
+
 **Kalibroi kynnys** · Ääniaktivointia varten käynnistä kalibrointi ja ole hiljaa 2,5 sekuntia. Säädä kynnystä ja viivettä puheen jälkeen tarvittaessa.
 
 ## Ääni ja pelaajat

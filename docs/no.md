@@ -33,6 +33,10 @@ Trykk F8 i spillverdenen. Bla i fanen for å se alle innstillingene. Under «Sty
 
 Automatisk volumjustering øker stille tale og begrenser topper. Reduser forsterkningen hvis bakgrunnsstøyen er for høy.
 
+**F8 → Mikrofon → Støyreduksjon** · Demper jevn bakgrunnsstøy, for eksempel fra en vifte. Standard: 60 %. Velg 0 % for å slå av filteret.
+
+**F8 → Tekststørrelse** · − / + · 90–120%
+
 **Kalibrer terskelen** · For stemmeaktivering, start kalibrering og hold deg stille i 2,5 sekunder. Juster terskelen og forsinkelsen etter tale om nødvendig.
 
 ## Lyd og spillere

@@ -13,10 +13,12 @@ OpenHint	附近有聽眾時，麥克風會傳送所有聲音。
 On	啟用
 Off	關閉
 Title	語音聊天
+TextSize	文字大小
 Done	儲存並關閉
 Source	輸入裝置
 Default	預設麥克風
 Gain	麥克風增益
+Noise	麥克風降噪
 Level	自動調整麥克風音量
 Threshold	聲音閾值
 Tail	停說後繼續傳送

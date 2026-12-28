@@ -33,6 +33,10 @@ Atnaujindami pirmiausia pašalinkite seną papildinį. Išsaugokite konfigūraci
 
 Automatinis garsumo reguliavimas sustiprina tylią kalbą ir apriboja garsumo šuolius. Sumažinkite stiprinimą, jei foninis triukšmas per stiprus.
 
+**F8 → Mikrofonas → Triukšmo slopinimas** · Slopina nuolatinį foninį triukšmą, pvz., ventiliatoriaus ūžesį. Numatytoji vertė – 60 %. Norėdami išjungti, pasirinkite 0 %.
+
+**F8 → Teksto dydis** · − / + · 90–120%
+
 **Kalibruoti slenkstį** · Norėdami suaktyvinti balsu, pradėkite kalibravimą ir tylėkite 2,5 sekundės. Jei reikia, pakoreguokite slenkstį ir delsą po kalbos.
 
 ## Garsas ir žaidėjai

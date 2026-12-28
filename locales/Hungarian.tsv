@@ -13,10 +13,12 @@ OpenHint	Az összes hangot akkor küldi el, amikor a hallgatók a közelben vann
 On	Engedélyezve
 Off	Letiltva
 Title	Hangcsevegés
+TextSize	Szövegméret
 Done	Mentés és bezárás
 Source	Beviteli eszköz
 Default	Alapértelmezett mikrofon
 Gain	Mikrofonerősítés
+Noise	Zajszűrés
 Level	Automatikus mikrofonszint
 Threshold	Hangküszöb
 Tail	Adás a beszéd után

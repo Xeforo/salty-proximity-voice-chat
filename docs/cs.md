@@ -33,6 +33,10 @@ Ve světě stiskněte F8. Další nastavení najdete posunutím obsahu karty. V 
 
 Automatické nastavení hlasitosti zesiluje tichou řeč a omezuje špičky. Pokud je šum pozadí příliš hlasitý, snižte zesílení.
 
+**F8 → Mikrofon → Potlačení šumu** · Tlumí stálý hluk na pozadí, například hučení ventilátoru. Výchozí hodnota: 60 %. Nastavením na 0 % filtr vypnete.
+
+**F8 → Velikost textu** · − / + · 90–120%
+
 **Kalibrovat práh** · Pro aktivaci hlasem spusťte kalibraci a zůstaňte po dobu 2,5 sekundy zticha. V případě potřeby upravte práh a zpoždění po promluvě.
 
 ## Zvuk a hráči

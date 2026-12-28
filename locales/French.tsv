@@ -13,10 +13,12 @@ OpenHint	Tout l'audio est envoyé lorsque les auditeurs sont à proximité.
 On	Activé
 Off	Désactivé
 Title	Chat vocal
+TextSize	Taille du texte
 Done	Enregistrer et fermer
 Source	Périphérique d'entrée
 Default	Microphone par défaut
 Gain	Gain du microphone
+Noise	Réduction du bruit
 Level	Niveau micro automatique
 Threshold	Seuil vocal
 Tail	Maintien après la parole

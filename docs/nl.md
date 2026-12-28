@@ -33,6 +33,10 @@ Druk in de spelwereld op F8. Scrol in het tabblad om alle instellingen te zien. 
 
 Automatische volumeaanpassing versterkt zachte spraak en beperkt pieken. Verlaag de versterking als het achtergrondgeluid te luid is.
 
+**F8 → Microfoon → Ruisonderdrukking** · Dempt constant achtergrondgeluid, zoals het gezoem van een ventilator. Standaard: 60%. Kies 0% om het filter uit te schakelen.
+
+**F8 → Tekstgrootte** · − / + · 90–120%
+
 **Drempel kalibreren** · Voor stemactivering start u de kalibratie en blijft u 2,5 seconden stil. Pas indien nodig de drempelwaarde en de vertraging na spraak aan.
 
 ## Geluid en spelers

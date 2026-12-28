@@ -13,10 +13,12 @@ OpenHint	Veškerý zvuk se odesílá, když jsou posluchači poblíž.
 On	Povoleno
 Off	Zakázáno
 Title	Hlasový chat
+TextSize	Velikost textu
 Done	Uložit a zavřít
 Source	Vstupní zařízení
 Default	Výchozí mikrofon
 Gain	Zisk mikrofonu
+Noise	Potlačení šumu
 Level	Automatické vyrovnání hlasitosti
 Threshold	Hlasový práh
 Tail	Doběh po domluvení

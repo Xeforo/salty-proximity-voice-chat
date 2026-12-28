@@ -13,10 +13,12 @@ OpenHint	Todo o áudio é enviado enquanto os ouvintes estão por perto.
 On	Habilitado
 Off	Desativado
 Title	Bate-papo por voz
+TextSize	Tamanho do texto
 Done	Salvar e fechar
 Source	Dispositivo de entrada
 Default	Microfone padrão
 Gain	Ganho do microfone
+Noise	Supressão de ruído
 Level	Nível automático do microfone
 Threshold	Limiar de ativação
 Tail	Transmissão após a fala

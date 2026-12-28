@@ -5,39 +5,52 @@ namespace SaltyProximityVoiceChat
     internal enum Mode { Hold, Toggle, Voice, Open }
 
     // Work on the 10 ms block already captured for Opus, before quantization.
-    // Raw level controls the noise floor; the voice gate uses manual gain only.
+    // Both calibration and the voice gate see the filtered signal before auto gain.
     internal sealed class MicLeveler
     {
         float current;
+        readonly NoiseSuppressor suppressor = new NoiseSuppressor();
         internal float InputRms { get; private set; }
+        internal float FilteredRms { get; private set; }
         internal float OutputRms { get; private set; }
         internal int Peak { get; private set; }
         internal int Over { get; private set; }
         internal float Multiplier => current;
-        internal void Reset() => current = 0;
+        internal void Reset()
+        {
+            current = 0;
+            suppressor.Reset();
+        }
 
-        internal void Process(float[] input, short[] pcm, float gain, bool automatic)
+        internal void Process(float[] input, short[] pcm, float gain, bool automatic, int suppression = 0)
         {
             int stride = input.Length / pcm.Length;
             double energy = 0;
-            float peak = 0;
             for (int i = 0, k = 0; i < pcm.Length; i++)
             {
                 float sum = 0;
                 for (int c = 0; c < stride; c++) sum += input[k++];
                 float sample = input[i] = sum / stride;
                 energy += sample * sample;
-                peak = Math.Max(peak, Math.Abs(sample));
             }
             InputRms = (float)Math.Sqrt(energy / pcm.Length);
+            suppressor.Process(input, suppression);
+            float peak = 0;
+            energy = 0;
+            for (int i = 0; i < pcm.Length; i++)
+            {
+                energy += input[i] * input[i];
+                peak = Math.Max(peak, Math.Abs(input[i]));
+            }
+            FilteredRms = (float)Math.Sqrt(energy / pcm.Length);
             float target = gain;
             if (automatic)
             {
                 // Avoid lifting a quiet open mic to speech level. Fade the boost
                 // in between -52 and -42 dBFS, capped at 8x extra and 12x total.
-                float activity = Math.Min(1, Math.Max(0, (InputRms - .0025f) / .005f));
+                float activity = Math.Min(1, Math.Max(0, (FilteredRms - .0025f) / .005f));
                 float ceiling = Math.Min(12, gain * 8);
-                float desired = Math.Min(ceiling, .15f / Math.Max(.0001f, InputRms));
+                float desired = Math.Min(ceiling, .15f / Math.Max(.0001f, FilteredRms));
                 target += activity * (desired - gain);
                 float safe = .88f / Math.Max(.0001f, peak);
                 if (current > 0)
@@ -101,14 +114,19 @@ namespace SaltyProximityVoiceChat
     internal sealed class Calibration
     {
         readonly int[] histogram = new int[81];
+        int measured;
         int frames;
         internal int Remaining => 250 - frames;
-        internal void Add(double rms)
+        internal void Add(double rms, bool filtered = false)
         {
             if (Remaining <= 0) return;
+            // Count down as usual, but let the adaptive filter learn the room
+            // before measuring its residual noise. Keep 1.5 s of observations.
+            frames++;
+            if (filtered && frames <= 100) return;
             int db = (int)Math.Round(20 * Math.Log10(Math.Max(.0001, Math.Min(rms, 1))));
             histogram[db + 80]++;
-            frames++;
+            measured++;
         }
         internal int Threshold()
         {
@@ -116,7 +134,7 @@ namespace SaltyProximityVoiceChat
             for (int i = 0; i < histogram.Length; i++)
             {
                 count += histogram[i];
-                if (count >= frames * .9) return Math.Max(-60, Math.Min(-20, i - 80 + 10));
+                if (count >= measured * .9) return Math.Max(-60, Math.Min(-20, i - 80 + 10));
             }
             return -42;
         }

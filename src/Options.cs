@@ -11,7 +11,8 @@ namespace SaltyProximityVoiceChat
         ConfigEntry<Mode> transmit;
         ConfigEntry<float> rangeSetting, fullSetting, volumeSetting, gainSetting, thresholdSetting;
         ConfigEntry<float> wallStrengthSetting, roomMixSetting;
-        ConfigEntry<int> bufferSetting, tailSetting;
+        ConfigEntry<int> bufferSetting, tailSetting, suppressionSetting, textSizeSetting;
+        int suppression, textSize;
         ConfigEntry<bool> wallSetting, reverbSetting, hudSetting, markerSetting, muteSetting, deafSetting, autoLevelSetting;
         Mode mode;
         float fullRange, gain, threshold, micRetry;
@@ -43,6 +44,8 @@ namespace SaltyProximityVoiceChat
             bufferSetting = Config.Bind("Voice", "BufferMs", 30, "10 to 80 ms, steps of 10");
             gainSetting = Config.Bind("Voice", "Gain", 4f, "Input multiplier");
             autoLevelSetting = Config.Bind("Voice", "AutoLevel", true, "Lift soft speech and control microphone peaks before encoding");
+            suppressionSetting = Config.Bind("Voice", "NoiseSuppression", 60, "Stationary microphone noise reduction, 0 (off) to 100 percent");
+            textSizeSetting = Config.Bind("Voice", "TextSize", 100, "Voice UI text size in percent, 90 to 120");
             thresholdSetting = Config.Bind("Voice", "ThresholdDb", -41f, "Activation threshold, dBFS");
             tailSetting = Config.Bind("Voice", "TailMs", 250, "Voice activation release");
             wallSetting = Config.Bind("Voice", "Walls", true, "Muffle through solid objects");
@@ -60,6 +63,8 @@ namespace SaltyProximityVoiceChat
             fullRange = Mathf.Clamp(fullSetting.Value, 0, radius - 1);
             volume = Mathf.Clamp(volumeSetting.Value, 0, 3);
             autoLevel = autoLevelSetting.Value;
+            suppression = Mathf.Clamp(suppressionSetting.Value, 0, 100);
+            textSize = Mathf.Clamp(textSizeSetting.Value, 90, 120);
             buffer = Mathf.Clamp(bufferSetting.Value, 10, 80);
             gain = Mathf.Clamp(gainSetting.Value, .1f, 4);
             threshold = Mathf.Clamp(thresholdSetting.Value, -65, -10);
@@ -81,6 +86,7 @@ namespace SaltyProximityVoiceChat
                 rangeSetting.Value = radius; fullSetting.Value = fullRange;
                 volumeSetting.Value = volume; gainSetting.Value = gain;
                 autoLevelSetting.Value = autoLevel;
+                suppressionSetting.Value = suppression; textSizeSetting.Value = textSize;
                 bufferSetting.Value = buffer; thresholdSetting.Value = threshold; tailSetting.Value = tail;
                 wallSetting.Value = walls; reverbSetting.Value = reverb;
                 wallStrengthSetting.Value = wallStrength; roomMixSetting.Value = roomMix;
@@ -154,6 +160,7 @@ namespace SaltyProximityVoiceChat
                 if (testing && !mic.Active) log?.Log(mic.Calibration != null ? "calibration_start" : "test_start");
                 mic.Gain = gain; mic.Threshold = threshold; mic.Tail = tail;
                 mic.AutoLevel = autoLevel;
+                mic.Suppression = suppression;
                 bool call = shout.Active && !testing;
                 mic.Gated = !call && mode == Mode.Voice;
                 if (!mic.Active) mic.Start(device);

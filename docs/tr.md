@@ -33,6 +33,10 @@ Oyun dünyasında F8’e basın. Tüm ayarları görmek için sekmeyi kaydırın
 
 Otomatik seviye ayarı, alçak sesle konuşmayı güçlendirir ve ani ses yükselmelerini sınırlar. Arka plan gürültüsü çok yüksekse kazancı azaltın.
 
+**F8 → Mikrofon → Gürültü bastırma** · Fan sesi gibi sürekli arka plan gürültülerini azaltır. Varsayılan: %60. Kapatmak için %0 seçin.
+
+**F8 → Metin boyutu** · − / + · %90–120
+
 **Eşiği kalibre et** · Sesli aktivasyon için kalibrasyonu başlatın ve 2,5 saniye sessiz kalın. Gerekirse eşiği ve konuşma sonrası gecikmeyi ayarlayın.
 
 ## Ses ve oyuncular

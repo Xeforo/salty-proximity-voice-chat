@@ -13,10 +13,12 @@ OpenHint	Tüm sesler dinleyiciler yakındayken gönderilir.
 On	Etkin
 Off	Devre dışı
 Title	Sesli sohbet
+TextSize	Metin boyutu
 Done	Kaydet ve kapat
 Source	Giriş cihazı
 Default	Varsayılan mikrofon
 Gain	Mikrofon kazancı
+Noise	Gürültü bastırma
 Level	Otomatik mikrofon seviyesi
 Threshold	Ses eşiği
 Tail	Konuşma sonrası iletim süresi

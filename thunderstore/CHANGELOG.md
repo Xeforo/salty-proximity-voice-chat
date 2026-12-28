@@ -1,3 +1,9 @@
+## 0.9.0
+
+- Added adjustable microphone noise suppression for steady background noise. Default: 60%. Set it to 0% for the original signal path. The filter adds 5 ms when active.
+- Enlarged the voice settings window, improved contrast and typography, and added text size controls (90–120%) for the panel and voice indicator.
+- Added the new controls to all 36 localizations. Existing settings and voice packets remain compatible.
+
 ## 0.8.1
 
 - Reviewed all 36 interface catalogues and guides against the voice settings and in-game behaviour. Updated range, connection, microphone and world-call wording.

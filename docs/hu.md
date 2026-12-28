@@ -33,6 +33,10 @@ A játékvilágban nyomja meg az F8 billentyűt. Görgessen a lapon a további b
 
 Az automatikus hangerő-beállítás növeli a halk beszédet és korlátozza a csúcsokat. Csökkentse az erősítést, ha a háttérzaj túl erős.
 
+**F8 → Mikrofon → Zajszűrés** · Csökkenti az állandó háttérzajt, például a ventilátor zúgását. Alapérték: 60%. A kikapcsoláshoz állítsd 0%-ra.
+
+**F8 → Szövegméret** · − / + · 90–120%
+
 **Küszöb kalibrálása** · Hangos aktiváláshoz indítsa el a kalibrálást, és maradjon csendben 2,5 másodpercig. Ha szükséges, állítsa be a küszöböt és a beszéd utáni késleltetést.
 
 ## Hang és játékosok

@@ -13,10 +13,12 @@ OpenHint	Allt ljud skickas medan lyssnarna är i närheten.
 On	Aktiverad
 Off	Inaktiverad
 Title	Röstchatt
+TextSize	Textstorlek
 Done	Spara och stäng
 Source	Inmatningsenhet
 Default	Standardmikrofon
 Gain	Mikrofonförstärkning
+Noise	Brusreducering
 Level	Automatisk mikrofonnivå
 Threshold	Rösttröskel
 Tail	Eftersändning efter tal

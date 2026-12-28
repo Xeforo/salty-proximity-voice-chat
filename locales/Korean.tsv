@@ -13,10 +13,12 @@ OpenHint	청취자가 근처에 있는 동안 모든 오디오가 전송됩니�
 On	활성화됨
 Off	비활성화
 Title	음성 채팅
+TextSize	글자 크기
 Done	저장하고 닫기
 Source	입력 장치
 Default	기본 마이크
 Gain	마이크 게인
+Noise	소음 억제
 Level	마이크 음량 자동 조절
 Threshold	음성 임계값
 Tail	말한 뒤 전송 유지 시간

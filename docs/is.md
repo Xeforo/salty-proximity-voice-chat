@@ -33,6 +33,10 @@ Lokaðu leiknum. Settu upp BepInExPack Valheim og viðbótina í r2modman. Flytt
 
 Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Dragðu úr styrkingu ef bakgrunnshljóð er of hátt.
 
+**F8 → Hljóðnemi → Suðdeyfing** · Dregur úr stöðugum bakgrunnshljóðum, til dæmis frá viftu. Sjálfgefið: 60%. Veldu 0% til að slökkva á síunni.
+
+**F8 → Textastærð** · − / + · 90–120%
+
 **Kvarða þröskuld** · Fyrir raddvirkjun, byrjaðu kvörðun og vertu hljóður í 2,5 sekúndur. Stilltu þröskuldinn og seinkun eftir ræðu ef þörf krefur.
 
 ## Hljóð og leikmenn

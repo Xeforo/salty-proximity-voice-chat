@@ -33,6 +33,10 @@ Spēles pasaulē nospiediet F8. Ritiniet cilnes saturu, lai redzētu visus iesta
 
 Automātiskā skaļuma regulēšana uzlabo klusu runu un ierobežo maksimumus. Samaziniet pastiprinājumu, ja fona troksnis ir pārāk skaļš.
 
+**F8 → Mikrofons → Trokšņu slāpēšana** · Slāpē pastāvīgu fona troksni, piemēram, ventilatora dūkoņu. Noklusējums: 60 %. Izvēlieties 0 %, lai izslēgtu filtru.
+
+**F8 → Teksta lielums** · − / + · 90–120%
+
 **Kalibrēt slieksni** · Lai aktivizētu balsi, sāciet kalibrēšanu un klusējiet 2,5 sekundes. Ja nepieciešams, pielāgojiet slieksni un aizkavi pēc runas.
 
 ## Skaņa un spēlētāji

@@ -13,10 +13,12 @@ OpenHint	Alle audio wordt verzonden terwijl luisteraars in de buurt zijn.
 On	Ingeschakeld
 Off	Uitgeschakeld
 Title	Voicechat
+TextSize	Tekstgrootte
 Done	Opslaan en sluiten
 Source	Invoerapparaat
 Default	Standaardmicrofoon
 Gain	Microfoonversterking
+Noise	Ruisonderdrukking
 Level	Automatisch microfoonniveau
 Threshold	Stemdrempel
 Tail	Uitlooptijd na spreken

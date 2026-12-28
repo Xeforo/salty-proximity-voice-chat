@@ -33,6 +33,10 @@ Naciśnij F8 w świecie gry. Przewiń zawartość karty, aby zobaczyć wszystkie
 
 Automatyczna regulacja głośności wzmacnia cichą mowę i ogranicza szczyty. Zmniejsz wzmocnienie, jeśli szum tła jest zbyt głośny.
 
+**F8 → Mikrofon → Redukcja szumów** · Tłumi stałe odgłosy tła, np. szum wentylatora. Domyślnie: 60%. Ustaw 0%, aby wyłączyć filtr.
+
+**F8 → Rozmiar tekstu** · − / + · 90–120%
+
 **Skalibruj próg** · Aby aktywować głos, rozpocznij kalibrację i zachowaj ciszę przez 2,5 sekundy. W razie potrzeby dostosuj próg i czas nadawania po wypowiedzi.
 
 ## Dźwięk i gracze

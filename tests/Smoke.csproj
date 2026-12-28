@@ -12,6 +12,7 @@
     <Compile Include="../src/Release.cs" />
     <Compile Include="../src/Diagnostics.cs" />
     <Compile Include="../src/Speech.cs" />
+    <Compile Include="../src/NoiseSuppressor.cs" />
     <Compile Include="../src/Shout.cs" />
     <Compile Include="../src/Acoustics.cs" />
   </ItemGroup>

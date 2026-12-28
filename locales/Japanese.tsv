@@ -13,10 +13,12 @@ OpenHint	範囲内に聞き手がいる間、周囲の音も含めてマイク�
 On	有効
 Off	無効
 Title	ボイスチャット
+TextSize	文字サイズ
 Done	保存して閉じる
 Source	入力デバイス
 Default	デフォルトのマイク
 Gain	マイクゲイン
+Noise	ノイズ抑制
 Level	マイク音量の自動調整
 Threshold	音声閾値
 Tail	発話後の送信保持時間

@@ -13,10 +13,12 @@ OpenHint	Cały dźwięk jest wysyłany, gdy słuchacze znajdują się w pobliżu
 On	Włączone
 Off	Wyłączone
 Title	Czat głosowy
+TextSize	Rozmiar tekstu
 Done	Zapisz i zamknij
 Source	Urządzenie wejściowe
 Default	Domyślny mikrofon
 Gain	Wzmocnienie mikrofonu
+Noise	Redukcja szumów
 Level	Automatyczny poziom mikrofonu
 Threshold	Próg aktywacji
 Tail	Nadawanie po wypowiedzi

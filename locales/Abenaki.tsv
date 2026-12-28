@@ -13,10 +13,12 @@ OpenHint	Pasojiwi · Askami: alkwazik
 On	Ôhôô
 Off	Ôda
 Title	Klolômek
+TextSize	Text size
 Done	Dagwagwto
 Source	Mic
 Default	Mic · System
 Gain	Mic ±
+Noise	Noise filter
 Level	Alôdowaa · Auto ±
 Threshold	Klozimek · dB
 Tail	Kakizi klozimek

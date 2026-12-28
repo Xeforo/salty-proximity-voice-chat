@@ -33,6 +33,10 @@ U svijetu pritisnite F8. Pomičite sadržaj kartice za prikaz svih postavki. U o
 
 Automatsko podešavanje glasnoće pojačava tihi govor i ograničava vršne zvukove. Smanjite pojačanje ako je pozadinska buka preglasna.
 
+**F8 → Mikrofon → Smanjenje šuma** · Prigušuje stalnu pozadinsku buku, primjerice šum ventilatora. Zadano: 60 %. Postavite na 0 % za isključivanje filtra.
+
+**F8 → Veličina teksta** · − / + · 90–120%
+
 **Kalibriraj prag** · Za glasovnu aktivaciju pokrenite kalibraciju i ostanite tihi 2,5 sekunde. Po potrebi prilagodite prag i odgodu nakon govora.
 
 ## Zvuk i igrači

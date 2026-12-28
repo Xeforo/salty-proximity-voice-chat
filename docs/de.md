@@ -33,6 +33,10 @@ Drücken Sie F8 in der Spielwelt. Scrollen Sie innerhalb des Reiters, um alle Ei
 
 Die automatische Lautstärkeanpassung verstärkt leise Sprache und begrenzt Lautstärkespitzen. Reduzieren Sie die Verstärkung, wenn die Hintergrundgeräusche zu laut sind.
 
+**F8 → Mikrofon → Rauschunterdrückung** · Dämpft gleichmäßige Hintergrundgeräusche wie Lüfterrauschen. Standard: 60 %. Mit 0 % deaktivieren.
+
+**F8 → Textgröße** · − / + · 90–120%
+
 **Schwelle kalibrieren** · Starten Sie zur Sprachaktivierung die Kalibrierung und bleiben Sie 2,5 Sekunden lang stumm. Passen Sie bei Bedarf den Schwellenwert und die Verzögerung nach dem Sprechen an.
 
 ## Ton und Spieler

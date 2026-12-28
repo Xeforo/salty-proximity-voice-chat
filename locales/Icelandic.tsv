@@ -13,10 +13,12 @@ OpenHint	Allt hljóð er sent á meðan hlustendur eru nálægt.
 On	Virkt
 Off	Óvirkt
 Title	Talspjall
+TextSize	Textastærð
 Done	Vista og loka
 Source	Inntakstæki
 Default	Sjálfgefinn hljóðnemi
 Gain	Hljóðnemaaukning
+Noise	Suðdeyfing
 Level	Sjálfvirk hljóðnemastilling
 Threshold	Raddþröskuldur
 Tail	Sending eftir tal

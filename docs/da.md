@@ -33,6 +33,10 @@ Tryk på F8 i verdenen. Rul i fanen for at se alle indstillinger. Under „Styri
 
 Automatisk lydstyrkejustering forstærker svag tale og begrænser lydtoppe. Reducer forstærkningen, hvis baggrundsstøjen er for høj.
 
+**F8 → Mikrofon → Støjreduktion** · Dæmper konstant baggrundsstøj, f.eks. fra en blæser. Standard: 60 %. Vælg 0 % for at slå filteret fra.
+
+**F8 → Tekststørrelse** · − / + · 90–120%
+
 **Kalibrer tærskel** · For stemmeaktivering skal du starte kalibreringen og forblive stille i 2,5 sekunder. Juster tærsklen og forsinkelsen efter tale, hvis det er nødvendigt.
 
 ## Lyd og spillere

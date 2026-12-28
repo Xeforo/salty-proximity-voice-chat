@@ -13,10 +13,12 @@ OpenHint	Alle Audiodaten werden gesendet, während Zuhörer in der Nähe sind.
 On	Aktiviert
 Off	Deaktiviert
 Title	Sprachchat
+TextSize	Textgröße
 Done	Speichern und schließen
 Source	Eingabegerät
 Default	Standardmikrofon
 Gain	Mikrofonverstärkung
+Noise	Rauschunterdrückung
 Level	Automatischer Mikrofonpegel
 Threshold	Sprachschwelle
 Tail	Nachlauf nach dem Sprechen

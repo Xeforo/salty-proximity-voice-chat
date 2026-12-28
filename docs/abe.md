@@ -35,6 +35,10 @@ Mic → Kwagwatsido → Klozi · Ôda Steam — Choose your input device with th
 
 Mic ± · Piwôdwa — Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gain if background noise is too loud.
 
+**F8 → Mic → Noise filter** · Reduces steady background noise such as a fan. Default: 60%. Set to 0% to turn it off.
+
+**F8 → Text size** · − / + · 90–120%
+
 **Alômsagw · dB** · Alômsagw → Chigabi 2.5 s → dB — For voice activation, start calibration and stay silent for 2.5 seconds. Adjust the threshold and the delay after speech if needed.
 
 ## Alkwazik · Wskitgamigwinnowak — Sound and players

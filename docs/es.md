@@ -33,6 +33,10 @@ Pulse F8 en el mundo. Desplácese por la pestaña para ver todos los ajustes. En
 
 El ajuste automático del volumen potencia el habla tranquila y limita los picos. Reduzca la ganancia si el ruido de fondo es demasiado alto.
 
+**F8 → Micrófono → Reducción de ruido** · Atenúa el ruido constante, como el de un ventilador. Valor predeterminado: 60 %. Para desactivarla, elige 0 %.
+
+**F8 → Tamaño del texto** · − / + · 90–120%
+
 **Calibrar umbral** · Para activación por voz, inicie la calibración y permanezca en silencio durante 2,5 segundos. Ajuste el umbral y la duración de transmisión tras hablar si es necesario.
 
 ## Sonido y jugadores

@@ -33,6 +33,10 @@ Pressione F8 no mundo. Role o conteúdo da aba para ver todas as configurações
 
 O ajuste automático do volume aumenta a fala silenciosa e limita os picos. Reduza o ganho se o ruído de fundo for muito alto.
 
+**F8 → Microfone → Supressão de ruído** · Reduz ruídos constantes, como o de um ventilador. Padrão: 60%. Selecione 0% para desativar.
+
+**F8 → Tamanho do texto** · − / + · 90–120%
+
 **Calibrar limiar** · Para ativação por voz, inicie a calibração e fique em silêncio por 2,5 segundos. Ajuste o limite e o atraso após a fala, se necessário.
 
 ## Áudio e jogadores

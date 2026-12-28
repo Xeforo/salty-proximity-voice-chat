@@ -10,7 +10,7 @@ namespace SaltyProximityVoiceChat
     public sealed partial class Plugin
     {
         static readonly Color Gold = new Color(1f, .73f, .29f);
-        static readonly Color Bone = new Color(.98f, .90f, .71f);
+        static readonly Color Bone = new Color(1f, .95f, .82f);
         static readonly Color Ember = new Color(1, .45f, .24f);
         static readonly Color Sage = new Color(.59f, .91f, .64f);
         static readonly Color Shade = new Color(.073f, .049f, .032f, .92f);
@@ -24,9 +24,9 @@ namespace SaltyProximityVoiceChat
         GameObject uiRoot, shortcut, shade, card, page, hud, bindingGuard;
         RectTransform viewport;
         ScrollRect scroll;
-        TMP_FontAsset font, latinFont;
+        TMP_FontAsset font, latinFont, headingFont;
         Sprite wood, buttonFace;
-        TMP_Text nearbyText, worldText, footer, hudText, shortcutText;
+        TMP_Text nearbyText, worldText, footer, hudText, shortcutText, sizeText;
         CanvasGroup menuBlock;
         float priorAlpha;
         bool priorInteractable, priorRaycasts;
@@ -62,7 +62,7 @@ namespace SaltyProximityVoiceChat
             return image;
         }
 
-        TMP_Text Text(Transform parent, string value, float x, float y, float w, float h, int size = 21,
+        TMP_Text Text(Transform parent, string value, float x, float y, float w, float h, int size = 24,
             bool center = false, bool systemText = false)
         {
             value = value ?? "";
@@ -75,18 +75,35 @@ namespace SaltyProximityVoiceChat
                 label.font = latinFont;
             label.raycastTarget = false;
             label.richText = false;
-            label.fontSize = size;
             label.enableAutoSizing = true;
-            label.fontSizeMax = size;
-            label.fontSizeMin = size - 2;
+            SetTextSize(label, size);
             label.textWrappingMode = TextWrappingModes.Normal;
             label.parseCtrlCharacters = false;
             label.overflowMode = TextOverflowModes.Ellipsis;
-            label.alignment = center ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
+            label.alignment = center ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
             label.color = Bone;
             label.text = value;
             box.SetActive(true);
             return label;
+        }
+
+        void SetTextSize(TMP_Text label, float size)
+        {
+            float requested = size * textSize / 100f;
+            label.fontSizeMin = Mathf.Min(requested, size - 4);
+            label.fontSizeMax = requested;
+            label.fontSize = requested;
+        }
+
+        void ChangeTextSize(int step)
+        {
+            int prior = textSize;
+            textSize = Mathf.Clamp(textSize + step, 90, 120);
+            if (prior == textSize) return;
+            sizeText.text = language.Percent(textSize);
+            // Resize in place so keyboard focus, scroll and running tests survive.
+            foreach (var label in uiRoot.GetComponentsInChildren<TMP_Text>(true))
+                SetTextSize(label, Mathf.Round(label.fontSizeMax * 100 / prior));
         }
 
         TMP_Text ButtonAt(Transform parent, string value, float x, float y, float w, float h, Action click)
@@ -101,23 +118,23 @@ namespace SaltyProximityVoiceChat
             colors.pressedColor = new Color(.68f, .57f, .43f);
             button.colors = colors;
             button.onClick.AddListener(() => click());
-            return Text(face.transform, value, 7, 0, w - 14, h, 20, true);
+            return Text(face.transform, value, 7, 0, w - 14, h, 23, true);
         }
 
         Slider SliderAt(string name, float y, float min, float max, float step, float current, string unit, Action<float> changed,
-            float left = 280, float width = 365, bool systemText = false)
+            float left = 360, float width = 435, bool systemText = false)
         {
-            Text(page.transform, name, 12, y, left - 26, 44, systemText: systemText);
-            var field = Paint(page.transform, left, y, width, 44, Color.clear);
+            Text(page.transform, name, 16, y, left - 32, 54, systemText: systemText);
+            var field = Paint(page.transform, left, y, width, 54, Color.clear);
             field.raycastTarget = true;
-            Paint(field.transform, 0, 19, width, 6, new Color(.25f, .19f, .13f));
-            var track = Box(field.transform, "Track", 0, 0, width, 44);
-            var handle = Paint(track, 0, 0, 16, 25, Gold);
+            Paint(field.transform, 0, 23, width, 8, new Color(.35f, .27f, .18f));
+            var track = Box(field.transform, "Track", 0, 0, width, 54);
+            var handle = Paint(track, 0, 0, 18, 30, Gold);
             var rect = handle.rectTransform;
             rect.pivot = new Vector2(.5f, .5f);
-            rect.sizeDelta = new Vector2(16, -18);
+            rect.sizeDelta = new Vector2(18, -24);
             rect.anchoredPosition = Vector2.zero;
-            var fill = Paint(field.transform, 0, 19, 0, 6, new Color(.78f, .48f, .16f));
+            var fill = Paint(field.transform, 0, 23, 0, 8, new Color(.86f, .53f, .17f));
             track.SetAsLastSibling();
             var slider = field.gameObject.AddComponent<Slider>();
             slider.targetGraphic = handle;
@@ -126,7 +143,7 @@ namespace SaltyProximityVoiceChat
             slider.maxValue = Mathf.Round((max - min) / step);
             slider.wholeNumbers = true;
             slider.value = (current - min) / step;
-            var label = Text(page.transform, "", left + width + 15, y, 92, 44, 20, true);
+            var label = Text(page.transform, "", left + width + 16, y, 120, 54, 23, true);
             label.color = Gold;
             void ShowValue()
             {
@@ -142,20 +159,23 @@ namespace SaltyProximityVoiceChat
 
         void Switch(string name, int y, Func<bool> read, Action toggle)
         {
-            Text(page.transform, name, 12, y, 510, 48);
-            var label = ButtonAt(page.transform, "", 541, y, 207, 48, toggle);
+            Text(page.transform, name, 16, y, 633, 54);
+            var label = ButtonAt(page.transform, "", 664, y, 260, 54, toggle);
+            var light = Paint(label.transform.parent, 3, 10, 4, 34, Sage);
             refresh.Add(() =>
             {
                 bool enabled = read();
                 label.text = T(enabled ? "On" : "Off");
-                label.color = enabled ? Gold : Bone;
+                label.color = enabled ? Sage : Bone;
+                light.color = enabled ? Sage : Shade;
             });
         }
 
         void Section(string key, int y)
         {
-            Paint(page.transform, 0, y, 760, 36, new Color(.22f, .14f, .08f, .85f));
-            Text(page.transform, T(key), 12, y, 736, 36, 20).color = Gold;
+            Paint(page.transform, 0, y, 940, 42, new Color(.28f, .18f, .09f, .88f));
+            Paint(page.transform, 0, y, 4, 42, Gold);
+            Text(page.transform, T(key), 16, y, 908, 42, 25).color = Gold;
         }
 
         bool CanShowShortcut() => Menu.instance && Menu.instance.m_menuDialog.gameObject.activeInHierarchy &&
@@ -200,42 +220,48 @@ namespace SaltyProximityVoiceChat
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1120, 720);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            shortcutText = ButtonAt(uiRoot.transform, "", 24, 28, 245, 60, OpenOptions);
+            shortcutText = ButtonAt(uiRoot.transform, "", 24, 28, 300, 76, OpenOptions);
             shortcut = shortcutText.transform.parent.gameObject;
-            hud = Paint(uiRoot.transform, 0, 0, 560, 66, Shade).gameObject;
+            hud = Paint(uiRoot.transform, 0, 0, 660, 74, Shade).gameObject;
             var anchor = (RectTransform)hud.transform;
             anchor.anchorMin = anchor.anchorMax = anchor.pivot = new Vector2(.5f, 0);
             anchor.anchoredPosition = new Vector2(0, 12);
-            Paint(anchor, 0, 0, 560, 2, Gold);
-            hudText = Text(anchor, "", 12, 4, 536, 56, 20, true);
+            Paint(anchor, 0, 0, 660, 2, Gold);
+            hudText = Text(anchor, "", 12, 3, 636, 69, 23, true);
             shade = Paint(uiRoot.transform, 0, 0, 0, 0, new Color(.015f, .01f, .008f, .68f)).gameObject;
             shade.GetComponent<Image>().raycastTarget = true;
             var cover = (RectTransform)shade.transform;
             cover.anchorMin = Vector2.zero; cover.anchorMax = Vector2.one;
             cover.offsetMin = cover.offsetMax = Vector2.zero;
-            card = Paint(cover, 0, 0, 880, 678, wood ? Color.white : Shade, wood).gameObject;
+            card = Paint(cover, 0, 0, 1060, 696, wood ? Color.white : Shade, wood).gameObject;
             var panel = (RectTransform)card.transform;
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
             panel.anchoredPosition = Vector2.zero;
-            Paint(panel, 39, 34, 802, 610, new Color(.06f, .035f, .017f, .87f));
-            Text(panel, T("Title"), 60, 38, 760, 62, 33).color = Gold;
-            Paint(panel, 60, 101, 760, 2, Gold);
+            Paint(panel, 36, 28, 988, 640, new Color(.065f, .042f, .023f, .94f));
+            var title = Text(panel, T("Title"), 60, 32, 480, 60, 36);
+            if (headingFont) title.font = headingFont;
+            title.color = Gold;
+            Text(panel, T("TextSize"), 548, 32, 242, 60, 21).alignment = TextAlignmentOptions.Right;
+            ButtonAt(panel, "−", 802, 39, 49, 48, () => ChangeTextSize(-10));
+            sizeText = Text(panel, language.Percent(textSize), 852, 35, 98, 56, 22, true);
+            ButtonAt(panel, "+", 951, 39, 49, 48, () => ChangeTextSize(10));
+            Paint(panel, 60, 94, 940, 2, Gold);
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int index = i;
-                var heading = ButtonAt(panel, T(Tabs[i]), 60 + i * 192, 112, 184, 48, () =>
+                var heading = ButtonAt(panel, T(Tabs[i]), 60 + i * 237, 103, 229, 54, () =>
                 {
                     if (tab == index) return;
                     StopTest(); binding = -1; noteKey = null; tab = index; BuildPage();
                 });
                 tabLabels[i] = heading;
-                tabIndicators[i] = Paint(panel, 67 + i * 192, 160, 170, 3, Gold).gameObject;
+                tabIndicators[i] = Paint(panel, 60 + i * 237, 156, 229, 4, Gold).gameObject;
             }
-            const int pageHeight = 353;
-            var area = Box(panel, "Scroll", 60, 174, 780, pageHeight);
+            const int pageHeight = 370;
+            var area = Box(panel, "Scroll", 60, 170, 960, pageHeight);
             var hit = area.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
-            viewport = Box(area, "Viewport", 0, 0, 760, pageHeight);
+            viewport = Box(area, "Viewport", 0, 0, 940, pageHeight);
             viewport.gameObject.AddComponent<Image>();
             viewport.gameObject.AddComponent<Mask>().showMaskGraphic = false;
             scroll = area.gameObject.AddComponent<ScrollRect>();
@@ -243,8 +269,8 @@ namespace SaltyProximityVoiceChat
             scroll.horizontal = false;
             scroll.inertia = false;
             scroll.movementType = ScrollRect.MovementType.Clamped;
-            scroll.scrollSensitivity = 42;
-            var rail = Paint(area, 765, 0, 15, pageHeight, Shade);
+            scroll.scrollSensitivity = 58;
+            var rail = Paint(area, 944, 0, 16, pageHeight, Shade);
             rail.raycastTarget = true;
             var slidingArea = Box(rail.transform, "Sliding Area", 0, 0, 0, 0);
             slidingArea.anchorMin = Vector2.zero; slidingArea.anchorMax = Vector2.one;
@@ -258,11 +284,13 @@ namespace SaltyProximityVoiceChat
             bar.handleRect = thumb.rectTransform;
             scroll.verticalScrollbar = bar;
             scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
-            Paint(panel, 60, 533, 760, 2, Gold);
-            nearbyText = Text(panel, "", 60, 537, 374, 35, 18, true);
-            worldText = Text(panel, "", 446, 537, 374, 35, 18, true);
-            footer = Text(panel, "", 60, 577, 530, 61, 19);
-            ButtonAt(panel, T("Done"), 607, 579, 213, 55, CloseOptions).color = Gold;
+            Paint(panel, 60, 547, 940, 2, Gold);
+            Paint(panel, 60, 550, 940, 42, Shade);
+            Paint(panel, 529, 557, 2, 28, Gold);
+            nearbyText = Text(panel, "", 60, 550, 465, 42, 22, true);
+            worldText = Text(panel, "", 535, 550, 465, 42, 22, true);
+            footer = Text(panel, "", 60, 594, 640, 70, 22);
+            ButtonAt(panel, T("Done"), 712, 597, 288, 62, CloseOptions).color = Gold;
             // Mouse buttons are valid bindings. Catch clicks before they can also change a setting.
             var guard = Paint(panel, 0, 0, panel.rect.width, panel.rect.height, Color.clear);
             guard.raycastTarget = true;
@@ -281,13 +309,15 @@ namespace SaltyProximityVoiceChat
                 "Hindi" => "NotoSansDevanagari-Regular SDF",
                 "Thai" => "NotoSansThai-Regular SDF",
                 "Georgian" => "NotoSansGeorgian-Regular SDF",
-                _ => "Valheim-AveriaSerifLibre",
+                _ => "Valheim-AveriaSansLibre",
             };
             var available = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
-            latinFont = Array.Find(available, item => item.name == "Valheim-AveriaSerifLibre");
+            latinFont = Array.Find(available, item => item.name == "Valheim-AveriaSansLibre");
+            headingFont = Array.Find(available, item => item.name == "Valheim-AveriaSerifLibre");
             var native = Array.Find(available, item => item.name == face);
             if (native && native.HasCharacters(T("Title"), out uint[] _, true, true)) font = native;
             if (!font) font = Array.Find(available, item => item.HasCharacters(T("Title"), out uint[] _, true, true));
+            if (font != latinFont || !headingFont || !headingFont.HasCharacters(T("Title"), out uint[] _, true, true)) headingFont = font;
         }
 
         readonly TMP_Text[] tabLabels = new TMP_Text[4];
@@ -348,7 +378,7 @@ namespace SaltyProximityVoiceChat
                 EventSystem.current.currentSelectedGameObject.transform.IsChildOf(page.transform);
             if (page) { page.SetActive(false); Destroy(page); }
             refresh.Clear();
-            var content = Box(viewport, "Page", 0, 0, 760, 0);
+            var content = Box(viewport, "Page", 0, 0, 940, 0);
             content.anchorMin = new Vector2(0, 1);
             content.anchorMax = Vector2.one;
             page = content.gameObject;
@@ -392,38 +422,51 @@ namespace SaltyProximityVoiceChat
         {
             var root = page.transform;
             Section("Input", 0);
-            Text(root, T("Source"), 12, 47, 178, 62);
-            ButtonAt(root, "‹", 198, 50, 45, 54, () => CycleDevice(-1));
+            Text(root, T("Source"), 16, 48, 260, 70);
+            ButtonAt(root, "‹", 290, 55, 55, 56, () => CycleDevice(-1));
             bool customDevice = !string.IsNullOrWhiteSpace(device);
-            Text(root, customDevice ? device : T("Default"), 253, 47, 430, 62, 20, true, systemText: customDevice);
-            ButtonAt(root, "›", 703, 50, 45, 54, () => CycleDevice(1));
-            SliderAt(T("Gain"), 112, 10, 400, 5, gain * 100, "%", x => gain = x / 100);
-            Switch(T("Level"), 165, () => autoLevel, () => autoLevel = !autoLevel);
+            Text(root, customDevice ? device : T("Default"), 355, 48, 504, 70, 23, true, systemText: customDevice);
+            ButtonAt(root, "›", 869, 55, 55, 56, () => CycleDevice(1));
+            SliderAt(T("Gain"), 120, 10, 400, 5, gain * 100, "%", x =>
+            {
+                if (mic?.Calibration != null) StopTest();
+                gain = x / 100;
+            });
+            SliderAt(T("Noise"), 180, 0, 100, 5, suppression, "%", x =>
+            {
+                if (mic?.Calibration != null) StopTest();
+                suppression = (int)x;
+            });
+            Switch(T("Level"), 240, () => autoLevel, () => autoLevel = !autoLevel);
 
-            Section("Transmission", 225);
+            Section("Tests", 310);
+            Paint(root, 16, 397, 672, 16, Shade);
+            var meter = Paint(root, 16, 397, 1, 16, Sage);
+            var marker = Paint(root, 16, 389, 3, 32, Gold);
+            var level = Text(root, "", 704, 370, 220, 70, 21, true);
+            Section("Transmission", 510);
             for (int i = 0; i < Modes.Length; i++)
             {
                 var choice = (Mode)i;
-                var label = ButtonAt(root, T(Modes[i]), i * 186 + 10, 272, 181, 50, () =>
+                int x = i * 229 + 16;
+                var label = ButtonAt(root, T(Modes[i]), x, 564, 221, 78, () =>
                 { StopTest(); noteKey = null; mode = choice; mic?.Speech.Reset(); BuildPage(scroll.verticalNormalizedPosition); });
-                if (mode == choice) label.color = Gold;
+                if (mode == choice)
+                {
+                    label.color = Gold;
+                    Paint(root, x, 642, 221, 4, Gold);
+                }
             }
-            Text(root, T(Hints[(int)mode]), 12, 326, 736, 58, 19, true);
-            SliderAt(T("Threshold"), 386, -65, -10, 1, threshold, "Db", x => threshold = x);
-            SliderAt(T("Tail"), 437, 50, 1000, 50, tail, "Ms", x => tail = (int)x);
-
-            Section("Tests", 493);
-            Paint(root, 12, 558, 537, 14, Shade);
-            var meter = Paint(root, 12, 558, 1, 14, Sage);
-            var marker = Paint(root, 12, 552, 3, 26, Gold);
-            var level = Text(root, "", 559, 535, 189, 60, 18, true);
-            var test = ButtonAt(root, "", 12, 595, 350, 54, () =>
+            Text(root, T(Hints[(int)mode]), 16, 650, 908, 78, 22, true);
+            SliderAt(T("Threshold"), 738, -65, -10, 1, threshold, "Db", x => threshold = x);
+            SliderAt(T("Tail"), 802, 50, 1000, 50, tail, "Ms", x => tail = (int)x);
+            var test = ButtonAt(root, "", 16, 438, 446, 60, () =>
             {
                 noteKey = null;
                 if (testing) StopTest();
                 else { testing = true; micRetry = 0; micFailed = false; }
             });
-            var calibrate = ButtonAt(root, "", 375, 595, 373, 54, () =>
+            var calibrate = ButtonAt(root, "", 478, 438, 446, 60, () =>
             {
                 bool cancel = mic.Calibration != null;
                 StopTest();
@@ -436,15 +479,15 @@ namespace SaltyProximityVoiceChat
             {
                 bool sampling = mic?.Calibration != null;
                 float db = testing && mic != null ? mic.Speech.Level : -80;
-                meter.rectTransform.sizeDelta = new Vector2(537 * Mathf.InverseLerp(-70, 0, db), 14);
+                meter.rectTransform.sizeDelta = new Vector2(672 * Mathf.InverseLerp(-70, 0, db), 16);
                 meter.color = db > -3 ? Ember : db >= threshold ? Sage : Bone;
-                marker.rectTransform.anchoredPosition = new Vector2(12 + 537 * Mathf.InverseLerp(-70, 0, threshold), -552);
+                marker.rectTransform.anchoredPosition = new Vector2(16 + 672 * Mathf.InverseLerp(-70, 0, threshold), -389);
                 level.text = testing && !sampling && !micFailed ? Measure(Mathf.RoundToInt(db), "Db") : T("Limit") + "\n" + Measure(threshold, "Db");
                 test.text = testing ? T("Stop") : T("Test");
                 test.color = testing ? Ember : Gold;
                 calibrate.text = sampling ? T("Quiet") + " · " + Measure(mic.Calibration.Remaining * .01f, "Seconds", "0.0") : T("Calibrate");
             });
-            return 661;
+            return 874;
         }
 
         void CycleDevice(int direction)
@@ -467,25 +510,25 @@ namespace SaltyProximityVoiceChat
         int SoundPage()
         {
             Section("Playback", 0);
-            SliderAt(T("Volume"), 44, 0, 300, 5, volume * 100, "%", x => volume = x / 100);
+            SliderAt(T("Volume"), 48, 0, 300, 5, volume * 100, "%", x => volume = x / 100);
             Slider near = null;
-            SliderAt(T("Range"), 95, 3, 60, 1, radius, "Meters", x =>
+            SliderAt(T("Range"), 108, 3, 60, 1, radius, "Meters", x =>
             { radius = x; near.maxValue = x - 1; fullRange = near.value; });
-            near = SliderAt(T("Near"), 146, 0, radius - 1, 1, fullRange, "Meters", x => fullRange = x);
+            near = SliderAt(T("Near"), 168, 0, radius - 1, 1, fullRange, "Meters", x => fullRange = x);
 
-            Section("Acoustics", 204);
-            SliderAt(T("Walls"), 248, 0, 100, 5, walls ? wallStrength * 100 : 0, "%",
+            Section("Acoustics", 236);
+            SliderAt(T("Walls"), 284, 0, 100, 5, walls ? wallStrength * 100 : 0, "%",
                 x => { walls = x > 0; wallStrength = x / 100; });
-            SliderAt(T("Reflections"), 299, 0, 100, 5, reverb ? roomMix * 100 : 0, "%",
+            SliderAt(T("Reflections"), 370, 0, 100, 5, reverb ? roomMix * 100 : 0, "%",
                 x => { reverb = x > 0; roomMix = x / 100; });
-            Section("Tests", 357);
-            var preview = ButtonAt(page.transform, "", 12, 408, 275, 58, () =>
+            Section("Tests", 438);
+            var preview = ButtonAt(page.transform, "", 16, 501, 314, 64, () =>
             {
                 if (testing) { StopTest(); return; }
                 previewStart = Time.realtimeSinceStartup;
                 testing = true; micRetry = 0; micFailed = false;
             });
-            var hint = Text(page.transform, "", 303, 400, 445, 79, 19);
+            var hint = Text(page.transform, "", 350, 484, 574, 98, 22);
             refresh.Add(() =>
             {
                 preview.text = testing ? T("Stop") : T("Stereo");
@@ -493,9 +536,9 @@ namespace SaltyProximityVoiceChat
                 hint.text = testing ? T(Directions[PreviewStep]) + " · " + T("Speak") + (reverb && roomMix > 0 ? "\n" + T("Room") : "") :
                     T("Headphones");
             });
-            Section("Advanced", 485);
-            SliderAt(T("Buffer"), 529, 10, 80, 10, buffer, "Ms", x => buffer = (int)x);
-            return 583;
+            Section("Advanced", 592);
+            SliderAt(T("Buffer"), 640, 10, 80, 10, buffer, "Ms", x => buffer = (int)x);
+            return 720;
         }
 
         int PlayersPage()
@@ -508,11 +551,11 @@ namespace SaltyProximityVoiceChat
             {
                 int i = index++ - playersPage * 5;
                 if (i < 0 || i >= 5) continue;
-                int y = i * 97;
-                Paint(root, 0, y, 760, 90, Shade);
-                SliderAt(peer.Name, y + 4, 0, 200, 5, peer.Level.Value * 100, "%", x => peer.Level.Value = x / 100, 282, 181, systemText: true);
-                var mute = ButtonAt(root, "", 571, y + 14, 177, 52, () => peer.Muted.Value = !peer.Muted.Value);
-                var status = Text(root, "", 12, y + 47, 541, 40, 18);
+                int y = i * 124;
+                Paint(root, 0, y, 940, 109, Shade);
+                SliderAt(peer.Name, y + 2, 0, 200, 5, peer.Level.Value * 100, "%", x => peer.Level.Value = x / 100, 338, 208, systemText: true);
+                var mute = ButtonAt(root, "", 694, y + 22, 230, 64, () => peer.Muted.Value = !peer.Muted.Value);
+                var status = Text(root, "", 16, y + 56, 665, 51, 21);
                 refresh.Add(() =>
                 {
                     mute.text = peer.Muted.Value ? T("Unmute") : T("Mute");
@@ -523,12 +566,12 @@ namespace SaltyProximityVoiceChat
                         T(peer.ReadyUntil <= Time.realtimeSinceStartup ? "Disconnected" : Calling(peer) ? "Call" : peer.Gain == 0 ? "Outside" : speaking ? "Speaking" : "Connected");
                 });
             }
-            if (peers.Count == 0) Text(root, T("Empty"), 20, 111, 720, 140, 23, true);
-            int bottom = Math.Max(272, Math.Min(5, peers.Count - playersPage * 5) * 97);
-            if (playersPage > 0) ButtonAt(root, "‹", 12, bottom, 60, 48, () => { playersPage--; BuildPage(); });
-            if (peers.Count > (playersPage + 1) * 5) ButtonAt(root, "›", 688, bottom, 60, 48, () => { playersPage++; BuildPage(); });
-            Text(root, T("Saved"), 85, bottom, 590, 55, 18, true);
-            return bottom + 59;
+            if (peers.Count == 0) Text(root, T("Empty"), 20, 88, 900, 140, 26, true);
+            int bottom = Math.Max(280, Math.Min(5, peers.Count - playersPage * 5) * 124);
+            if (playersPage > 0) ButtonAt(root, "‹", 16, bottom, 60, 58, () => { playersPage--; BuildPage(); });
+            if (peers.Count > (playersPage + 1) * 5) ButtonAt(root, "›", 864, bottom, 60, 58, () => { playersPage++; BuildPage(); });
+            Text(root, T("Saved"), 90, bottom, 760, 70, 21, true);
+            return bottom + (peers.Count - playersPage * 5 >= 3 ? 111 : 74);
         }
 
         int ControlsPage()
@@ -537,9 +580,9 @@ namespace SaltyProximityVoiceChat
             string[] names = { T("Talk"), T("Settings"), T("MuteMic"), T("MuteAll"), T("Call") };
             for (int i = 0; i < keys.Length; i++)
             {
-                int slot = i, y = 44 + i * 52;
-                Text(page.transform, names[i], 12, y, 450, 46);
-                var label = ButtonAt(page.transform, "", 499, y, 249, 46, () =>
+                int slot = i, y = 50 + i * 62;
+                Text(page.transform, names[i], 16, y, 575, 56);
+                var label = ButtonAt(page.transform, "", 610, y, 314, 56, () =>
                 {
                     binding = slot; bindFrame = Time.frameCount; noteKey = null; refreshAt = 0;
                     bindingGuard.SetActive(true);
@@ -551,18 +594,18 @@ namespace SaltyProximityVoiceChat
                     label.color = binding == slot ? Gold : Bone;
                 });
             }
-            Text(page.transform, T("Broadcast") + "\n" + T("Privacy"), 12, 303, 736, 77, 19);
-            var mute = ButtonAt(page.transform, "", 12, 390, 355, 54, SetMute);
-            var incoming = ButtonAt(page.transform, "", 380, 390, 368, 54, SetDeaf);
-            Section("Display", 460);
-            Switch(T("Hud"), 507, () => showHud, () => showHud = !showHud);
-            Switch(T("Markers"), 560, () => markers, () => markers = !markers);
+            Text(page.transform, T("Broadcast") + "\n" + T("Privacy"), 16, 368, 908, 106, 22);
+            var mute = ButtonAt(page.transform, "", 16, 486, 446, 64, SetMute);
+            var incoming = ButtonAt(page.transform, "", 478, 486, 446, 64, SetDeaf);
+            Section("Display", 566);
+            Switch(T("Hud"), 618, () => showHud, () => showHud = !showHud);
+            Switch(T("Markers"), 680, () => markers, () => markers = !markers);
             refresh.Add(() =>
             {
                 mute.text = muted ? T("EnableMic") : T("MuteMic");
                 incoming.text = deaf ? T("EnableAll") : T("MuteAll");
             });
-            return 620;
+            return 744;
         }
 
         static bool Speaking(Peer p) => p.Speaker != null && Time.realtimeSinceStartup - p.Speaker.LastSpeech < .22f;
@@ -576,7 +619,7 @@ namespace SaltyProximityVoiceChat
             if (noteKey != null) return T(noteKey);
             if (rules.Received && (tab == 1 || tab == 3))
                 return T("Server") + ": " + Measure(rules.Radius, "Meters") + "\n" + T("Call") + ": " + T(rules.AllowShout ? "On" : "Off");
-            return T("Mic") + ": " + (muted ? T("Off") : T(Modes[(int)mode])) + " · " + T("Voices") + ": " + T(deaf ? "Off" : "On");
+            return T("Mic") + ": " + (muted ? T("Off") : T(Modes[(int)mode])) + "\n" + T("Voices") + ": " + T(deaf ? "Off" : "On");
         }
 
         string HudStatus(float now, bool callKey, bool noOne)

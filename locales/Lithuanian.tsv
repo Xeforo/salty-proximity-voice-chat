@@ -13,10 +13,12 @@ OpenHint	Visas garsas siunčiamas, kol klausytojai yra netoliese.
 On	Įjungta
 Off	Išjungta
 Title	Balso pokalbis
+TextSize	Teksto dydis
 Done	Išsaugokite ir uždarykite
 Source	Įvesties įrenginys
 Default	Numatytasis mikrofonas
 Gain	Mikrofono stiprinimas
+Noise	Triukšmo slopinimas
 Level	Automatinis mikrofono lygis
 Threshold	Balso slenkstis
 Tail	Perdavimas baigus kalbėti

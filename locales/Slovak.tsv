@@ -13,10 +13,12 @@ OpenHint	Všetok zvuk sa odosiela, keď sú poslucháči nablízku.
 On	Povolené
 Off	Zakázané
 Title	Hlasový rozhovor
+TextSize	Veľkosť textu
 Done	Uložiť a zavrieť
 Source	Vstupné zariadenie
 Default	Predvolený mikrofón
 Gain	Zosilnenie mikrofónu
+Noise	Potlačenie šumu
 Level	Automatická úroveň mikrofónu
 Threshold	Hlasový prah
 Tail	Dobeh po dohovorení

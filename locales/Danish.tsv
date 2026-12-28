@@ -13,10 +13,12 @@ OpenHint	Al lyd sendes, mens lytterne er i nærheden.
 On	Aktiveret
 Off	Deaktiveret
 Title	Stemmechat
+TextSize	Tekststørrelse
 Done	Gem og luk
 Source	Inputenhed
 Default	Standardmikrofon
 Gain	Mikrofonforstærkning
+Noise	Støjreduktion
 Level	Automatisk mikrofonniveau
 Threshold	Stemmetærskel
 Tail	Efterløb efter tale

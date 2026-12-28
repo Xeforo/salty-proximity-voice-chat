@@ -33,6 +33,10 @@ En jeu, ouvrez le panneau avec F8. Faites défiler les onglets pour voir tous le
 
 Le réglage automatique du volume amplifie les voix faibles et limite les pics. Réduisez le gain si le bruit de fond est trop fort.
 
+**F8 → Micro → Réduction du bruit** · Atténue les bruits constants, comme celui d’un ventilateur. Réglage par défaut : 60 %. Choisissez 0 % pour désactiver le filtre.
+
+**F8 → Taille du texte** · − / + · 90–120%
+
 **Calibrer le seuil** · Pour l'activation vocale, démarrez l'étalonnage et restez silencieux pendant 2,5 secondes. Ajustez le seuil et le délai après la parole si nécessaire.
 
 ## Audio et joueurs

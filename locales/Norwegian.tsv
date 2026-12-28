@@ -13,10 +13,12 @@ OpenHint	All lyd sendes mens lytterne er i nærheten.
 On	Aktivert
 Off	Deaktivert
 Title	Talechat
+TextSize	Tekststørrelse
 Done	Lagre og lukk
 Source	Inndataenhet
 Default	Standardmikrofon
 Gain	Mikrofonforsterkning
+Noise	Støyreduksjon
 Level	Automatisk mikrofonnivå
 Threshold	Stemmeterskel
 Tail	Etterløp etter tale

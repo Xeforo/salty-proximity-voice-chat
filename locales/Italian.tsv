@@ -13,10 +13,12 @@ OpenHint	Tutto l'audio viene inviato mentre gli ascoltatori si trovano nelle vic
 On	Abilitato
 Off	Disabilitato
 Title	Chat vocale
+TextSize	Dimensione testo
 Done	Salva e chiudi
 Source	Dispositivo di input
 Default	Microfono predefinito
 Gain	Guadagno del microfono
+Noise	Riduzione del rumore
 Level	Livello microfono automatico
 Threshold	Soglia vocale
 Tail	Durata dopo la voce

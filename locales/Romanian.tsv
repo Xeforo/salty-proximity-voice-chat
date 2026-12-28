@@ -13,10 +13,12 @@ OpenHint	Toate sunetele sunt trimise în timp ce ascultătorii sunt în apropier
 On	Activat
 Off	Dezactivat
 Title	Chat vocal
+TextSize	Mărimea textului
 Done	Salvați și închideți
 Source	Dispozitiv de intrare
 Default	Microfon implicit
 Gain	Amplificarea microfonului
+Noise	Reducerea zgomotului
 Level	Nivel automat al microfonului
 Threshold	Pragul de voce
 Tail	Durată după vorbire

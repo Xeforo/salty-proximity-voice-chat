@@ -33,6 +33,10 @@ Premi F8 nel mondo di gioco. Scorri la scheda per vedere tutte le impostazioni. 
 
 La regolazione automatica del volume migliora il parlato a bassa voce e limita i picchi. Ridurre il guadagno se il rumore di fondo è troppo forte.
 
+**F8 → Microfono → Riduzione del rumore** · Attenua i rumori costanti, come quello di una ventola. Valore predefinito: 60%. Imposta 0% per disattivarla.
+
+**F8 → Dimensione testo** · − / + · 90–120%
+
 **Calibra soglia** · Per l'attivazione vocale, avvia la calibrazione e rimani in silenzio per 2,5 secondi. Se necessario, regolare la soglia e il ritardo dopo il parlato.
 
 ## Audio e giocatori
