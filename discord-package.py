@@ -3,7 +3,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path('dist')
 plugin = Path('BepInEx/plugins/SaltyProximityVoiceChat')
-archive = root / 'SaltyDiscordVoice-0.8.1.zip'
+archive = root / 'SaltyDiscordVoice-0.8.2.zip'
 with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as out:
     for name in ('SaltyProximityVoiceChat.dll', 'Concentus.dll', 'LICENSE', 'LICENSE-Concentus.txt'):
         out.write(root / plugin / name, str(plugin / name))

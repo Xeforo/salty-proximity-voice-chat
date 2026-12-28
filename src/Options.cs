@@ -149,11 +149,11 @@ namespace SaltyProximityVoiceChat
                 mic.Gain = gain; mic.Threshold = threshold; mic.Tail = tail;
                 mic.AutoLevel = autoLevel;
                 bool call = shout.Active && !testing;
-                mic.Gated = !call && mode == Mode.Voice;
+                mic.Gated = !testing && !call && mode == Mode.Voice;
                 if (!mic.Active) mic.Start();
                 else if (micShouting != call) mic.ChangeRoute();
                 micShouting = call;
-                mic.Pump(outgoing, call ? Wire.ShoutSize : Wire.LocalSize, Broadcast);
+                mic.Pump(outgoing, call ? Wire.ShoutSize : Wire.LocalSize, Broadcast, testing);
                 if (testing && tab == 1 && monitor != null)
                 {
                     int step = PreviewStep;

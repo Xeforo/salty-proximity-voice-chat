@@ -2,11 +2,17 @@
 
 Ветка `discord-voice` основана на снимке SaltyProximityVoiceChat 0.8.1 (`19751ef`). Друг говорит в Discord с телефона. Бот на игровом ПК передаёт голос в Valheim от лица местного персонажа. Ответы слышны в игре. Бот не отправляет звук игры в Discord. На ПК микрофон не нужен.
 
+## Обновление до Discord 0.8.2 и диагностика
+
+Закройте игру и бота. Из [архива 0.8.2](https://raw.githubusercontent.com/Xeforo/salty-proximity-voice-chat/discord-voice/dist/SaltyDiscordVoice-0.8.2.zip) замените файлы **и бота, и мода** в профиле. Оставьте `bot/settings.json` и `bot/bridge.key`. Бот теперь декодирует Opus и отправляет локально моно PCM 24 кГц. Компоненты разных версий между собой несовместимы. При первом запуске `start.cmd` установит новую зависимость через npm.
+
+В консоли работающего бота введите `test` и нажмите Enter. За 10 секунд переключитесь в игру, откройте F8 и включите проверку микрофона. Оставайтесь в игре. Должны прозвучать три коротких сигнала. Они воспроизводятся только в локальной проверке. Тест проверяет путь от бота до наушников без Discord. Затем говорите обычным голосом 10 секунд. В консоли раз в пять секунд выводятся число пакетов, длительность, пиковый уровень после декодирования и ошибки. Если сигналы слышны, но во время речи печатается «тишина» или нет пакетов, проверьте вход Discord. Если сигналов нет, проверьте версию DLL, ключ и журнал BepInEx. Для разговора с другими игроками выключите проверку и закройте F8.
+
 ## Установка на игровом ПК друга
 
 1. Нужны Steam-версия Valheim, BepInExPack Valheim и [Node.js 24 LTS](https://nodejs.org/) с npm. У остальных игроков остаётся обычный мод 0.8.1. На сервер ничего добавлять не требуется.
 2. Закройте игру. В профиле друга отключите обычный SaltyProximityVoiceChat, уберите его ручные копии из `plugins`. У сборок один GUID и файл настроек. Сохраните резервную копию `BepInEx/config/salty.proximitychat.cfg`.
-3. Из `SaltyDiscordVoice-0.8.1.zip` скопируйте папку `BepInEx` с объединением в каталог игры либо в корень профиля r2modman (Settings → Browse profile folder). Проверьте пути `BepInEx/bot/start.cmd` и `BepInEx/plugins/SaltyProximityVoiceChat/SaltyProximityVoiceChat.dll`. Не импортируйте ZIP как пакет Thunderstore.
+3. Из `SaltyDiscordVoice-0.8.2.zip` скопируйте папку `BepInEx` с объединением в каталог игры либо в корень профиля r2modman (Settings → Browse profile folder). Проверьте пути `BepInEx/bot/start.cmd` и `BepInEx/plugins/SaltyProximityVoiceChat/SaltyProximityVoiceChat.dll`. Не импортируйте ZIP как пакет Thunderstore.
 
 ## Один раз в Discord
 
@@ -26,4 +32,4 @@
 
 ## Исходники и сборка
 
-[Ветка с исходниками](https://github.com/Xeforo/salty-proximity-voice-chat/tree/discord-voice) · AGPL-3.0-only, Concentus — отдельная лицензия. `bash build.sh` собирает архив в `dist/` (требования к игре и .NET см. в `build.sh`). Тесты: `npm --prefix bot test` и `dotnet run --project tests/Smoke.csproj`. Для теста UDP нужен Node.js. `UPSTREAM.md`, `docs/`, `thunderstore/` и `package.py` относятся к исходной версии. Для сборки Discord используйте только `build.sh`.
+[Ветка с исходниками](https://github.com/Xeforo/salty-proximity-voice-chat/tree/discord-voice) · AGPL-3.0-only, Concentus — отдельная лицензия. `bash build.sh` собирает архив в `dist/` (требования к игре и .NET см. в `build.sh`). Тесты: `npm --prefix bot ci --ignore-scripts`, `npm --prefix bot test` и `dotnet run --project tests/Smoke.csproj`. Для теста UDP нужен Node.js. `UPSTREAM.md`, `docs/`, `thunderstore/` и `package.py` относятся к исходной версии. Для сборки Discord используйте только `build.sh`.

@@ -3,7 +3,7 @@ import { joinVoiceChannel, VoiceConnectionStatus as Status } from '@discordjs/vo
 import { createSocket } from 'node:dgram';
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { sender, listen } from './bridge.js';
+import { sender, listen, makeDecoder, decode } from './bridge.js';
 
 const file = name => new URL(name, import.meta.url);
 let settings;
@@ -20,6 +20,35 @@ if (key.length !== 32) throw Error('Удалите повреждённый brid
 const socket = createSocket('udp4');
 socket.on('error', () => console.warn('Ошибка локального UDP.'));
 const send = sender(key, packet => socket.send(packet, 27414, '127.0.0.1'));
+const decoder = await makeDecoder();
+let packets = 0, frames = 0, errors = 0, peak = 0;
+function audio(opus) {
+  packets++;
+  try {
+    const pcm = decode(decoder, opus);
+    for (const sample of pcm) peak = Math.max(peak, Math.abs(sample));
+    frames += pcm.length / 240;
+    send(pcm);
+  } catch { errors++; }
+}
+// Test packets have a separate authenticated type, accepted only in the F8 preview.
+process.stdin.setEncoding('utf8');
+let tone;
+process.stdin.on('data', line => {
+  if (line.trim().toLowerCase() !== 'test' || tone) return;
+  console.log('Через 10 секунд: три сигнала. Вернитесь в игру и включите проверку микрофона F8.');
+  tone = setTimeout(() => {
+    let tick = 0;
+    tone = setInterval(() => {
+      const offset = (tick % 80) * 240;
+      if (offset < 9600) send(Float32Array.from({ length: 240 }, (_, j) => {
+        const n = offset + j;
+        return 0.06 * Math.sin(n * Math.PI / 20) * Math.min(1, n/240, (9600-n)/240);
+      }), true);
+      if (++tick === 240) { clearInterval(tone); tone = null; }
+    }, 10);
+  }, 10000);
+});
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates] });
 client.on('error', () => console.warn('Ошибка подключения к Discord.'));
 let active;
@@ -49,10 +78,10 @@ function sync() {
   const ready = () => client.isReady() && guild.available && connection.state.status === Status.Ready &&
     present(client.user.id) && present(userId);
   const allowed = () => ready() && !guild.voiceStates.cache.get(userId).mute;
-  active = { connection, ready, progress: Date.now(), stop: listen(connection.receiver, userId, allowed, send) };
+  active = { connection, ready, progress: Date.now(), stop: listen(connection.receiver, userId, allowed, audio) };
   connection.on('stateChange', (_, state) => {
     if (active?.connection !== connection) return;
-    if (state.status === Status.Ready) console.log('Голосовой канал подключён. Передача в Valheim включена.');
+    if (state.status === Status.Ready) console.log('Канал подключён. Говорите для проверки уровня. Для проверки звука F8 введите test и нажмите Enter.');
     if (state.status === Status.Ready || _.status === Status.Ready) active.progress = Date.now();
   });
 }
@@ -66,6 +95,13 @@ client.once('clientReady', () => {
   }
   sync();
   setInterval(sync, 3000);
+  setInterval(() => {
+    if (active?.ready()) {
+      const level = peak > 0.00003 ? `${Math.round(20 * Math.log10(peak))} dBFS` : 'тишина';
+      console.log(`Discord за 5 с: пакеты ${packets}, звук ${frames*10} мс, пик ${level}, ошибки декодера ${errors}`);
+    }
+    packets = frames = errors = peak = 0;
+  }, 5000);
   setInterval(() => { if (active?.ready()) send(); }, 250);
 });
 process.on('SIGINT', () => { disconnect(); client.destroy(); process.exit(0); });

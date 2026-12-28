@@ -61,11 +61,11 @@ namespace SaltyProximityVoiceChat
             Speech.Reset();
         }
 
-        internal void Pump(byte[] packet, int offset, Action<int> send)
+        internal void Pump(byte[] packet, int offset, Action<int> send, bool preview)
         {
             int budget = 32;
             if (discord.Silent) Speech.Reset();
-            for (int i = 0; i < 12 && discord.Read(input, ref budget); i++)
+            for (int i = 0; i < 12 && discord.Read(input, ref budget, preview); i++)
             {
                 long read = Diagnostics.Tick;
                 if (first) { log?.Log("mic_first", a: Diagnostics.Since(requested)); first = false; }

@@ -27,10 +27,10 @@ using (var bridge = new DiscordInput(new byte[32], 0))
     using var next = System.Diagnostics.Process.Start("node", $"\"{fixture}\" {bridge.Port} {Convert.ToBase64String(bytes, 0, size)}");
     next.WaitForExit();
     int remaining = 32;
-    if (!bridge.Read(frame, ref remaining)) throw new Exception("Missing route test packet");
+    if (!bridge.Read(frame, ref remaining, true)) throw new Exception("Missing route test packet");
     bridge.Reset();
     if (bridge.Read(frame, ref remaining)) throw new Exception("Buffered Discord speech leaked after route change");
-    Console.WriteLine("OK: Node UDP -> Opus stereo 48 kHz -> two 10 ms mono frames; stale, duplicate and wrong key rejected");
+    Console.WriteLine("OK: Opus stereo 48 kHz -> Node -> two PCM frames; stale, preview, duplicate and wrong key rejected");
 }
 var language = new VoiceLanguage();
 var resources = typeof(VoiceLanguage).Assembly.GetManifestResourceNames().Where(n => n.StartsWith("voice.")).ToArray();

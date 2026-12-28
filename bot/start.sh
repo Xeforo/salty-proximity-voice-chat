@@ -7,5 +7,5 @@ if [[ ! -f settings.json ]]; then
   echo 'Заполните settings.json и запустите этот скрипт повторно.'
   exit 0
 fi
-if [[ ! -f node_modules/.package-lock.json ]]; then npm ci --ignore-scripts; fi
+if [[ ! -f node_modules/opus-decoder/package.json ]]; then npm ci --ignore-scripts; fi
 exec node index.js
