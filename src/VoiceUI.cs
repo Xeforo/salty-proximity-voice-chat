@@ -312,7 +312,6 @@ namespace SaltyProximityVoiceChat
             optionsOpen = true;
             switched = held = false;
             mic?.Stop();
-            devices = Microphone.devices;
             shade.SetActive(true);
             shortcut.SetActive(false);
             BuildPage();
@@ -393,10 +392,8 @@ namespace SaltyProximityVoiceChat
             var root = page.transform;
             Section("Input", 0);
             Text(root, T("Source"), 12, 47, 178, 62);
-            ButtonAt(root, "‹", 198, 50, 45, 54, () => CycleDevice(-1));
-            bool customDevice = !string.IsNullOrWhiteSpace(device);
-            Text(root, customDevice ? device : T("Default"), 253, 47, 430, 62, 20, true, systemText: customDevice);
-            ButtonAt(root, "›", 703, 50, 45, 54, () => CycleDevice(1));
+            var source = Text(root, "Discord", 198, 47, 550, 62, 20, true);
+            refresh.Add(() => source.text = testing && micFailed ? "Discord · " + T("Signal") : "Discord");
             SliderAt(T("Gain"), 112, 10, 400, 5, gain * 100, "%", x => gain = x / 100);
             Switch(T("Level"), 165, () => autoLevel, () => autoLevel = !autoLevel);
 
@@ -417,47 +414,23 @@ namespace SaltyProximityVoiceChat
             var meter = Paint(root, 12, 558, 1, 14, Sage);
             var marker = Paint(root, 12, 552, 3, 26, Gold);
             var level = Text(root, "", 559, 535, 189, 60, 18, true);
-            var test = ButtonAt(root, "", 12, 595, 350, 54, () =>
+            var test = ButtonAt(root, "", 12, 595, 736, 54, () =>
             {
                 noteKey = null;
                 if (testing) StopTest();
                 else { testing = true; micRetry = 0; micFailed = false; }
             });
-            var calibrate = ButtonAt(root, "", 375, 595, 373, 54, () =>
-            {
-                bool cancel = mic.Calibration != null;
-                StopTest();
-                if (cancel) return;
-                noteKey = null; micFailed = false; micRetry = 0;
-                mic.Calibration = new Calibration();
-                testing = true;
-            });
             refresh.Add(() =>
             {
-                bool sampling = mic?.Calibration != null;
                 float db = testing && mic != null ? mic.Speech.Level : -80;
                 meter.rectTransform.sizeDelta = new Vector2(537 * Mathf.InverseLerp(-70, 0, db), 14);
                 meter.color = db > -3 ? Ember : db >= threshold ? Sage : Bone;
                 marker.rectTransform.anchoredPosition = new Vector2(12 + 537 * Mathf.InverseLerp(-70, 0, threshold), -552);
-                level.text = testing && !sampling && !micFailed ? Measure(Mathf.RoundToInt(db), "Db") : T("Limit") + "\n" + Measure(threshold, "Db");
+                level.text = testing && !micFailed ? Measure(Mathf.RoundToInt(db), "Db") : T("Limit") + "\n" + Measure(threshold, "Db");
                 test.text = testing ? T("Stop") : T("Test");
                 test.color = testing ? Ember : Gold;
-                calibrate.text = sampling ? T("Quiet") + " · " + Measure(mic.Calibration.Remaining * .01f, "Seconds", "0.0") : T("Calibrate");
             });
             return 661;
-        }
-
-        void CycleDevice(int direction)
-        {
-            StopTest();
-            devices = Microphone.devices;
-            int n = devices.Length + 1;
-            int current = Array.IndexOf(devices, device) + 1;
-            int i = current == 0 && !string.IsNullOrWhiteSpace(device) ? 0 : (current + direction + n) % n;
-            device = i == 0 ? "" : devices[i - 1];
-            micFailed = false; micRetry = 0;
-            noteKey = null;
-            BuildPage(scroll.verticalNormalizedPosition);
         }
 
         float previewStart;
@@ -572,7 +545,6 @@ namespace SaltyProximityVoiceChat
         {
             if (micFailed) return T("Error");
             if (testing) return T("Local");
-            if (noteKey == "Result") return language.Format("Result", Measure(calibratedThreshold, "Db"));
             if (noteKey != null) return T(noteKey);
             if (rules.Received && (tab == 1 || tab == 3))
                 return T("Server") + ": " + Measure(rules.Radius, "Meters") + "\n" + T("Call") + ": " + T(rules.AllowShout ? "On" : "Off");
@@ -583,7 +555,7 @@ namespace SaltyProximityVoiceChat
         {
             string incomingMuted = deaf ? "\n" + T("Deaf") : "";
             if (muted) return T("Muted") + incomingMuted;
-            if (micFailed) return T("Signal") + incomingMuted;
+            if (micFailed) return "Discord · " + T("Signal") + incomingMuted;
             if (shout.Active)
                 return T("Call") + " · " + Measure(Mathf.Max(0, Mathf.CeilToInt(shout.EndsAt - now)), "Seconds") + "\n" + T("World") + ": " + worldListeners;
             if (callKey)

@@ -9,23 +9,20 @@ namespace SaltyProximityVoiceChat
     {
         readonly OpusEncoder encoder = OpusEncoder.Create(24000, 1, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);
         readonly short[] pcm = new short[240];
-        AudioClip clip;
-        float[] input;
-        int cursor;
-        string device;
-        float lastProgress, nextLevelLog;
-        int lastPosition;
+        DiscordInput discord;
+        readonly float[] input = new float[240];
+        float nextLevelLog;
         internal readonly Speech Speech = new Speech();
         readonly MicLeveler leveler = new MicLeveler();
         internal bool AutoLevel;
         internal float Gain = 1, Threshold = -42;
         internal int Tail = 250;
         internal bool Gated;
-        internal Calibration Calibration;
         readonly Diagnostics log;
         long requested;
         bool first;
-        internal bool Active => clip != null;
+        internal bool Active => discord != null;
+        internal bool Offline => !discord.Connected && Diagnostics.Since(requested) > 500000;
 
         internal MicrophoneInput(Diagnostics diagnostics)
         {
@@ -34,39 +31,31 @@ namespace SaltyProximityVoiceChat
             encoder.Complexity = 5;
         }
 
-        internal void Start(string name)
+        internal void Start()
         {
-            device = string.IsNullOrWhiteSpace(name) ? null : name;
             requested = Diagnostics.Tick;
             first = true;
             encoder.ResetState();
-            log?.Log("mic_request", a: device == null ? 0 : 1);
-            clip = Microphone.Start(device, true, 1, 48000);
-            if (!clip) throw new InvalidOperationException("Microphone.Start failed");
-            input = new float[480 * clip.channels];
-            cursor = 0;
-            lastPosition = 0;
-            lastProgress = Time.realtimeSinceStartup;
+            var path = System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "bot", "bridge.key");
+            discord = new DiscordInput(System.IO.File.ReadAllBytes(path));
             leveler.Reset();
             Speech.Reset();
-            log?.Log("mic_start", 0, Diagnostics.Since(requested), clip.frequency, clip.channels, clip.samples);
+            log?.Log("mic_start", 0, Diagnostics.Since(requested), 24000, 1, 240);
         }
 
         internal void Stop()
         {
-            if (!clip) return;
+            if (!Active) return;
             log?.Log("mic_stop", 0, Diagnostics.Since(requested), first ? 1 : 0);
             Speech.Reset();
-            try { Microphone.End(device); }
-            finally { UnityEngine.Object.Destroy(clip); clip = null; }
+            discord.Dispose();
+            discord = null;
         }
 
         internal void ChangeRoute()
         {
             // Never send queued local speech or codec history to the whole world.
-            int position = Microphone.GetPosition(device);
-            if (position < 0) throw new InvalidOperationException("No microphone samples");
-            cursor = position;
+            discord.Reset();
             encoder.ResetState();
             leveler.Reset();
             Speech.Reset();
@@ -74,31 +63,14 @@ namespace SaltyProximityVoiceChat
 
         internal void Pump(byte[] packet, int offset, Action<int> send)
         {
-            int position = Microphone.GetPosition(device);
-            if (position != lastPosition) { lastProgress = Time.realtimeSinceStartup; lastPosition = position; }
-            if (position < 0 || Time.realtimeSinceStartup - lastProgress > 2)
-                throw new InvalidOperationException("No microphone samples");
-            int available = (position - cursor + clip.samples) % clip.samples;
-            if (available > 2880)
-            {
-                log?.Log("capture_skip", a: available - 2880);
-                available = 2880;
-                cursor = (position - available + clip.samples) % clip.samples;
-            }
-            while (available >= 480)
+            int budget = 32;
+            if (discord.Silent) Speech.Reset();
+            for (int i = 0; i < 12 && discord.Read(input, ref budget); i++)
             {
                 long read = Diagnostics.Tick;
                 if (first) { log?.Log("mic_first", a: Diagnostics.Since(requested)); first = false; }
-                if (!clip.GetData(input, cursor)) throw new InvalidOperationException("Microphone read failed");
-                cursor = (cursor + 480) % clip.samples;
-                available -= 480;
                 leveler.Process(input, pcm, Gain, AutoLevel);
                 float gateRms = Math.Min(1, leveler.InputRms * Gain);
-                if (Calibration != null)
-                {
-                    Calibration.Add(gateRms);
-                    continue;
-                }
                 if (!Speech.Evaluate(gateRms, Gated, Threshold, Tail))
                 {
                     log?.Log("gate_closed", a: (int)(gateRms * 32767));
@@ -106,7 +78,7 @@ namespace SaltyProximityVoiceChat
                 }
                 long encode = Diagnostics.Tick;
                 int size = encoder.Encode(pcm, 0, pcm.Length, packet, offset, packet.Length - offset) + offset;
-                log?.Log("capture", 0, Diagnostics.Us(encode - read), Diagnostics.Since(encode), available,
+                log?.Log("capture", 0, Diagnostics.Us(encode - read), Diagnostics.Since(encode), 0,
                     (int)leveler.OutputRms, leveler.Peak, leveler.Over);
                 if (log != null && Time.realtimeSinceStartup >= nextLevelLog)
                 {

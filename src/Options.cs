@@ -7,7 +7,6 @@ namespace SaltyProximityVoiceChat
     public sealed partial class Plugin
     {
         ConfigEntry<KeyCode> talkKey, menuKey, muteKey, deafKey, shoutKey;
-        ConfigEntry<string> selectedDevice;
         ConfigEntry<Mode> transmit;
         ConfigEntry<float> rangeSetting, fullSetting, volumeSetting, gainSetting, thresholdSetting;
         ConfigEntry<float> wallStrengthSetting, roomMixSetting;
@@ -20,10 +19,8 @@ namespace SaltyProximityVoiceChat
         bool muted, deaf, switched, testing, walls, reverb, showHud, markers, optionsOpen;
         bool openedMenu, micFailed, autoLevel;
         Speaker monitor;
-        string[] devices = Array.Empty<string>();
         ConfigEntry<KeyCode>[] keys;
         string noteKey;
-        float calibratedThreshold;
 
         void BindOptions()
         {
@@ -35,7 +32,6 @@ namespace SaltyProximityVoiceChat
             keys = new[] { talkKey, menuKey, muteKey, deafKey, shoutKey };
             for (int i = 0; i < keys.Length - 1; i++)
                 if (keys[i].Value == shoutKey.Value) shoutKey.Value = KeyCode.None;
-            selectedDevice = Config.Bind("Voice", "Microphone", "", "Blank uses the default input");
             transmit = Config.Bind("Voice", "Mode", Mode.Open, "Hold, Toggle, Voice, Open (automatically transmits to nearby listeners)");
             rangeSetting = Config.Bind("Voice", "Radius", 60f, "Metres, 3 to 60");
             fullSetting = Config.Bind("Voice", "FullVolumeMeters", 3f, "Distance before attenuation");
@@ -54,7 +50,6 @@ namespace SaltyProximityVoiceChat
             muteSetting = Config.Bind("Voice", "SelfMute", false, "Disable transmission");
             deafSetting = Config.Bind("Voice", "Deafen", false, "Silence incoming speech");
             key = talkKey.Value;
-            device = selectedDevice.Value;
             mode = transmit.Value;
             radius = Mathf.Clamp(rangeSetting.Value, 3, 60);
             fullRange = Mathf.Clamp(fullSetting.Value, 0, radius - 1);
@@ -77,7 +72,7 @@ namespace SaltyProximityVoiceChat
             try
             {
                 Config.SaveOnConfigSet = false;
-                selectedDevice.Value = device; transmit.Value = mode;
+                transmit.Value = mode;
                 rangeSetting.Value = radius; fullSetting.Value = fullRange;
                 volumeSetting.Value = volume; gainSetting.Value = gain;
                 autoLevelSetting.Value = autoLevel;
@@ -138,7 +133,6 @@ namespace SaltyProximityVoiceChat
         void StopTest()
         {
             if (testing) log?.Log("test_stop");
-            if (mic != null) mic.Calibration = null;
             if (testing) mic?.Stop();
             testing = false;
             monitor?.Destroy();
@@ -150,13 +144,13 @@ namespace SaltyProximityVoiceChat
             if (now < micRetry) return;
             try
             {
-                if (!held && !testing) { mic.Stop(); return; }
-                if (testing && !mic.Active) log?.Log(mic.Calibration != null ? "calibration_start" : "test_start");
+                if (!held && !testing) { mic.Stop(); micFailed = false; return; }
+                if (testing && !mic.Active) log?.Log("test_start");
                 mic.Gain = gain; mic.Threshold = threshold; mic.Tail = tail;
                 mic.AutoLevel = autoLevel;
                 bool call = shout.Active && !testing;
                 mic.Gated = !call && mode == Mode.Voice;
-                if (!mic.Active) mic.Start(device);
+                if (!mic.Active) mic.Start();
                 else if (micShouting != call) mic.ChangeRoute();
                 micShouting = call;
                 mic.Pump(outgoing, call ? Wire.ShoutSize : Wire.LocalSize, Broadcast);
@@ -166,15 +160,7 @@ namespace SaltyProximityVoiceChat
                     monitor.Preview(step == 0 ? -1 : step == 2 ? 1 : 0, step == 3 ? 1 : 0,
                         reverb ? Acoustics.Reflections(false, true, 1, 3, roomMix) : 0);
                 }
-                micFailed = false;
-                if (mic.Calibration?.Remaining == 0)
-                {
-                    threshold = mic.Calibration.Threshold();
-                    StopTest();
-                    calibratedThreshold = threshold;
-                    noteKey = "Result";
-                    BuildPage(scroll.verticalNormalizedPosition);
-                }
+                micFailed = mic.Offline;
             }
             catch (Exception ex)
             {

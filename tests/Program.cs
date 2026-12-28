@@ -6,6 +6,32 @@ using Concentus.Structs;
 using Concentus.Enums;
 using SaltyProximityVoiceChat;
 
+using (var bridge = new DiscordInput(new byte[32], 0))
+{
+    var stereo = OpusEncoder.Create(48000, 2, OpusApplication.OPUS_APPLICATION_VOIP);
+    short[] tone = Enumerable.Range(0, 1920).Select(n => (short)(8000 * Math.Sin((n / 2) * .06))).ToArray();
+    var bytes = new byte[1275];
+    int size = stereo.Encode(tone, 0, 960, bytes, 0, bytes.Length);
+    var fixture = Path.Combine(AppContext.BaseDirectory, "../../../bridge-fixture.mjs");
+    using var node = System.Diagnostics.Process.Start("node", $"\"{fixture}\" {bridge.Port} {Convert.ToBase64String(bytes, 0, size)}");
+    var frame = new float[240];
+    int count = 0;
+    var timer = System.Diagnostics.Stopwatch.StartNew();
+    do {
+        int budget = 32;
+        while (bridge.Read(frame, ref budget)) count++;
+        System.Threading.Thread.Sleep(1);
+    } while ((!node.HasExited || timer.ElapsedMilliseconds < 150) && timer.ElapsedMilliseconds < 3000);
+    if (!node.HasExited || node.ExitCode != 0 || count != 2 || !bridge.Connected || frame.Max() < .02f)
+        throw new Exception($"Discord bridge: got {count} frames");
+    using var next = System.Diagnostics.Process.Start("node", $"\"{fixture}\" {bridge.Port} {Convert.ToBase64String(bytes, 0, size)}");
+    next.WaitForExit();
+    int remaining = 32;
+    if (!bridge.Read(frame, ref remaining)) throw new Exception("Missing route test packet");
+    bridge.Reset();
+    if (bridge.Read(frame, ref remaining)) throw new Exception("Buffered Discord speech leaked after route change");
+    Console.WriteLine("OK: Node UDP -> Opus stereo 48 kHz -> two 10 ms mono frames; stale, duplicate and wrong key rejected");
+}
 var language = new VoiceLanguage();
 var resources = typeof(VoiceLanguage).Assembly.GetManifestResourceNames().Where(n => n.StartsWith("voice.")).ToArray();
 if (resources.Length != 36) throw new Exception("Missing languages");

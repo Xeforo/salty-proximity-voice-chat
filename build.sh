@@ -28,4 +28,4 @@ done
 dotnet "$csc" -nologo -nostdlib -target:library -optimize+ -deterministic -out:"$out/SaltyProximityVoiceChat.dll" \
   "${refs[@]}" -r:"$core/BepInEx.dll" -r:"$out/Concentus.dll" src/*.cs
 cp LICENSE LICENSE-Concentus.txt README.md "$out/"
-python3 package.py
+python3 discord-package.py

@@ -10,7 +10,7 @@ using UnityEngine;
 namespace SaltyProximityVoiceChat
 {
     // Keep the original GUID so BepInEx reuses existing client and server settings.
-    [BepInPlugin("salty.proximitychat", "SaltyProximityVoiceChat", Release.Version)]
+    [BepInPlugin("salty.proximitychat", "Salty Discord Voice", Release.Version)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
         const int Channel = 27413;
@@ -53,7 +53,6 @@ namespace SaltyProximityVoiceChat
         MicrophoneInput mic;
         IntPtr memory;
         KeyCode key;
-        string device;
         float radius, volume, scanAt, retryAt, errorAt;
         int buffer, seq, listeners, worldListeners;
         readonly ShoutWindow shout = new ShoutWindow();
@@ -149,8 +148,7 @@ namespace SaltyProximityVoiceChat
                     mic = new MicrophoneInput(log);
                     previousGc = GC.CollectionCount(0);
                     SetState("active");
-                    log?.Log("devices", a: Microphone.devices.Length);
-                    Logger.LogInfo("Steam voice ready. Inputs: " + string.Join(", ", Microphone.devices));
+                    Logger.LogInfo("Steam voice ready. Input: Discord only");
                 }
                 stage = "scan";
                 HandleKeys();

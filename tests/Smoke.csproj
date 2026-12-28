@@ -6,6 +6,7 @@
   <ItemGroup>
     <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityVoiceChat/Concentus.dll" />
     <Compile Include="../src/Playback.cs" />
+    <Compile Include="../src/DiscordInput.cs" />
     <Compile Include="../src/VoiceLanguage.cs" />
     <EmbeddedResource Include="../locales/*.tsv" LogicalName="voice.%(Filename)" />
     <Compile Include="../src/ServerRules.cs" />
