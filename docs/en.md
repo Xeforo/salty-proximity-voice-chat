@@ -33,7 +33,7 @@ Open the panel in a world with **F8** or choose **Voice chat** in the pause menu
 
 Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gain if background noise is too loud.
 
-**F8 → Microphone → Noise suppression** · Reduces steady microphone noise, such as a fan. Default: 60%. Set to 0% to turn it off.
+**F8 → Microphone → Noise suppression** · Reduces steady background noise, especially during pauses, and softens some keyboard clicks. Default: 60%. Set to 0% to turn it off.
 
 **F8 → Text size** · − / + · 90–120%
 

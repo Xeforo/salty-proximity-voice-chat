@@ -7,6 +7,49 @@ static class NoiseTests
 {
     static double Db(double power) => 10 * Math.Log10(power);
 
+    static void CheckTransientAndVowel()
+    {
+        // Feed the same 1 s room tone before a key strike, a sustained
+        // vowel-like sound and a new single-frequency background noise.
+        var filter = new NoiseSuppressor();
+        var block = new float[240];
+        foreach (string kind in new[] { "key", "vowel", "hum" })
+        {
+            filter.Reset();
+            var random = new Random(421);
+            double input = 0, output = 0, phase = 0;
+            for (int frame = 0; frame < 300; frame++)
+            {
+                for (int i = 0; i < block.Length; i++)
+                {
+                    int n = (frame - 100) * block.Length + i;
+                    double t = n / 24000.0;
+                    double value = .002 * (random.NextDouble() - .5);
+                    if (n >= 0)
+                    {
+                        if (kind == "key" && n >= 73 && n < 1200)
+                            value += .1 * (random.NextDouble() - .5) * Math.Exp(-(n - 73) / 130.0);
+                        if (kind == "hum") value += .012 * Math.Sin(2 * Math.PI * 200 * t);
+                        if (kind == "vowel")
+                        {
+                            phase += 2 * Math.PI * (170 + 5 * Math.Sin(8 * Math.PI * t)) / 24000;
+                            value += .012 * Math.Sin(phase) + .005 * Math.Sin(3 * phase) + .003 * Math.Sin(5 * phase);
+                        }
+                    }
+                    block[i] = (float)value;
+                }
+                bool measure = kind == "key" ? frame >= 100 && frame < 106 : frame >= 230 && frame < 280;
+                if (measure) foreach (float sample in block) input += sample * sample;
+                filter.Process(block, 60);
+                if (measure) foreach (float sample in block) output += sample * sample;
+            }
+            double delta = Db(output / input);
+            Console.WriteLine($"  Filter 60%: {kind} {delta:F1} dB");
+            if (!(kind == "vowel" ? delta > -2 && delta < 1 : delta < -10))
+                throw new Exception($"Unexpected {kind} level after suppression");
+        }
+    }
+
     public static void Run()
     {
         var filter = new NoiseSuppressor();
@@ -87,6 +130,7 @@ static class NoiseTests
                 throw new Exception("Noise reduction or speech preservation");
         }
 
+        CheckTransientAndVowel();
         var leveler = new MicLeveler();
         var calibration = new Calibration();
         var gate = new Speech();

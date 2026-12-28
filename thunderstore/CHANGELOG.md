@@ -1,3 +1,9 @@
+## 0.9.1
+
+- Reduced background noise in pauses and softened short bursts such as keyboard clicks. Improved preservation of quiet speech and sustained vowels. The default stays at 60%, with 5 ms of filter delay and full bypass at 0%.
+- Updated voice chat controls to use Valheim's main menu font where supported.
+- Existing settings and voice packets remain compatible with 0.9.0.
+
 ## 0.9.0
 
 - Added adjustable microphone noise suppression for steady background noise. Default: 60%. Set it to 0% for the original signal path. The filter adds 5 ms when active.
