@@ -180,7 +180,7 @@ namespace SaltyProximityVoiceChat
                     StopTest();
                     calibratedThreshold = threshold;
                     noteKey = "Result";
-                    BuildPage(scroll.verticalNormalizedPosition);
+                    BuildPage();
                 }
             }
             catch (Exception ex)

@@ -20,7 +20,7 @@ Pri inovácii najskôr odstráňte starý doplnok. Ponechajte si konfiguračný 
 - **V** — Hovorte
 - **B** — Volanie do celého sveta · Pri volaní držte kláves až 10 sekúnd.
 
-Vo svete hry stlačte F8. Posúvaním obsahu karty zobrazíte všetky nastavenia. V časti „Ovládanie → Klávesy“ kliknite na aktuálnu klávesu a stlačte novú. Vyberte „Uložiť a zavrieť“.
+Vo svete hry stlačte F8. V časti „Ovládanie → Klávesy“ kliknite na aktuálnu klávesu a stlačte novú. Vyberte „Uložiť a zavrieť“.
 
 ## Režimy mikrofónu
 

@@ -20,7 +20,7 @@ Atnaujindami pirmiausia pašalinkite seną papildinį. Išsaugokite konfigūraci
 - **V** — Kalbėtis
 - **B** — Šauksmas visam pasauliui · Šaukdami laikykite klavišą iki 10 sekundžių.
 
-Žaidimo pasaulyje paspauskite F8. Norėdami matyti visas nuostatas, slinkite kortelės turinį. Skiltyje „Valdymas → Klavišų priskyrimas“ spustelėkite esamą priskyrimą, tada paspauskite naują klavišą. Pasirinkite „Išsaugokite ir uždarykite“.
+Žaidimo pasaulyje paspauskite F8. Skiltyje „Valdymas → Klavišų priskyrimas“ spustelėkite esamą priskyrimą, tada paspauskite naują klavišą. Pasirinkite „Išsaugokite ir uždarykite“.
 
 ## Mikrofono režimai
 

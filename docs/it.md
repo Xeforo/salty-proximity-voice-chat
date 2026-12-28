@@ -20,7 +20,7 @@ Durante l'aggiornamento, rimuovi prima il vecchio plugin. Conserva il tuo file d
 - **V** — Parla
 - **B** — Richiamo a tutto il mondo · Tieni premuto per un massimo di 10 secondi.
 
-Premi F8 nel mondo di gioco. Scorri la scheda per vedere tutte le impostazioni. In «Controlli → Assegnazione tasti», fai clic sul tasto assegnato e premi quello nuovo. Seleziona «Salva e chiudi».
+Premi F8 nel mondo di gioco. In «Controlli → Assegnazione tasti», fai clic sul tasto assegnato e premi quello nuovo. Seleziona «Salva e chiudi».
 
 ## Modalità del microfono
 

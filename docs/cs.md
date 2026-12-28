@@ -20,7 +20,7 @@ Při upgradu nejprve odstraňte starý plugin. Ponechte si konfigurační soubor
 - **V** — Mluvit / přepnout
 - **B** — Volání do celého světa · Pro volání držte klávesu až 10 sekund.
 
-Ve světě stiskněte F8. Další nastavení najdete posunutím obsahu karty. V části „Ovládání → Klávesy“ klikněte na aktuální přiřazení a stiskněte novou klávesu. Zvolte „Uložit a zavřít“.
+Ve světě stiskněte F8. V části „Ovládání → Klávesy“ klikněte na aktuální přiřazení a stiskněte novou klávesu. Zvolte „Uložit a zavřít“.
 
 ## Režimy mikrofonu
 

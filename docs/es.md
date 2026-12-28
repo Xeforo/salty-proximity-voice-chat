@@ -20,7 +20,7 @@ Al actualizar, elimine primero el complemento anterior. Mantenga su archivo de c
 - **V** — Hablar / alternar
 - **B** — Llamamiento a todo el mundo · Mantenga pulsada la tecla hasta 10 segundos.
 
-Pulse F8 en el mundo. Desplácese por la pestaña para ver todos los ajustes. En «Controles → Asignación de teclas», haga clic en la asignación actual y pulse la nueva tecla. Seleccione «Guardar y cerrar».
+Pulse F8 en el mundo. En «Controles → Asignación de teclas», haga clic en la asignación actual y pulse la nueva tecla. Seleccione «Guardar y cerrar».
 
 ## Modos de micrófono
 

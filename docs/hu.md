@@ -20,7 +20,7 @@ Frissítéskor először távolítsa el a régi bővítményt. Tartsa meg konfig
 - **V** — Beszélj
 - **B** — Világhívás · A híváshoz tartsd lenyomva legfeljebb 10 másodpercig.
 
-A játékvilágban nyomja meg az F8 billentyűt. Görgessen a lapon a további beállításokhoz. A „Irányítás → Billentyűkiosztás” alatt kattintson a jelenlegi hozzárendelésre, majd nyomja meg az új billentyűt. Válassza a „Mentés és bezárás” gombot.
+A játékvilágban nyomja meg az F8 billentyűt. A „Irányítás → Billentyűkiosztás” alatt kattintson a jelenlegi hozzárendelésre, majd nyomja meg az új billentyűt. Válassza a „Mentés és bezárás” gombot.
 
 ## Mikrofon módok
 

@@ -20,7 +20,7 @@ Ao atualizar, remova primeiro o plugin antigo. Mantenha seu arquivo de configura
 - **V** — Conversar
 - **B** — Chamado mundial · Segure a tecla por até 10 segundos.
 
-Pressione F8 no mundo. Role o conteúdo da aba para ver todas as configurações. Em “Controles → Atalhos”, clique na tecla atual e pressione a nova. Selecione “Salvar e fechar”.
+Pressione F8 no mundo. Em “Controles → Atalhos”, clique na tecla atual e pressione a nova. Selecione “Salvar e fechar”.
 
 ## Modos de microfone
 

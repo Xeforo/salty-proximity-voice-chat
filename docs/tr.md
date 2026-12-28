@@ -20,7 +20,7 @@ Yükseltme yaparken öncelikle eski eklentiyi kaldırın. Yapılandırma dosyan�
 - **V** — Konuşma
 - **B** — Dünya çağrısı · Çağrı için tuşu en fazla 10 saniye basılı tutun.
 
-Oyun dünyasında F8’e basın. Tüm ayarları görmek için sekmeyi kaydırın. “Kontroller → Tuş atamaları” bölümünde mevcut tuşa tıklayın ve yeni tuşa basın. “Kaydet ve kapat” seçeneğini seçin.
+Oyun dünyasında F8’e basın. “Kontroller → Tuş atamaları” bölümünde mevcut tuşa tıklayın ve yeni tuşa basın. “Kaydet ve kapat” seçeneğini seçin.
 
 ## Mikrofon modları
 

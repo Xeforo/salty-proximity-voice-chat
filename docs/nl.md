@@ -20,7 +20,7 @@ Verwijder bij het upgraden eerst de oude plug-in. Bewaar uw configuratiebestand:
 - **V** — Praat
 - **B** — Oproep aan de hele wereld · Houd de toets maximaal 10 seconden ingedrukt.
 
-Druk in de spelwereld op F8. Scrol in het tabblad om alle instellingen te zien. Klik bij ‘Bediening → Toetstoewijzing’ op de huidige toets en druk op de nieuwe. Kies ‘Opslaan en sluiten’.
+Druk in de spelwereld op F8. Klik bij ‘Bediening → Toetstoewijzing’ op de huidige toets en druk op de nieuwe. Kies ‘Opslaan en sluiten’.
 
 ## Microfoonmodi
 

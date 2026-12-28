@@ -20,7 +20,7 @@ Lors de la mise à niveau, supprimez d'abord l'ancien plugin. Conservez votre fi
 - **V** — Parler
 - **B** — Appel à tout le monde · Maintenez la touche jusqu’à 10 secondes.
 
-En jeu, ouvrez le panneau avec F8. Faites défiler les onglets pour voir tous les réglages. Dans « Contrôles → Raccourcis », cliquez sur la touche actuelle, puis appuyez sur la nouvelle. Choisissez « Enregistrer et fermer ».
+En jeu, ouvrez le panneau avec F8. Dans « Contrôles → Raccourcis », cliquez sur la touche actuelle, puis appuyez sur la nouvelle. Choisissez « Enregistrer et fermer ».
 
 ## Modes du microphone
 

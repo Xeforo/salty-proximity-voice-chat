@@ -20,7 +20,7 @@ När du uppgraderar, ta bort det gamla plugin-programmet först. Behåll din kon
 - **V** — Prata
 - **B** — Världsrop · Håll ned tangenten i upp till 10 sekunder.
 
-Tryck på F8 i spelvärlden. Bläddra i fliken för att se alla inställningar. Under ”Kontroller → Tangentbindningar” klickar du på den nuvarande tangenten och trycker på den nya. Välj ”Spara och stäng”.
+Tryck på F8 i spelvärlden. Under ”Kontroller → Tangentbindningar” klickar du på den nuvarande tangenten och trycker på den nya. Välj ”Spara och stäng”.
 
 ## Mikrofonlägen
 

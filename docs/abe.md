@@ -22,7 +22,7 @@ Azwatôzik · .cfg — When upgrading, remove the old plugin first. Keep your co
 - **V** — Klozi — Talk or toggle
 - **B** — Saskwawôgan · Kagalna 10 s — Hold to call for up to 10 seconds
 
-Alimôjahazik → Patnes → Pildowi patnes → Dagwagwto — Press F8 in a world and scroll within a tab to see all its controls. In the key bindings section, click the current binding and press the new key. Save and close with the bottom-right button.
+Alimôjahazik → Patnes → Pildowi patnes → Dagwagwto — Press F8 in a world. In the key bindings section, click the current binding and press the new key. Save and close with the bottom-right button.
 
 ## Mic · Klozimek — Microphone modes
 

@@ -20,7 +20,7 @@ Prilikom nadogradnje najprije uklonite stari dodatak. Zadržite konfiguracijsku 
 - **V** — Govor / prebacivanje
 - **B** — Poziv cijelom svijetu · Držite tipku za poziv do 10 sekundi.
 
-U svijetu pritisnite F8. Pomičite sadržaj kartice za prikaz svih postavki. U odjeljku „Kontrole → Tipke” kliknite trenutačnu tipku te pritisnite novu. Odaberite „Spremi i zatvori”.
+U svijetu pritisnite F8. U odjeljku „Kontrole → Tipke” kliknite trenutačnu tipku te pritisnite novu. Odaberite „Spremi i zatvori”.
 
 ## Načini rada mikrofona
 

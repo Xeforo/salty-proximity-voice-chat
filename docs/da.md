@@ -20,7 +20,7 @@ Når du opgraderer, skal du først fjerne det gamle plugin. Behold din konfigura
 - **V** — Snak
 - **B** — Kald til hele verden · Hold nede for at kalde i op til 10 sekunder.
 
-Tryk på F8 i verdenen. Rul i fanen for at se alle indstillinger. Under „Styringer → Tastebindinger“ skal du klikke på den nuværende tast og trykke på den nye. Vælg „Gem og luk“.
+Tryk på F8 i verdenen. Under „Styringer → Tastebindinger“ skal du klikke på den nuværende tast og trykke på den nye. Vælg „Gem og luk“.
 
 ## Mikrofontilstande
 

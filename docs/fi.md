@@ -20,7 +20,7 @@ Kun päivität, poista ensin vanha laajennus. Säilytä määritystiedostosi: `B
 - **V** — Puhu
 - **B** — Kutsu koko maailmaan · Pidä näppäintä painettuna enintään 10 sekuntia.
 
-Avaa asetukset maailmassa F8-näppäimellä. Vieritä välilehteä nähdäksesi kaikki asetukset. Napsauta kohdassa ”Näppäinasetukset → Näppäimet” nykyistä näppäintä ja paina uutta. Valitse ”Tallenna ja sulje”.
+Avaa asetukset maailmassa F8-näppäimellä. Napsauta kohdassa ”Näppäinasetukset → Näppäimet” nykyistä näppäintä ja paina uutta. Valitse ”Tallenna ja sulje”.
 
 ## Mikrofonitilat
 

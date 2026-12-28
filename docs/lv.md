@@ -20,7 +20,7 @@ Veicot jaunināšanu, vispirms noņemiet veco spraudni. Saglabājiet savu konfig
 - **V** — Runāt / pārslēgt
 - **B** — Sauciens visai pasaulei · Turiet nospiestu līdz 10 sekundēm.
 
-Spēles pasaulē nospiediet F8. Ritiniet cilnes saturu, lai redzētu visus iestatījumus. Sadaļā „Vadība → Taustiņu piesaiste” noklikšķiniet uz pašreizējā taustiņa un nospiediet jauno. Izvēlieties „Saglabājiet un aizveriet”.
+Spēles pasaulē nospiediet F8. Sadaļā „Vadība → Taustiņu piesaiste” noklikšķiniet uz pašreizējā taustiņa un nospiediet jauno. Izvēlieties „Saglabājiet un aizveriet”.
 
 ## Mikrofona režīmi
 

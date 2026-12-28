@@ -20,7 +20,7 @@ Podczas aktualizacji najpierw usuń starą wtyczkę. Zachowaj plik konfiguracyjn
 - **V** — Rozmawiaj
 - **B** — Zew na cały świat · Przytrzymaj klawisz do 10 sekund.
 
-Naciśnij F8 w świecie gry. Przewiń zawartość karty, aby zobaczyć wszystkie ustawienia. W sekcji „Sterowanie → Przypisanie klawiszy” kliknij aktualny klawisz i naciśnij nowy. Wybierz „Zapisz i zamknij”.
+Naciśnij F8 w świecie gry. W sekcji „Sterowanie → Przypisanie klawiszy” kliknij aktualny klawisz i naciśnij nowy. Wybierz „Zapisz i zamknij”.
 
 ## Tryby mikrofonu
 

@@ -20,7 +20,7 @@ Când faceți upgrade, eliminați mai întâi vechiul plugin. Păstrați fișier
 - **V** — Vorbește
 - **B** — Chemare în toată lumea · Ține apăsată tasta până la 10 secunde.
 
-Apăsați F8 în lumea jocului. Derulați fila pentru a vedea toate setările. În „Setări control → Taste”, faceți clic pe tasta actuală și apăsați pe cea nouă. Alegeți „Salvați și închideți”.
+Apăsați F8 în lumea jocului. În „Setări control → Taste”, faceți clic pe tasta actuală și apăsați pe cea nouă. Alegeți „Salvați și închideți”.
 
 ## Moduri de microfon
 

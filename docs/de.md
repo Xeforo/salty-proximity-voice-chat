@@ -20,7 +20,7 @@ Entfernen Sie beim Upgrade zuerst das alte Plugin. Behalten Sie Ihre Konfigurati
 - **V** — Reden
 - **B** — Weltruf · Für einen Weltruf bis zu 10 Sekunden gedrückt halten.
 
-Drücken Sie F8 in der Spielwelt. Scrollen Sie innerhalb des Reiters, um alle Einstellungen zu sehen. Klicken Sie unter „Steuerung → Tastenbelegung“ auf die aktuelle Belegung und drücken Sie die neue Taste. Wählen Sie „Speichern und schließen“.
+Drücken Sie F8 in der Spielwelt. Klicken Sie unter „Steuerung → Tastenbelegung“ auf die aktuelle Belegung und drücken Sie die neue Taste. Wählen Sie „Speichern und schließen“.
 
 ## Mikrofonmodi
 

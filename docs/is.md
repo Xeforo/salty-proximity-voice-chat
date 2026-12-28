@@ -20,7 +20,7 @@ Lokaðu leiknum. Settu upp BepInExPack Valheim og viðbótina í r2modman. Flytt
 - **V** — Talaðu
 - **B** — Heimskall · Haltu takkanum inni í allt að 10 sekúndur.
 
-Ýttu á F8 í leikheiminum. Flettu innan flipans til að sjá allar stillingar. Undir „Stýringar → Lyklastillingar“ skaltu smella á núverandi takka og ýta á þann nýja. Veldu „Vista og loka“.
+Ýttu á F8 í leikheiminum. Undir „Stýringar → Lyklastillingar“ skaltu smella á núverandi takka og ýta á þann nýja. Veldu „Vista og loka“.
 
 ## Hljóðnemastillingar
 

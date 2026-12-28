@@ -2,6 +2,6 @@ namespace SaltyProximityVoiceChat
 {
     internal static class Release
     {
-        internal const string Version = "0.9.1";
+        internal const string Version = "0.9.2";
     }
 }

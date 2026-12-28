@@ -20,7 +20,7 @@ Når du oppgraderer, fjern den gamle plugin-modulen først. Behold konfigurasjon
 - **V** — Snakk
 - **B** — Verdensanrop · Hold nede i opptil 10 sekunder.
 
-Trykk F8 i spillverdenen. Bla i fanen for å se alle innstillingene. Under «Styringer → Tastebindinger» klikker du på gjeldende tast og trykker på den nye. Velg «Lagre og lukk».
+Trykk F8 i spillverdenen. Under «Styringer → Tastebindinger» klikker du på gjeldende tast og trykker på den nye. Velg «Lagre og lukk».
 
 ## Mikrofonmoduser
 

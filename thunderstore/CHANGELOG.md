@@ -1,3 +1,9 @@
+## 0.9.2
+
+- Matched the F8 panel to Valheim's settings window, including its dimensions, UI scaling, wood finish, type, tabs, sliders and checkboxes.
+- All four tabs fit without scrolling. Text size controls and listener counts remain available.
+- Updated all 36 guides. Existing settings and voice packets remain compatible with 0.9.1.
+
 ## 0.9.1
 
 - Reduced background noise in pauses and softened short bursts such as keyboard clicks. Improved preservation of quiet speech and sustained vowels. The default stays at 60%, with 5 ms of filter delay and full bypass at 0%.

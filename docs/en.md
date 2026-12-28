@@ -20,7 +20,7 @@ Keep `BepInEx/config/salty.proximitychat.cfg` when upgrading. Keep only one copy
 - **V** — Talk / toggle
 - **B** — World call · Hold to call for up to 10 seconds.
 
-Open the panel in a world with **F8** or choose **Voice chat** in the pause menu. Scroll through a tab to reach all its settings. In **Controls → Key bindings**, click the current binding and press the new key or mouse button. Click **Save and close** to return to the game. Closing the panel with **F8** or **Esc** also saves changes.
+Open the panel in a world with **F8** or choose **Voice chat** in the pause menu. In **Controls → Key bindings**, click the current binding and press the new key or mouse button. Click **Save and close** to return to the game. Closing the panel with **F8** or **Esc** also saves changes.
 
 ## Microphone modes
 
