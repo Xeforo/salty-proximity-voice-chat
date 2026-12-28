@@ -1,0 +1,92 @@
+Mic	Microphone
+Sound	Audio
+Players	Players
+Controls	Controls
+Hold	Push to talk
+Toggle	Press to toggle
+Voice	Voice activation
+Open	Open mic
+HoldHint	Hold the key while speaking.
+ToggleHint	Press once to talk and again to stop.
+VoiceHint	With listeners in range, sending starts when the input reaches the threshold.
+OpenHint	All microphone audio, including background noise, is sent while listeners are in range.
+On	Enabled
+Off	Disabled
+Title	Voice chat
+Done	Save and close
+Source	Input device
+Default	Default microphone
+Gain	Microphone gain
+Level	Automatic mic levelling
+Threshold	Activation threshold
+Tail	Voice activation hold time
+Limit	Threshold
+Stop	Stop test
+Test	Test microphone
+Quiet	Stay quiet
+Calibrate	Calibrate threshold
+Left	Left
+Front	In front
+Right	Right
+Back	Behind
+Volume	Incoming volume
+Near	Full volume up to
+Range	Voice range
+Buffer	Audio buffer
+Walls	Muffling by walls
+Reflections	Sound reflections
+Stereo	Stereo test
+Speak	Keep speaking
+Room	Indoor echoes
+Headphones	Wear stereo headphones. The sound changes direction every 2 seconds.
+Unmute	Unmute
+Mute	Mute
+Far	Distance unknown
+Disconnected	No voice connection
+Call	World call
+Outside	Out of range
+Speaking	Speaking
+Connected	Connected
+Empty	No other Steam players found in this world.
+Saved	Volume and mute settings are saved per player.
+Talk	Talk / toggle
+Settings	Voice settings
+MuteMic	Mute microphone
+MuteAll	Mute incoming voices
+Broadcast	Hold to call for up to 10 seconds.
+Press	Press a key…
+Hud	Voice chat indicator
+Markers	Markers above speakers
+EnableMic	Enable microphone
+EnableAll	Enable incoming voices
+Nearby	Nearby
+World	In this world
+Error	Microphone error. Check the input device.
+Local	Local test. No audio is sent to other players.
+Server	Server range limit
+Privacy	One call per minute. Sends approximate coordinates even if you are hidden on the map.
+Voices	Voices
+Muted	Microphone muted
+Signal	Microphone unavailable
+Blocked	Calls disabled by server
+Wait	Next call in {0}
+Nobody	No listeners in this world
+Again	Release and press again to call
+Alone	No listeners nearby
+Sending	Transmitting
+Waiting	Waiting for input
+Deaf	Incoming voices muted
+Conflict	This key is assigned to another voice chat action.
+Result	Calibrated threshold: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Input
+Transmission	Transmission
+Tests	Tests
+Playback	Playback
+Acoustics	Acoustics
+Advanced	Advanced
+Bindings	Key bindings
+Display	Display

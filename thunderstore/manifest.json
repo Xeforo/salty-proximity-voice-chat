@@ -1,0 +1,7 @@
+{
+  "name": "SaltyProximityVoiceChat",
+  "version_number": "0.8.1",
+  "website_url": "https://github.com/Xeforo/salty-proximity-voice-chat",
+  "description": "Steam proximity voice chat with stereo positioning, walls, room reflections, world-wide calls and optional dedicated server rules. UI follows Valheim language. Open mic by default; F9 to mute.",
+  "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
+}

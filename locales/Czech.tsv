@@ -1,0 +1,92 @@
+Mic	Mikrofon
+Sound	Zvuk
+Players	Hráči
+Controls	Ovládání
+Hold	Podržet
+Toggle	Přepnout
+Voice	Hlasová aktivace
+Open	Vždy zapnuto
+HoldHint	Při mluvení podržte klávesu.
+ToggleHint	Stiskněte jednou pro hovor a znovu pro zastavení.
+VoiceHint	Vysílání začne při dosažení prahu, pokud jsou poblíž posluchači.
+OpenHint	Veškerý zvuk se odesílá, když jsou posluchači poblíž.
+On	Povoleno
+Off	Zakázáno
+Title	Hlasový chat
+Done	Uložit a zavřít
+Source	Vstupní zařízení
+Default	Výchozí mikrofon
+Gain	Zisk mikrofonu
+Level	Automatické vyrovnání hlasitosti
+Threshold	Hlasový práh
+Tail	Doběh po domluvení
+Limit	Práh
+Stop	Zastavit test
+Test	Vyzkoušet mikrofon
+Quiet	Zůstaňte zticha
+Calibrate	Kalibrovat práh
+Left	Vlevo
+Front	Vpředu
+Right	Vpravo
+Back	Vzadu
+Volume	Hlasy ostatních hráčů
+Near	Plná hlasitost až
+Range	Dosah hlasu
+Buffer	Audio buffer
+Walls	Tlumení stěnami
+Reflections	Odrazy zvuku
+Stereo	Stereo test s mikrofonem
+Speak	Mluvte dál
+Room	Vnitřní ozvěny
+Headphones	Používejte sluchátka. Váš hlas mění směr každé 2 sekundy.
+Unmute	Zapnout zvuk
+Mute	Ztlumit
+Far	Neznámá vzdálenost
+Disconnected	Bez hlasového spojení
+Call	Volání do celého světa
+Outside	Mimo dosah
+Speaking	Mluví
+Connected	Připojeno
+Empty	V tomto světě zatím nejsou žádní další hráči Steam.
+Saved	Hlasitost a ztlumení se ukládají pro každého hráče.
+Talk	Mluvit / přepnout
+Settings	Nastavení hlasu
+MuteMic	Ztlumit mikrofon
+MuteAll	Ztlumit ostatní hráče
+Broadcast	Pro volání držte klávesu až 10 sekund.
+Press	Stiskněte klávesu…
+Hud	Indikátor hlasového chatu
+Markers	Ukažte značky nad hráči, kteří mluví
+EnableMic	Povolit mikrofon
+EnableAll	Zapnout zvuk ostatních hráčů
+Nearby	Nedaleko
+World	V tomto světě
+Error	Chyba mikrofonu. Zkontrolujte vstupní zařízení.
+Local	Místní test. Přenos zablokován.
+Server	Limit serveru
+Privacy	Jedno volání za minutu. Přibližné souřadnice se odešlou, i když je poloha na mapě skrytá.
+Voices	Hlasy
+Muted	Mikrofon ztlumen
+Signal	Žádný signál mikrofonu
+Blocked	Serverem zakázána volání
+Wait	Do dalšího volání: {0}
+Nobody	Žádní posluchači na tomto světě
+Again	Uvolněte klávesu a stiskněte ji znovu
+Alone	V okolí nejsou žádní posluchači
+Sending	Vysíláte
+Waiting	Čekání na hlasový vstup
+Deaf	Příchozí hlasy ztlumeny
+Conflict	Tato klávesová zkratka se již používá pro hlasový chat.
+Result	Prahová hodnota založená na hluku v místnosti: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Vstup
+Transmission	Vysílání
+Tests	Zkoušky
+Playback	Přehrávání
+Acoustics	Akustika
+Advanced	Pokročilé
+Bindings	Klávesy
+Display	Zobrazení

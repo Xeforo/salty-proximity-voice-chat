@@ -1,0 +1,92 @@
+Mic	Micrófono
+Sound	Sonido
+Players	Jugadores
+Controls	Controles
+Hold	Mantener pulsado
+Toggle	Alternar
+Voice	Activación por voz
+Open	Siempre encendido
+HoldHint	Mantenga presionada la tecla mientras habla.
+ToggleHint	Presione una vez para hablar y nuevamente para detenerse.
+VoiceHint	Si hay oyentes al alcance, la transmisión empieza cuando el sonido alcanza el umbral.
+OpenHint	Todo el audio se envía mientras los oyentes están cerca.
+On	Activado
+Off	Desactivado
+Title	Chat de voz
+Done	Guardar y cerrar
+Source	Dispositivo de entrada
+Default	Micrófono predeterminado
+Gain	Ganancia de micrófono
+Level	Nivel automático del micrófono
+Threshold	Umbral de voz
+Tail	Emisión tras hablar
+Limit	Umbral
+Stop	Detener la prueba
+Test	Probar micrófono
+Quiet	Guarde silencio
+Calibrate	Calibrar umbral
+Left	Izquierda
+Front	Delante
+Right	Derecha
+Back	Detrás
+Volume	Las voces de otros jugadores
+Near	Volumen completo hasta
+Range	Alcance de voz
+Buffer	Búfer de audio
+Walls	Atenuación por paredes
+Reflections	Reflexiones del sonido
+Stereo	Prueba estéreo con micrófono
+Speak	Siga hablando
+Room	Ecos interiores
+Headphones	Use auriculares estéreo. La dirección del sonido cambia cada 2 segundos.
+Unmute	Dejar de silenciar
+Mute	Silenciar
+Far	Distancia desconocida
+Disconnected	Sin conexión de voz
+Call	Llamamiento a todo el mundo
+Outside	Fuera de rango
+Speaking	Hablando
+Connected	Conectado
+Empty	Todavía no hay otros jugadores de Steam en este mundo.
+Saved	El volumen y el silencio se guardan por jugador.
+Talk	Hablar / alternar
+Settings	Configuraciones de voz
+MuteMic	Silenciar micrófono
+MuteAll	Silenciar a otros jugadores
+Broadcast	Mantenga pulsada la tecla hasta 10 segundos.
+Press	Presione una tecla…
+Hud	Indicador del chat de voz
+Markers	Mostrar marcadores encima de los jugadores que están hablando.
+EnableMic	Habilitar micrófono
+EnableAll	Volver a oír a los jugadores
+Nearby	Cerca
+World	En este mundo
+Error	Error de micrófono. Verifique el dispositivo de entrada.
+Local	Prueba local. Transmisión bloqueada.
+Server	Límite del servidor
+Privacy	Un llamamiento por minuto. Envía coordenadas aproximadas aunque su posición esté oculta en el mapa.
+Voices	Voces
+Muted	Micrófono silenciado
+Signal	Sin señal de micrófono
+Blocked	Llamadas deshabilitadas por el servidor
+Wait	Próximo llamamiento en {0}
+Nobody	No hay oyentes en este mundo
+Again	Suelte y vuelva a pulsar la tecla para llamar
+Alone	No hay oyentes cerca
+Sending	Transmitiendo audio
+Waiting	Esperando entrada de voz
+Deaf	Voces entrantes silenciadas
+Conflict	Este método abreviado de teclado ya está en uso para el chat de voz.
+Result	Umbral basado en el ruido ambiental: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Entrada
+Transmission	Transmisión
+Tests	Pruebas
+Playback	Reproducción
+Acoustics	Acústica
+Advanced	Avanzado
+Bindings	Asignación de teclas
+Display	Indicadores

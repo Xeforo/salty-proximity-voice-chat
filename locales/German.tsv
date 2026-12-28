@@ -1,0 +1,92 @@
+Mic	Mikrofon
+Sound	Audio
+Players	Spieler
+Controls	Steuerung
+Hold	Gedrückt halten
+Toggle	Umschalten
+Voice	Sprachaktivierung
+Open	Immer an
+HoldHint	Halten Sie beim Sprechen die Taste gedrückt.
+ToggleHint	Drücken Sie einmal, um zu sprechen, und erneut, um zu stoppen.
+VoiceHint	Sind Zuhörer in Reichweite, beginnt die Übertragung beim Erreichen der Schwelle.
+OpenHint	Alle Audiodaten werden gesendet, während Zuhörer in der Nähe sind.
+On	Aktiviert
+Off	Deaktiviert
+Title	Sprachchat
+Done	Speichern und schließen
+Source	Eingabegerät
+Default	Standardmikrofon
+Gain	Mikrofonverstärkung
+Level	Automatischer Mikrofonpegel
+Threshold	Sprachschwelle
+Tail	Nachlauf nach dem Sprechen
+Limit	Schwelle
+Stop	Test beenden
+Test	Mikrofon testen
+Quiet	Bitte leise bleiben
+Calibrate	Schwelle kalibrieren
+Left	Links
+Front	Vorne
+Right	Rechts
+Back	Hinten
+Volume	Stimmen anderer Spieler
+Near	Volle Lautstärke bis
+Range	Sprechreichweite
+Buffer	Audiopuffer
+Walls	Dämpfung durch Wände
+Reflections	Schallreflexionen
+Stereo	Stereotest mit Mikrofon
+Speak	Sprechen Sie weiter
+Room	Simulierte Raumreflexionen
+Headphones	Setzen Sie Stereokopfhörer auf. Der Ton wechselt alle 2 Sekunden die Richtung.
+Unmute	Ton an
+Mute	Stummschalten
+Far	Entfernung unbekannt
+Disconnected	Keine Sprachverbindung
+Call	Weltruf
+Outside	Außerhalb der Reichweite
+Speaking	Spricht
+Connected	Verbunden
+Empty	Es gibt noch keine anderen Steam-Spieler auf dieser Welt.
+Saved	Lautstärke und Stummschaltung werden je Spieler gespeichert.
+Talk	Reden
+Settings	Sprachchat-Optionen
+MuteMic	Mikrofon stumm schalten
+MuteAll	Andere Spieler stumm schalten
+Broadcast	Für einen Weltruf bis zu 10 Sekunden gedrückt halten.
+Press	Drücken Sie eine Taste…
+Hud	Sprachchat-Anzeige
+Markers	Zeigen Sie Markierungen über den sprechenden Spielern an
+EnableMic	Mikrofon aktivieren
+EnableAll	Stummschaltung anderer Spieler aufheben
+Nearby	In der Nähe
+World	In dieser Welt
+Error	Mikrofonfehler. Überprüfen Sie das Eingabegerät.
+Local	Lokaler Test. Übertragung blockiert.
+Server	Serverlimit
+Privacy	Ein Weltruf pro Minute. Sendet ungefähre Koordinaten auch bei verborgener Kartenposition.
+Voices	Stimmen
+Muted	Mikrofon stummgeschaltet
+Signal	Kein Mikrofonsignal
+Blocked	Anrufe vom Server deaktiviert
+Wait	Nächster Weltruf in {0}
+Nobody	Keine Zuhörer auf dieser Welt
+Again	Taste loslassen und für einen Weltruf erneut drücken
+Alone	Keine Zuhörer in der Nähe
+Sending	Übertragung läuft
+Waiting	Warten auf Spracheingabe
+Deaf	Eingehende Stimmen stummgeschaltet
+Conflict	Diese Tastenkombination wird bereits für Voice-Chat verwendet.
+Result	Schwellenwert basierend auf Raumgeräuschen: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Eingabe
+Transmission	Übertragung
+Tests	Tests
+Playback	Wiedergabe
+Acoustics	Akustik
+Advanced	Erweitert
+Bindings	Tastenbelegung
+Display	Anzeige

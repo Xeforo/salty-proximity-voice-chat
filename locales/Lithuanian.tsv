@@ -1,0 +1,92 @@
+Mic	Mikrofonas
+Sound	Garsas
+Players	Žaidėjai
+Controls	Valdymas
+Hold	Laikyti nuspaudus
+Toggle	Perjungti
+Voice	Balso aktyvinimas
+Open	Visada įjungta
+HoldHint	Kalbėdami laikykite klavišą.
+ToggleHint	Paspauskite vieną kartą norėdami kalbėti ir dar kartą, kad sustabdytumėte.
+VoiceHint	Jei netoliese yra klausytojų, garsas pradedamas siųsti pasiekus slenkstį.
+OpenHint	Visas garsas siunčiamas, kol klausytojai yra netoliese.
+On	Įjungta
+Off	Išjungta
+Title	Balso pokalbis
+Done	Išsaugokite ir uždarykite
+Source	Įvesties įrenginys
+Default	Numatytasis mikrofonas
+Gain	Mikrofono stiprinimas
+Level	Automatinis mikrofono lygis
+Threshold	Balso slenkstis
+Tail	Perdavimas baigus kalbėti
+Limit	Slenkstis
+Stop	Sustabdykite testą
+Test	Išbandyti mikrofoną
+Quiet	Pabūkite tyliai
+Calibrate	Kalibruoti slenkstį
+Left	Kairė
+Front	Priekyje
+Right	Dešinėje
+Back	Už nugaros
+Volume	Kitų žaidėjų balsai
+Near	Visas garsumas iki
+Range	Kalbėjimo atstumas
+Buffer	Garso buferis
+Walls	Slopinimas už sienų
+Reflections	Garso atspindžiai
+Stereo	Stereo testas su mikrofonu
+Speak	Kalbėkite toliau
+Room	Vidaus aidai
+Headphones	Dėvėkite ausines. Jūsų balsas keičia kryptį kas 2 sekundes.
+Unmute	Įjungti garsą
+Mute	Nutildyti
+Far	Atstumas nežinomas
+Disconnected	Nėra balso ryšio
+Call	Šauksmas visam pasauliui
+Outside	Už diapazono ribų
+Speaking	Kalbėdamas
+Connected	Prisijungta
+Empty	Šiame pasaulyje dar nėra kitų Steam žaidėjų.
+Saved	Garsumo ir nutildymo nuostatos išsaugomos kiekvienam žaidėjui.
+Talk	Kalbėtis
+Settings	Balso nustatymai
+MuteMic	Nutildyti mikrofoną
+MuteAll	Nutildyti kitus žaidėjus
+Broadcast	Šaukdami laikykite klavišą iki 10 sekundžių.
+Press	Paspauskite klavišą…
+Hud	Balso pokalbio indikatorius
+Markers	Rodyti žymeklius virš kalbančių žaidėjų
+EnableMic	Įjungti mikrofoną
+EnableAll	Įjungti kitų žaidėjų garsą
+Nearby	Netoliese
+World	Šiame pasaulyje
+Error	Mikrofono klaida. Patikrinkite įvesties įrenginį.
+Local	Vietinis testas. Perdavimas užblokuotas.
+Server	Serverio limitas
+Privacy	Vienas šauksmas per minutę. Apytikslės koordinatės siunčiamos net paslėpus vietą žemėlapyje.
+Voices	Balsai
+Muted	Mikrofonas nutildytas
+Signal	Nėra mikrofono signalo
+Blocked	Serveris išjungė šauksmus
+Wait	Iki kito šauksmo: {0}
+Nobody	Šiame pasaulyje nėra klausytojų
+Again	Atleiskite klavišą ir paspauskite dar kartą, kad šauktumėte
+Alone	Netoliese nėra klausytojų
+Sending	Siunčiamas garsas
+Waiting	Laukiama balso įvesties
+Deaf	Įeinantys balsai nutildyti
+Conflict	Šis spartusis klavišas jau naudojamas balso pokalbiams.
+Result	Slenkstis, pagrįstas patalpos triukšmu: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Įvestis
+Transmission	Perdavimas
+Tests	Bandymai
+Playback	Atkūrimas
+Acoustics	Akustika
+Advanced	Išplėstiniai nustatymai
+Bindings	Klavišų priskyrimas
+Display	Rodymas

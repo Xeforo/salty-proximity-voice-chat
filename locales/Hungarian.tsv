@@ -1,0 +1,92 @@
+Mic	Mikrofon
+Sound	Hang
+Players	Játékosok
+Controls	Irányítás
+Hold	Nyomva tartás
+Toggle	Váltás
+Voice	Hangaktiválás
+Open	Mindig bekapcsolva
+HoldHint	Beszéd közben tartsa lenyomva a gombot.
+ToggleHint	Nyomja meg egyszer a beszélgetéshez és még egyszer a leállításhoz.
+VoiceHint	Ha hallótávolságon belül vannak hallgatók, az adás a küszöb elérésekor indul.
+OpenHint	Az összes hangot akkor küldi el, amikor a hallgatók a közelben vannak.
+On	Engedélyezve
+Off	Letiltva
+Title	Hangcsevegés
+Done	Mentés és bezárás
+Source	Beviteli eszköz
+Default	Alapértelmezett mikrofon
+Gain	Mikrofonerősítés
+Level	Automatikus mikrofonszint
+Threshold	Hangküszöb
+Tail	Adás a beszéd után
+Limit	Küszöb
+Stop	Állítsa le a tesztet
+Test	Mikrofon kipróbálása
+Quiet	Maradjon csendben
+Calibrate	Küszöb kalibrálása
+Left	Balra
+Front	Elöl
+Right	Jobbra
+Back	Hátul
+Volume	Más játékosok hangja
+Near	Teljes hangerő max
+Range	Beszédtávolság
+Buffer	Hangpuffer
+Walls	Tompítás a falak mellett
+Reflections	Hangvisszaverődések
+Stereo	Sztereó teszt mikrofonnal
+Speak	Beszéljen folyamatosan
+Room	Beltéri visszhangok
+Headphones	Viseljen fejhallgatót. Hangja 2 másodpercenként irányt vált.
+Unmute	Némítás feloldása
+Mute	Némítás
+Far	Ismeretlen távolság
+Disconnected	Nincs hangkapcsolat
+Call	Világhívás
+Outside	Hatótávon kívül
+Speaking	Beszél
+Connected	Csatlakozva
+Empty	Még nincs más Steam játékos ezen a világon.
+Saved	A hangerő és a némítás játékosonként mentődik.
+Talk	Beszélj
+Settings	Hangbeállítások
+MuteMic	Mikrofon némítása
+MuteAll	Más játékosok némítása
+Broadcast	A híváshoz tartsd lenyomva legfeljebb 10 másodpercig.
+Press	Nyomj meg egy gombot…
+Hud	Hangcsevegés jelzője
+Markers	Jelölők megjelenítése a beszélő játékosok felett
+EnableMic	Mikrofon engedélyezése
+EnableAll	Más játékosok némításának feloldása
+Nearby	Közelben
+World	Ebben a világban
+Error	Mikrofonhiba. Ellenőrizze a bemeneti eszközt.
+Local	Helyi teszt. Az átvitel blokkolva.
+Server	Szerverkorlát
+Privacy	Percenként egy világhívás. A hozzávetőleges koordinátákat akkor is elküldi, ha a térképen rejtve vagy.
+Voices	Hangok
+Muted	Mikrofon elnémítva
+Signal	Nincs mikrofon jel
+Blocked	A szerver letiltja a hívásokat
+Wait	Következő világhívás: {0}
+Nobody	Nincsenek hallgatók ezen a világon
+Again	Engedje fel, majd nyomja meg újra a gombot
+Alone	Nincsenek hallgatók a közelben
+Sending	Adás folyamatban
+Waiting	Hangbevitelre vár
+Deaf	A bejövő hangok elnémítva
+Conflict	Ez a billentyűparancs már használatban van hangos csevegéshez.
+Result	A küszöbérték a helyiség zaján alapul: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Bemenet
+Transmission	Adás
+Tests	Tesztek
+Playback	Lejátszás
+Acoustics	Akusztika
+Advanced	Speciális
+Bindings	Billentyűkiosztás
+Display	Megjelenítés

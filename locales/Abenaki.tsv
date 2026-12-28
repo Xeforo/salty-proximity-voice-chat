@@ -1,0 +1,92 @@
+Mic	Mic
+Sound	Alkwazik
+Players	Wskitgamigwinnowak
+Controls	Alimôjahazik
+Hold	Kagalna
+Toggle	Môja / Akwi
+Voice	Klozimek
+Open	Askami
+HoldHint	Kagalna patnes · Klozi
+ToggleHint	Patnes: klozi · Mina: akwi
+VoiceHint	Pasojiwi · Klozimek > dB
+OpenHint	Pasojiwi · Askami: alkwazik
+On	Ôhôô
+Off	Ôda
+Title	Klolômek
+Done	Dagwagwto
+Source	Mic
+Default	Mic · System
+Gain	Mic ±
+Level	Alôdowaa · Auto ±
+Threshold	Klozimek · dB
+Tail	Kakizi klozimek
+Limit	dBFS
+Stop	Akwi
+Test	Kwagwatsido mic
+Quiet	Chigabi
+Calibrate	Alômsagw · dB
+Left	Pôjiwi
+Front	Nikôniwi
+Right	Alnakaiwi
+Back	Wazwawi
+Volume	Agmôgik · Alkwazik
+Near	Alkwazik 100%
+Range	Klozimek · m
+Buffer	Alkwazik · ms
+Walls	Wagôlosen
+Reflections	Wakawaalek
+Stereo	Kwagwatsido mic · Stereo
+Speak	Klozi
+Room	Alômigwôma · Wakawaalek
+Headphones	Tbestamasi · Pôjiwi, nikôniwi, alnakaiwi, wazwawi · 2 s
+Unmute	Tbestawa
+Mute	Akwi tbestawa
+Far	—
+Disconnected	Ôda · Steam
+Call	Saskwawôgan
+Outside	Almakiwik
+Speaking	Klozo
+Connected	Ônkowa
+Empty	Steam · Ôda awani
+Saved	Azitta pazgo · Alkwazik ± / Ôda · .cfg
+Talk	Klozi
+Settings	Klolômek · Azwatôzik
+MuteMic	Mic · Chigabi
+MuteAll	Akwi tbestawa
+Broadcast	Saskwawôgan · Kagalna 10 s
+Press	Patnes…
+Hud	Mic · Kinawitigan
+Markers	Kalozit · Kinawitiganal
+EnableMic	Mic · Môja
+EnableAll	Tbestawa
+Nearby	Pasojiwi
+World	Wskitgamigw
+Error	Mic · Ôda alkwazik · Kwagwatsido mic
+Local	Kwagwatsido · Ôda Steam
+Server	Adalmôwhlômek
+Privacy	1 / 60 s · Aki (x,y,z) · 8 m
+Voices	Klozimek
+Muted	Mic · Chigabi
+Signal	Mic · Ôda alkwazik
+Blocked	Adalmôwhlômek · Ôda saskwawôgan
+Wait	Saskwawôgan · Skawi: {0}
+Nobody	Wskitgamigw · Ôda awani
+Again	Saskwawôgan · Mina
+Alone	Pasojiwi · Ôda awani
+Sending	Klozi
+Waiting	Skawi · Klozimek
+Deaf	Ôda tbestawa
+Conflict	Patnes · Kakizi!
+Result	Alômsagw: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Mic
+Transmission	Klozimek
+Tests	Kwagwatsido
+Playback	Alkwazik
+Acoustics	Wagôlosen · Wakawaalek
+Advanced	±
+Bindings	Patnesal
+Display	Kinawitiganal

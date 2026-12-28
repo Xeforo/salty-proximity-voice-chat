@@ -1,0 +1,39 @@
+## 0.8.1
+
+- Reviewed all 36 interface catalogues and guides against the voice settings and in-game behaviour. Updated range, connection, microphone and world-call wording.
+- Grouped voice settings into scrollable sections with fixed tabs and footer, and adjusted wrapping, fonts, key capture and status displays.
+- Moved listener counts to the bottom of the settings window and lowered the in-game voice indicator.
+- Added checks for language identifiers, placeholders, guide examples, links and localised numeric formats.
+
+## 0.8.0
+
+- Voice settings, HUD, stereo test, player status and server notices follow Valheim's language. Unknown languages use English.
+- Added offline guides for all 36 language options. Translations are mostly machine-assisted. Abenaki labels are experimental and the guide includes English explanations.
+- Existing settings and network protocol are unchanged.
+
+## 0.7.1
+
+- Renamed the mod, DLL and package to SaltyProximityVoiceChat. Remove the old plugin before upgrading; existing settings and server rules remain compatible.
+- Licensed the project under AGPL-3.0-only. Concentus retains its own license.
+
+## 0.7.0
+
+- First Thunderstore package. Includes a dedicated server mode with optional maximum range and world-wide call settings.
+- Clients show the received rules in the audio and controls tabs. Voice still uses Steam peer-to-peer connections.
+- Servers without the plugin keep the existing client-side behaviour.
+
+## 0.6.2
+
+- Default to open mic, 60 m radius, full volume up to 3 m, 400% input gain and a voice activation threshold of −41 dBFS.
+
+## 0.6.1
+
+- Added automatic microphone leveling, listening volume up to 300% and clearer speech through walls.
+
+## 0.6.0
+
+- Added stereo voice positioning, separate left and right reflections and an in-game stereo test.
+
+## 0.5.0
+
+- Added world-wide calls, negotiated voice range and smoother distance fading.

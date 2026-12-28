@@ -1,0 +1,92 @@
+Mic	Microfone
+Sound	Áudio
+Players	Jogadores
+Controls	Controles
+Hold	Segure para falar
+Toggle	Alternar
+Voice	Ativação por voz
+Open	Sempre ligado
+HoldHint	Segure a tecla enquanto fala.
+ToggleHint	Pressione uma vez para falar e novamente para parar.
+VoiceHint	Se houver ouvintes no alcance, a transmissão começa quando o áudio atinge o limiar.
+OpenHint	Todo o áudio é enviado enquanto os ouvintes estão por perto.
+On	Habilitado
+Off	Desativado
+Title	Bate-papo por voz
+Done	Salvar e fechar
+Source	Dispositivo de entrada
+Default	Microfone padrão
+Gain	Ganho do microfone
+Level	Nível automático do microfone
+Threshold	Limiar de ativação
+Tail	Transmissão após a fala
+Limit	Limite
+Stop	Parar teste
+Test	Testar microfone
+Quiet	Fique em silêncio
+Calibrate	Calibrar limiar
+Left	Esquerda
+Front	Na frente
+Right	Direita
+Back	Atrás
+Volume	Vozes de outros jogadores
+Near	Volume máximo até
+Range	Distância de fala
+Buffer	Buffer de áudio
+Walls	Abafamento pelas paredes
+Reflections	Reflexões sonoras
+Stereo	Teste estéreo com microfone
+Speak	Continue falando
+Room	Ecos internos
+Headphones	Use fones de ouvido. Sua voz muda de direção a cada 2 segundos.
+Unmute	Ativar som
+Mute	Silenciar
+Far	Distância desconhecida
+Disconnected	Sem conexão de voz
+Call	Chamado mundial
+Outside	Fora de alcance
+Speaking	Falando
+Connected	Conectado
+Empty	Ainda não há outros jogadores Steam neste mundo.
+Saved	O volume e o silenciamento são salvos por jogador.
+Talk	Conversar
+Settings	Configurações de voz
+MuteMic	Silenciar microfone
+MuteAll	Silenciar outros jogadores
+Broadcast	Segure a tecla por até 10 segundos.
+Press	Pressione uma tecla…
+Hud	Indicador do bate-papo por voz
+Markers	Mostrar marcadores acima dos jogadores que estão falando
+EnableMic	Ativar microfone
+EnableAll	Voltar a ouvir jogadores
+Nearby	Perto
+World	Neste mundo
+Error	Erro no microfone. Verifique o dispositivo de entrada.
+Local	Teste local. Transmissão bloqueada.
+Server	Limite do servidor
+Privacy	Um chamado por minuto. Envia coordenadas aproximadas mesmo que sua posição esteja oculta no mapa.
+Voices	Vozes
+Muted	Microfone silenciado
+Signal	Sem sinal de microfone
+Blocked	Chamadas desabilitadas pelo servidor
+Wait	Próximo chamado em {0}
+Nobody	Não há ouvintes neste mundo
+Again	Solte a tecla e pressione de novo para chamar
+Alone	Nenhum ouvinte por perto
+Sending	Transmitindo áudio
+Waiting	Aguardando entrada de voz
+Deaf	Vozes recebidas silenciadas
+Conflict	Este atalho de teclado já está em uso para bate-papo por voz.
+Result	Limiar calibrado: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Entrada
+Transmission	Transmissão
+Tests	Testes
+Playback	Reprodução
+Acoustics	Acústica
+Advanced	Avançado
+Bindings	Atalhos
+Display	Exibição

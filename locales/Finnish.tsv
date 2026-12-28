@@ -1,0 +1,92 @@
+Mic	Mikrofoni
+Sound	Äänet
+Players	Pelaajat
+Controls	Näppäinasetukset
+Hold	Pidä painettuna
+Toggle	Vaihda
+Voice	Ääniaktivointi
+Open	Aina päällä
+HoldHint	Pidä näppäintä painettuna puhuessasi.
+ToggleHint	Paina kerran puhuaksesi ja uudelleen lopettaaksesi.
+VoiceHint	Lähetys alkaa, kun ääni saavuttaa kynnyksen ja lähistöllä on kuulijoita.
+OpenHint	Kaikki ääni lähetetään, kun kuuntelijat ovat lähellä.
+On	Käytössä
+Off	Ei käytössä
+Title	Äänichat
+Done	Tallenna ja sulje
+Source	Syöttölaite
+Default	Oletusmikrofoni
+Gain	Mikrofonin vahvistus
+Level	Automaattinen tasonsäätö
+Threshold	Äänen kynnys
+Tail	Lähetyksen jatkoaika
+Limit	Kynnys
+Stop	Lopeta testi
+Test	Testaa mikrofonia
+Quiet	Pysy hiljaa
+Calibrate	Kalibroi kynnys
+Left	Vasen
+Front	Edessä
+Right	Oikealla
+Back	Takana
+Volume	Muiden pelaajien äänet
+Near	Täysi voimakkuus asti
+Range	Puheetäisyys
+Buffer	Äänipuskuri
+Walls	Seinien vaimennus
+Reflections	Äänen heijastukset
+Stereo	Stereotesti mikrofonilla
+Speak	Jatka puhumista
+Room	Kaikuja sisätiloissa
+Headphones	Käytä kuulokkeita. Äänesi vaihtaa suuntaa 2 sekunnin välein.
+Unmute	Poista mykistys
+Mute	Mykistä
+Far	Etäisyys ei tiedossa
+Disconnected	Ei ääniyhteyttä
+Call	Kutsu koko maailmaan
+Outside	Kantaman ulkopuolella
+Speaking	Puhuu
+Connected	Yhdistetty
+Empty	Tässä maailmassa ei ole vielä muita Steam-pelaajia.
+Saved	Äänenvoimakkuus ja mykistys tallennetaan pelaajakohtaisesti.
+Talk	Puhu
+Settings	Ääniasetukset
+MuteMic	Mykistä mikrofoni
+MuteAll	Mykistä muut pelaajat
+Broadcast	Pidä näppäintä painettuna enintään 10 sekuntia.
+Press	Paina näppäintä…
+Hud	Äänichatin ilmaisin
+Markers	Näytä merkit puhuvien pelaajien yläpuolella
+EnableMic	Ota mikrofoni käyttöön
+EnableAll	Poista muiden pelaajien mykistys
+Nearby	Lähellä
+World	Tässä maailmassa
+Error	Mikrofonivirhe. Tarkista syöttölaite.
+Local	Paikallinen testi. Lähetys estetty.
+Server	Palvelimen raja
+Privacy	Yksi kutsu minuutissa. Sijaintisi likimääräiset koordinaatit lähetetään, vaikka sijaintisi olisi piilotettu kartalla.
+Voices	Äänet
+Muted	Mikrofoni mykistetty
+Signal	Ei mikrofonisignaalia
+Blocked	Palvelin estää puhelut
+Wait	Seuraava kutsu: {0}
+Nobody	Ei kuulijoita tässä maailmassa
+Again	Vapauta kutsunäppäin ja paina uudelleen
+Alone	Ei kuulijoita lähellä
+Sending	Ääntä lähetetään
+Waiting	Odotetaan äänisyöttöä
+Deaf	Saapuvat äänet mykistetty
+Conflict	Tämä pikanäppäin on jo käytössä äänikeskusteluissa.
+Result	Kynnys perustuu huoneen meluon: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Äänitulo
+Transmission	Lähetys
+Tests	Testit
+Playback	Toisto
+Acoustics	Akustiikka
+Advanced	Lisäasetukset
+Bindings	Näppäimet
+Display	Näyttö

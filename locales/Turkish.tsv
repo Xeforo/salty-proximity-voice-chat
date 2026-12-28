@@ -1,0 +1,92 @@
+Mic	Mikrofon
+Sound	Ses
+Players	Oyuncular
+Controls	Kontroller
+Hold	Bas konuş
+Toggle	Değiştir
+Voice	Ses aktivasyonu
+Open	Her zaman açık
+HoldHint	Konuşurken tuşu basılı tutun.
+ToggleHint	Konuşmak için bir kez, durdurmak için bir kez daha basın.
+VoiceHint	Menzilde dinleyici varsa, ses eşiğe ulaştığında iletim başlar.
+OpenHint	Tüm sesler dinleyiciler yakındayken gönderilir.
+On	Etkin
+Off	Devre dışı
+Title	Sesli sohbet
+Done	Kaydet ve kapat
+Source	Giriş cihazı
+Default	Varsayılan mikrofon
+Gain	Mikrofon kazancı
+Level	Otomatik mikrofon seviyesi
+Threshold	Ses eşiği
+Tail	Konuşma sonrası iletim süresi
+Limit	Eşik
+Stop	Testi durdur
+Test	Mikrofonu test et
+Quiet	Sessiz kalın
+Calibrate	Eşiği kalibre et
+Left	Sol
+Front	Önde
+Right	Sağ
+Back	Arkasında
+Volume	Diğer oyuncuların sesleri
+Near	Tam ses düzeyine kadar
+Range	Ses menzili
+Buffer	Ses arabelleği
+Walls	Duvarların ses sönümlemesi
+Reflections	Ses yansımaları
+Stereo	Mikrofonla stereo testi
+Speak	Konuşmaya devam edin
+Room	İç mekan yankıları
+Headphones	Kulaklık takın. Sesiniz her 2 saniyede bir yön değiştirir.
+Unmute	Sesi aç
+Mute	Sessize al
+Far	Mesafe bilinmiyor
+Disconnected	Ses bağlantısı yok
+Call	Dünya çağrısı
+Outside	Menzil dışında
+Speaking	Konuşma
+Connected	Bağlı
+Empty	Bu dünyada henüz başka Steam oyuncusu yok.
+Saved	Ses seviyesi ve sessize alma her oyuncu için ayrı kaydedilir.
+Talk	Konuşma
+Settings	Ses ayarları
+MuteMic	Mikrofonun sesini kapat
+MuteAll	Diğer oyuncuların sesini kapat
+Broadcast	Çağrı için tuşu en fazla 10 saniye basılı tutun.
+Press	Bir tuşa basın…
+Hud	Sesli sohbet göstergesi
+Markers	İşaretçileri konuşan oyuncuların üzerinde göster
+EnableMic	Mikrofonu etkinleştir
+EnableAll	Diğer oyuncuların sesini aç
+Nearby	Yakınlarda
+World	Bu dünyada
+Error	Mikrofon hatası. Giriş cihazını kontrol edin.
+Local	Yerel test. Ses diğer oyunculara gönderilmez.
+Server	Sunucu sınırı
+Privacy	Dakikada bir dünya çağrısı. Haritada konumunuz gizli olsa da yaklaşık koordinatlar gönderilir.
+Voices	Sesler
+Muted	Mikrofonun sesi kapatıldı
+Signal	Mikrofon sinyali yok
+Blocked	Aramalar sunucu tarafından devre dışı bırakıldı
+Wait	Sonraki dünya çağrısına: {0}
+Nobody	Bu dünyada dinleyici yok
+Again	Çağrı için tuşu bırakıp yeniden basın
+Alone	Yakınlarda dinleyici yok
+Sending	Ses iletiliyor
+Waiting	Ses bekleniyor
+Deaf	Gelen sesler kapatıldı
+Conflict	Bu klavye kısayolu zaten sesli sohbet için kullanılıyor.
+Result	Oda gürültüsüne dayalı eşik: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Giriş
+Transmission	İletim
+Tests	Testler
+Playback	Oynatma
+Acoustics	Akustik
+Advanced	Gelişmiş
+Bindings	Tuş atamaları
+Display	Görünüm

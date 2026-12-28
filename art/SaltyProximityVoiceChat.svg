@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024" role="img" aria-labelledby="title">
+  <title id="title">SaltyProximityVoiceChat — Northern horn</title>
+  <defs>
+    <radialGradient id="sky" cx="60%" cy="40%" r="72%">
+      <stop stop-color="#147987"/><stop offset=".62" stop-color="#0a3545"/><stop offset="1" stop-color="#03131f"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".8" y2=".6">
+      <stop stop-color="#b55919"/><stop offset=".25" stop-color="#ffdf80"/><stop offset=".4" stop-color="#fff5b3"/>
+      <stop offset=".59" stop-color="#e79737"/><stop offset=".8" stop-color="#9f4015"/><stop offset="1" stop-color="#ffbf4a"/>
+    </linearGradient>
+    <linearGradient id="bone" x1=".2" y1=".1" x2=".74" y2=".93">
+      <stop stop-color="#ffa83b"/><stop offset=".31" stop-color="#fffacd"/><stop offset=".54" stop-color="#ffebac"/>
+      <stop offset=".72" stop-color="#df9344"/><stop offset="1" stop-color="#803112"/>
+    </linearGradient>
+    <linearGradient id="strap" x1=".1" y1=".3" x2=".8" y2=".9">
+      <stop stop-color="#ff8e4a"/><stop offset=".2" stop-color="#c34127"/><stop offset=".6" stop-color="#7c1d21"/><stop offset="1" stop-color="#340e1c"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".8" y2=".7">
+      <stop stop-color="#f3ffef"/><stop offset=".5" stop-color="#87ffef"/><stop offset="1" stop-color="#12f2dc"/>
+    </linearGradient>
+    <path id="waves" d="M174 51 Q202 55 209 80 M170 23 Q223 28 237 80"/>
+    <path id="star" d="M0 -9 2 -2 6 0 2 2 0 9 -2 2 -6 0 -2 -2Z"/>
+  </defs>
+  <rect width="256" height="256" fill="url(#sky)"/>
+  <g fill="none" stroke="#76e9d8" opacity=".27">
+    <circle cx="128" cy="128" r="111" stroke-width="2"/><circle cx="128" cy="128" r="105" stroke-dasharray="1 8" stroke-width="4"/>
+  </g>
+  <path fill="#176071" d="M0 148 47 79 65 105 93 66 137 151 195 170 232 106 256 135V256H0Z"/>
+  <path fill="#32838a" d="M0 148 47 79 41 106 32 111 33 104ZM65 105 93 66 84 96 76 94 60 124ZM196 170 232 106 227 131 221 127Z"/>
+  <path fill="#082536" d="M0 132 51 171 86 122 122 180 176 163 194 182 239 138 256 154V256H0Z"/>
+  <path fill="#051a29" d="M0 176 33 206 39 186 45 212 84 230 130 225 205 198 220 166 221 189 241 152 240 177 256 160V256H0Z"/>
+  <g fill="#a5ffed"><use href="#star" x="66" y="51"/><use href="#star" x="217" y="188"/><use href="#star" x="29" y="68" transform="scale(.7)"/></g>
+  <g fill="none" stroke-linecap="round">
+    <use href="#waves" stroke="#052131" stroke-width="22"/><use href="#waves" stroke="url(#ice)" stroke-width="13"/>
+  </g>
+  <g stroke="#180f1b" stroke-width="6" stroke-linejoin="round">
+    <path fill="url(#bone)" d="M28 117C45 183 99 170 118 68L207 134C181 202 119 246 63 212 35 195 16 153 15 121Z"/>
+    <path fill="#75371c" stroke="none" d="M31 168Q76 238 160 153L178 176Q98 268 42 189Z"/>
+    <path fill="#fff9d8" stroke="none" d="M42 154Q88 187 119 77L139 91Q93 190 42 154Z"/>
+    <path fill="#ac5822" stroke="none" d="M70 181Q111 163 134 125 118 162 70 181M95 192Q143 162 163 130 147 170 95 192"/>
+    <path fill="url(#strap)" stroke-width="4" d="M64 158Q81 155 94 132 102 172 149 202 128 221 96 222 65 199 64 158Z"/>
+    <path fill="none" stroke-width="3" stroke="#46141a" d="M72 156Q77 193 111 222M82 149Q89 187 128 216"/>
+    <path fill="none" stroke-width="2" stroke="#fc9253" d="M75 155Q78 174 90 192M85 148Q91 169 99 178"/>
+    <path fill="url(#gold)" stroke-width="4" d="M56 157 67 156Q69 198 104 223L86 221Q57 199 56 157ZM88 139 98 124Q109 170 156 195L143 207Q99 182 88 139Z"/>
+    <path fill="url(#gold)" stroke-width="4" d="M13 113 29 109 34 119 32 123 40 141 21 148 14 128 10 126Z"/>
+    <path fill="#7d3b1a" stroke="none" d="M15 125 32 119 33 124 17 130Z"/>
+    <g transform="translate(164 98) rotate(37)">
+      <path fill="url(#gold)" d="M-61 -4 61 -4 56 23Q0 58 -56 23Z"/>
+      <path fill="#613014" stroke-width="2.5" d="M-55 5Q0 28 55 5L53 19Q0 51 -53 19Z"/>
+      <path fill="none" stroke="#ffc962" stroke-width="3" d="M-50 13 -37 25 -24 20 -13 32 0 24 13 32 24 20 37 25 50 13"/>
+      <ellipse rx="63" ry="21" fill="url(#gold)" stroke-width="5"/>
+      <ellipse rx="51" ry="13" fill="#220f1b" stroke="#803a16" stroke-width="2"/>
+      <path fill="#97431d" stroke="none" d="M-45 3Q0 20 45 3 0 11 -45 3"/>
+      <path fill="none" stroke="#fff3ad" stroke-width="3" stroke-linecap="round" d="M-56 -4Q-43 -17 -5 -17"/>
+      <path fill="url(#ice)" stroke-width="3" d="M0 13 11 26 0 40 -11 26Z"/>
+    </g>
+  </g>
+</svg>

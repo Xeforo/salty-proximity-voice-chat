@@ -1,0 +1,92 @@
+Mic	Mikrofon
+Sound	Dźwięk
+Players	Gracze
+Controls	Sterowanie
+Hold	Przytrzymaj
+Toggle	Przełącz
+Voice	Aktywacja głosem
+Open	Zawsze włączone
+HoldHint	Przytrzymaj klawisz podczas mówienia.
+ToggleHint	Naciśnij raz, aby mówić i ponownie, aby zatrzymać.
+VoiceHint	Nadawanie rozpoczyna się po osiągnięciu progu, jeśli w zasięgu są słuchacze.
+OpenHint	Cały dźwięk jest wysyłany, gdy słuchacze znajdują się w pobliżu.
+On	Włączone
+Off	Wyłączone
+Title	Czat głosowy
+Done	Zapisz i zamknij
+Source	Urządzenie wejściowe
+Default	Domyślny mikrofon
+Gain	Wzmocnienie mikrofonu
+Level	Automatyczny poziom mikrofonu
+Threshold	Próg aktywacji
+Tail	Nadawanie po wypowiedzi
+Limit	Próg
+Stop	Zatrzymaj test
+Test	Sprawdź mikrofon
+Quiet	Zachowaj ciszę
+Calibrate	Skalibruj próg
+Left	Po lewej
+Front	Z przodu
+Right	Po prawej
+Back	Z tyłu
+Volume	Głosy innych graczy
+Near	Pełna głośność do
+Range	Odległość mówienia
+Buffer	Bufor audio
+Walls	Tłumienie przez ściany
+Reflections	Odbicia dźwiękowe
+Stereo	Test stereo z mikrofonem
+Speak	Mów dalej
+Room	Echa w pomieszczeniach
+Headphones	Noś słuchawki. Twój głos zmienia kierunek co 2 sekundy.
+Unmute	Wyłącz wyciszenie
+Mute	Wycisz
+Far	Nieznana odległość
+Disconnected	Brak połączenia głosowego
+Call	Zew na cały świat
+Outside	Poza zasięgiem
+Speaking	Mówi
+Connected	Połączono
+Empty	Na tym świecie nie ma jeszcze innych graczy Steam.
+Saved	Głośność i wyciszenie zapisywane są osobno dla każdego gracza.
+Talk	Rozmawiaj
+Settings	Ustawienia głosu
+MuteMic	Wyciszenie mikrofonu
+MuteAll	Wycisz innych graczy
+Broadcast	Przytrzymaj klawisz do 10 sekund.
+Press	Naciśnij klawisz…
+Hud	Wskaźnik czatu głosowego
+Markers	Pokaż znaczniki nad mówiącymi graczami
+EnableMic	Włącz mikrofon
+EnableAll	Wyłącz wyciszenie innych graczy
+Nearby	W pobliżu
+World	W tym świecie
+Error	Błąd mikrofonu. Sprawdź urządzenie wejściowe.
+Local	Test lokalny. Transmisja zablokowana.
+Server	Limit serwera
+Privacy	Jeden zew na minutę. Przybliżone współrzędne są wysyłane nawet przy ukrytej pozycji na mapie.
+Voices	Głosy
+Muted	Mikrofon wyciszony
+Signal	Brak sygnału mikrofonu
+Blocked	Połączenia wyłączone przez serwer
+Wait	Do następnego zewu: {0}
+Nobody	Nie ma słuchaczy na tym świecie
+Again	Puść klawisz i naciśnij ponownie, aby zawołać
+Alone	Brak słuchaczy w pobliżu
+Sending	Nadawanie dźwięku
+Waiting	Oczekiwanie na dźwięk
+Deaf	Przychodzące głosy są wyciszone
+Conflict	Ten skrót klawiaturowy jest już używany w przypadku czatu głosowego.
+Result	Próg oparty na hałasie w pomieszczeniu: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Wejście
+Transmission	Nadawanie
+Tests	Testy
+Playback	Odtwarzanie
+Acoustics	Akustyka
+Advanced	Zaawansowane
+Bindings	Przypisanie klawiszy
+Display	Wyświetlanie

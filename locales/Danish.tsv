@@ -1,0 +1,92 @@
+Mic	Mikrofon
+Sound	Lyd
+Players	Spillere
+Controls	Styringer
+Hold	Hold for at tale
+Toggle	Skift
+Voice	Stemmeaktivering
+Open	Altid tændt
+HoldHint	Hold tasten nede, mens du taler.
+ToggleHint	Tryk én gang for at tale og igen for at stoppe.
+VoiceHint	Lyden sendes fra tærsklen nås, hvis der er lyttere i nærheden.
+OpenHint	Al lyd sendes, mens lytterne er i nærheden.
+On	Aktiveret
+Off	Deaktiveret
+Title	Stemmechat
+Done	Gem og luk
+Source	Inputenhed
+Default	Standardmikrofon
+Gain	Mikrofonforstærkning
+Level	Automatisk mikrofonniveau
+Threshold	Stemmetærskel
+Tail	Efterløb efter tale
+Limit	Tærskel
+Stop	Stop test
+Test	Test mikrofon
+Quiet	Vær stille
+Calibrate	Kalibrer tærskel
+Left	Venstre
+Front	Foran
+Right	Højre
+Back	Bagved
+Volume	Andre spilleres stemmer
+Near	Fuld lydstyrke op til
+Range	Taleafstand
+Buffer	Lydbuffer
+Walls	Dæmpning ved vægge
+Reflections	Lydrefleksioner
+Stereo	Stereo test med mikrofon
+Speak	Bliv ved med at tale
+Room	Indendørs ekko
+Headphones	Bær høretelefoner. Din stemme skifter retning hvert 2. sekund.
+Unmute	Slå lyden til
+Mute	Slå lyden fra
+Far	Ukendt afstand
+Disconnected	Ingen stemmeforbindelse
+Call	Kald til hele verden
+Outside	Uden for rækkevidde
+Speaking	Taler
+Connected	Forbundet
+Empty	Der er endnu ingen andre Steam-spillere i denne verden.
+Saved	Lydstyrke og dæmpning gemmes pr. spiller.
+Talk	Snak
+Settings	Stemmeindstillinger
+MuteMic	Slå mikrofon fra
+MuteAll	Slå lyden fra for andre spillere
+Broadcast	Hold nede for at kalde i op til 10 sekunder.
+Press	Tryk på en tast...
+Hud	Status for stemmechat
+Markers	Vis markører over spillere, der taler
+EnableMic	Aktiver mikrofon
+EnableAll	Slå lyden til for andre spillere
+Nearby	I nærheden
+World	I denne verden
+Error	Mikrofonfejl. Kontrollér inputenheden.
+Local	Lokal test. Transmission blokeret.
+Server	Servergrænse
+Privacy	Ét kald i minuttet. Omtrentlige koordinater sendes, selv om du er skjult på kortet.
+Voices	Stemmer
+Muted	Mikrofonen er slået fra
+Signal	Intet mikrofonsignal
+Blocked	Opkald deaktiveret af serveren
+Wait	Til næste kald: {0}
+Nobody	Ingen lyttere i denne verden
+Again	Slip tasten, og tryk igen for at kalde
+Alone	Ingen lyttere i nærheden
+Sending	Sender lyd
+Waiting	Venter på stemmeinput
+Deaf	Indgående stemmer er dæmpet
+Conflict	Denne tastaturgenvej er allerede i brug til talechat.
+Result	Tærskel baseret på rumstøj: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Input
+Transmission	Transmission
+Tests	Test
+Playback	Afspilning
+Acoustics	Akustik
+Advanced	Avanceret
+Bindings	Tastebindinger
+Display	Visning

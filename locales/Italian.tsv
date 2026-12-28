@@ -1,0 +1,92 @@
+Mic	Microfono
+Sound	Audio
+Players	Giocatori
+Controls	Controlli
+Hold	Tieni premuto
+Toggle	Attiva/disattiva
+Voice	Attivazione vocale
+Open	Sempre attivo
+HoldHint	Tieni premuto il tasto mentre parli.
+ToggleHint	Premi una volta per parlare e un'altra volta per interrompere.
+VoiceHint	Con ascoltatori a portata, la trasmissione inizia quando l’ingresso raggiunge la soglia.
+OpenHint	Tutto l'audio viene inviato mentre gli ascoltatori si trovano nelle vicinanze.
+On	Abilitato
+Off	Disabilitato
+Title	Chat vocale
+Done	Salva e chiudi
+Source	Dispositivo di input
+Default	Microfono predefinito
+Gain	Guadagno del microfono
+Level	Livello microfono automatico
+Threshold	Soglia vocale
+Tail	Durata dopo la voce
+Limit	Soglia
+Stop	Interrompi la prova
+Test	Prova il microfono
+Quiet	Resta in silenzio
+Calibrate	Calibra soglia
+Left	A sinistra
+Front	Di fronte
+Right	A destra
+Back	Dietro
+Volume	Le voci degli altri giocatori
+Near	Volume pieno fino a
+Range	Portata della voce
+Buffer	Buffer audio
+Walls	Attenuazione dei muri
+Reflections	Riflessioni sonore
+Stereo	Prova stereo con microfono
+Speak	Continua a parlare
+Room	Riverbero al chiuso
+Headphones	Indossa le cuffie. La tua voce cambia direzione ogni 2 secondi.
+Unmute	Riattiva
+Mute	Silenzia
+Far	Distanza sconosciuta
+Disconnected	Nessuna connessione vocale
+Call	Richiamo a tutto il mondo
+Outside	Fuori portata
+Speaking	Parlando
+Connected	Connesso
+Empty	Non ci sono ancora altri giocatori Steam in questo mondo.
+Saved	Il volume e il silenziamento sono salvati per ogni giocatore.
+Talk	Parla
+Settings	Impostazioni vocali
+MuteMic	Microfono muto
+MuteAll	Disattiva l'audio degli altri giocatori
+Broadcast	Tieni premuto per un massimo di 10 secondi.
+Press	Premi un tasto...
+Hud	Indicatore della chat vocale
+Markers	Mostra gli indicatori sopra i giocatori che stanno parlando
+EnableMic	Abilita microfono
+EnableAll	Riattiva l'audio degli altri giocatori
+Nearby	Nelle vicinanze
+World	In questo mondo
+Error	Errore del microfono. Controllare il dispositivo di input.
+Local	Prova locale. Trasmissione bloccata.
+Server	Limite del server
+Privacy	Un richiamo al minuto. Invia le coordinate approssimative anche se la posizione è nascosta sulla mappa.
+Voices	Voci
+Muted	Microfono disattivato
+Signal	Nessun segnale dal microfono
+Blocked	Chiamate disabilitate dal server
+Wait	Prossimo richiamo tra {0}
+Nobody	Nessun ascoltatore in questo mondo
+Again	Rilascia il tasto e premilo di nuovo per il richiamo
+Alone	Nessun ascoltatore nelle vicinanze
+Sending	Trasmissione in corso
+Waiting	In attesa dell'input vocale
+Deaf	Le voci in arrivo sono disattivate
+Conflict	Questa scorciatoia da tastiera è già in uso per la chat vocale.
+Result	Soglia basata sul rumore ambientale: {0}
+Db	dBFS
+Ms	ms
+Meters	m
+Seconds	s
+Input	Ingresso
+Transmission	Trasmissione
+Tests	Prove
+Playback	Riproduzione
+Acoustics	Acustica
+Advanced	Avanzate
+Bindings	Assegnazione tasti
+Display	Visualizzazione
