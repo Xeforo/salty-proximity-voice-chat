@@ -37,6 +37,8 @@ Automatsko podešavanje glasnoće pojačava tihi govor i ograničava vršne zvuk
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Posebno** · Izolacija glasa (probno) (VoxLock + CAM++). Pokreni snimanje i čitaj naglas 6 sekundi u tišini. Isprobaj prije uključivanja. **Snimi uzorak** → **Isprobaj mikrofon** → **Samo moj glas**. Profil ostaje na ovom računalu. Filtar opterećuje procesor, dodaje kašnjenje i može propustiti tuđe glasove. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Izbriši profil**.
+
 **F8 → Veličina teksta** · − / + · 90–120%
 
 **Kalibriraj prag** · Za glasovnu aktivaciju pokrenite kalibraciju i ostanite tihi 2,5 sekunde. Po potrebi prilagodite prag i odgodu nakon govora.

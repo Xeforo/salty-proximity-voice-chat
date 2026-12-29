@@ -37,6 +37,10 @@ Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gai
 
 **RNNoise** (default, 20 ms) runs locally on Windows/Proton and Linux x86-64. Uncheck it for the original filter (5 ms). A disabled checkbox indicates fallback to that filter. At 0% both are bypassed. Recalibrate voice activation after changing filters.
 
+**F8 → Special → Only my voice** (experimental, off by default). Select **Record sample** and read aloud for 6 seconds in a quiet room. Use **Test microphone** with headphones before enabling. The local test on this tab always uses isolation. A successful recording replaces the profile. A lower strictness helps with missing words. At 0% CAM++ verification is off and VoxLock still separates voices. Noise suppression is a separate control.
+
+Isolation increases CPU use and latency and may let other voices through. It applies to world calls too. Transmission stops on model failure or if isolation is enabled without a profile. Record again or turn off isolation to resume. **Delete profile** removes `BepInEx/SaltyVoicePrivate/voice-v1.bin`. This unencrypted file contains sensitive voice features including spectral information. Keep it private. No raw recording is saved.
+
 **F8 → Text size** · − / + · 90–120%
 
 **Calibrate threshold** measures 2.5 seconds of background noise. Stay quiet until the result appears. To change how early transmission starts or how long it continues after speech, adjust **Activation threshold** and **Voice activation hold time** under **Transmission**.

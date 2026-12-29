@@ -474,6 +474,7 @@ namespace SaltyProximityVoiceChat
             lastInput = -1;
             lastUpdate = 0;
             mic?.Stop();
+            ReleaseFocus();
             mic?.Filter?.Dispose();
             mic = null;
             request?.Dispose();

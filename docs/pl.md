@@ -37,6 +37,8 @@ Automatyczna regulacja głośności wzmacnia cichą mowę i ogranicza szczyty. Z
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Specjalne** · Izolacja głosu (eksperymentalna) (VoxLock + CAM++). Rozpocznij nagrywanie i czytaj na głos przez 6 sekund w ciszy. Przetestuj przed włączeniem. **Nagraj próbkę** → **Sprawdź mikrofon** → **Tylko mój głos**. Profil pozostaje na tym komputerze. Filtr obciąża procesor, dodaje opóźnienie i może przepuszczać inne głosy. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Usuń profil**.
+
 **F8 → Rozmiar tekstu** · − / + · 90–120%
 
 **Skalibruj próg** · Aby aktywować głos, rozpocznij kalibrację i zachowaj ciszę przez 2,5 sekundy. W razie potrzeby dostosuj próg i czas nadawania po wypowiedzi.

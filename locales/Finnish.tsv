@@ -92,3 +92,17 @@ Acoustics	Akustiikka
 Advanced	Lisäasetukset
 Bindings	Näppäimet
 Display	Näyttö
+Special	Erikoiset
+Isolation	Äänen eristys (kokeellinen)
+OnlyMe	Vain oma ääneni
+Strictness	Tunnistuksen tiukkuus
+RecordVoice	Tallenna ääninäyte
+CancelVoice	Peruuta
+DeleteVoice	Poista profiili
+NoVoice	Ei ääniprofiilia
+VoiceReady	Ääniprofiili valmis
+FocusError	Eristys epäonnistui. Tarkista profiili F8-valikosta.
+RetryVoice	Yritä uudelleen hiljaisessa tilassa ilman säröä.
+FocusHint	Aloita tallennus ja lue ääneen 6 sekuntia hiljaisessa tilassa. Testaa ennen käyttöönottoa.
+ReadAloud	Aurinko nousee pohjoisen meren ylle. Tänään lähdemme tutkimaan uusia maita ja rakentamaan linnoitusta.
+FocusPrivacy	Profiili säilyy tällä tietokoneella. Suodatin lisää suorittimen kuormaa ja viivettä ja voi päästää muita ääniä läpi.

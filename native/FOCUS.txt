@@ -1,0 +1,16 @@
+SaltyProximityVoiceChat: optional local voice isolation
+
+enroll.onnx and chunk_int8.onnx: VoxLock v2 by Arbaz Siddiqui, Apache 2.0
+https://github.com/arbazsiddiqui/voxlock
+Unmodified int8 set mirrored in https://github.com/xue-fei/voxlock-unity
+The C streaming implementation adapts the VoxLock overlap-add algorithm to
+fixed 40 ms blocks, zero history and a fixed delay.
+
+camp.onnx: 3D-Speaker CAM++ by iic, Apache 2.0, exported by sherpa-onnx
+https://modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models
+See LICENSE-Apache.txt.
+
+salty_ort.dll and libsalty_ort.so: Microsoft ONNX Runtime 1.22.0, renamed
+https://github.com/microsoft/onnxruntime
+See LICENSE-ONNXRuntime.txt and ThirdPartyNotices.txt.

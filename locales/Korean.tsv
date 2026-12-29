@@ -92,3 +92,17 @@ Acoustics	음향 효과
 Advanced	고급 설정
 Bindings	키 지정
 Display	표시
+Special	특수
+Isolation	목소리 분리 (실험 기능)
+OnlyMe	내 목소리만
+Strictness	검증 엄격도
+RecordVoice	음성 샘플 녹음
+CancelVoice	취소
+DeleteVoice	프로필 삭제
+NoVoice	음성 프로필 없음
+VoiceReady	음성 프로필 준비 완료
+FocusError	분리 실패. F8에서 프로필을 확인하세요.
+RetryVoice	조용한 곳에서 소리가 찢어지지 않도록 다시 녹음하세요.
+FocusHint	조용한 곳에서 녹음을 시작하고 6초 동안 소리 내어 읽으세요. 켜기 전에 테스트하세요.
+ReadAloud	북쪽 바다 위로 해가 떠오릅니다. 오늘 우리는 배를 타고 새로운 땅을 탐험하고 튼튼한 요새를 지을 것입니다.
+FocusPrivacy	프로필은 이 컴퓨터에만 저장됩니다. CPU 부하와 지연이 늘어나며 다른 사람의 목소리가 들릴 수 있습니다.

@@ -26,9 +26,15 @@ namespace SaltyProximityVoiceChat
 
         internal void Process(float[] input, short[] pcm, float gain, bool automatic, int suppression = 0)
         {
-            int stride = input.Length / pcm.Length;
+            Filter(input, suppression);
+            Level(input, pcm, gain, automatic);
+        }
+
+        internal void Filter(float[] input, int suppression)
+        {
+            int stride = input.Length / 240;
             double energy = 0;
-            for (int i = 0, k = 0; i < pcm.Length; i++)
+            for (int i = 0, k = 0; i < 240; i++)
             {
                 float sum = 0;
                 for (int c = 0; c < stride; c++) sum += input[k++];
@@ -36,15 +42,19 @@ namespace SaltyProximityVoiceChat
                 if (Neural == null || suppression <= 0) input[i] = sample;
                 energy += sample * sample;
             }
-            InputRms = (float)Math.Sqrt(energy / pcm.Length);
+            InputRms = (float)Math.Sqrt(energy / 240);
             if (Neural != null && suppression > 0) Neural.Process(input, suppression);
             else
             {
                 Neural?.Reset();
                 suppressor.Process(input, suppression);
             }
+        }
+
+        internal void Level(float[] input, short[] pcm, float gain, bool automatic)
+        {
             float peak = 0;
-            energy = 0;
+            double energy = 0;
             for (int i = 0; i < pcm.Length; i++)
             {
                 energy += input[i] * input[i];

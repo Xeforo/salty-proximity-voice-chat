@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using BepInEx.Configuration;
 using UnityEngine;
 
@@ -14,6 +15,13 @@ namespace SaltyProximityVoiceChat
         ConfigEntry<int> bufferSetting, tailSetting, suppressionSetting, textSizeSetting;
         int suppression, textSize;
         ConfigEntry<bool> neuralSetting;
+        ConfigEntry<bool> focusSetting;
+        ConfigEntry<int> strictSetting;
+        bool focusEnabled, enrolling, previewFocus, focusFailed;
+        int strictness;
+        VoiceFocus focus;
+        string FocusDirectory => Path.Combine(Path.GetDirectoryName(Info.Location), "Focus");
+        string ProfilePath => Path.Combine(BepInEx.Paths.BepInExRootPath, "SaltyVoicePrivate", "voice-v1.bin");
         bool neural;
         ConfigEntry<bool> wallSetting, reverbSetting, hudSetting, markerSetting, muteSetting, deafSetting, autoLevelSetting;
         Mode mode;
@@ -49,6 +57,10 @@ namespace SaltyProximityVoiceChat
             suppressionSetting = Config.Bind("Voice", "NoiseSuppression", 60, "Microphone noise reduction, 0 (off) to 100 percent");
             neuralSetting = Config.Bind("Voice", "RNNoise", true, "Use local RNNoise (20 ms) instead of the spectral filter (5 ms)");
             neural = neuralSetting.Value;
+            focusSetting = Config.Bind("Voice", "VoiceIsolation", false, "Experimental local voice isolation. Requires a personal profile in F8.");
+            strictSetting = Config.Bind("Voice", "VoiceStrictness", 60, "Additional speaker verification, 0 (off) to 100 percent");
+            focusEnabled = focusSetting.Value;
+            strictness = Mathf.Clamp(strictSetting.Value, 0, 100);
             textSizeSetting = Config.Bind("Voice", "TextSize", 100, "Voice UI text size in percent, 90 to 120");
             thresholdSetting = Config.Bind("Voice", "ThresholdDb", -41f, "Activation threshold, dBFS");
             tailSetting = Config.Bind("Voice", "TailMs", 250, "Voice activation release");
@@ -92,6 +104,7 @@ namespace SaltyProximityVoiceChat
                 autoLevelSetting.Value = autoLevel;
                 suppressionSetting.Value = suppression; textSizeSetting.Value = textSize;
                 neuralSetting.Value = neural;
+                focusSetting.Value = focusEnabled; strictSetting.Value = strictness;
                 bufferSetting.Value = buffer; thresholdSetting.Value = threshold; tailSetting.Value = tail;
                 wallSetting.Value = walls; reverbSetting.Value = reverb;
                 wallStrengthSetting.Value = wallStrength; roomMixSetting.Value = roomMix;
@@ -148,6 +161,12 @@ namespace SaltyProximityVoiceChat
 
         void StopTest()
         {
+            previewFocus = false;
+            if (mic?.Sample != null)
+            {
+                Array.Clear(mic.Sample.Recording, 0, mic.Sample.Recording.Length);
+                mic.Sample = null;
+            }
             if (testing) log?.Log("test_stop");
             if (mic != null) mic.Calibration = null;
             if (testing) mic?.Stop();
@@ -156,12 +175,44 @@ namespace SaltyProximityVoiceChat
             monitor = null;
         }
 
+        void ReleaseFocus()
+        {
+            if (mic != null) mic.Focus = null;
+            focus?.Dispose(); focus = null;
+            enrolling = focusFailed = false;
+        }
+
+        void UpdateFocus()
+        {
+            if (focus?.Failure != null && !focusFailed)
+            {
+                log?.Error("focus", focus.Failure);
+                bool rejected = enrolling && focus.Failure is InvalidDataException;
+                StopTest(); mic.Stop(); ReleaseFocus();
+                focusFailed = !rejected;
+                noteKey = rejected ? "RetryVoice" : "FocusError";
+            }
+            if (enrolling && focus.Ready)
+            {
+                enrolling = false; noteKey = "VoiceReady";
+                if (!focusEnabled) ReleaseFocus();
+            }
+            if (focusEnabled && !focusFailed && focus == null)
+                focus = new VoiceFocus(FocusDirectory, ProfilePath);
+            if (!focusEnabled && !enrolling && !previewFocus && focus != null) ReleaseFocus();
+        }
+
         void UpdateMic(float now)
         {
             if (now < micRetry) return;
             try
             {
+                UpdateFocus();
                 if (!held && !testing) { mic.Stop(); return; }
+                bool isolate = (focusEnabled || previewFocus) && mic.Sample == null && mic.Calibration == null;
+                if (isolate && (focusFailed || enrolling || focus == null || !focus.Ready)) { mic.Stop(); return; }
+                mic.Focus = isolate ? focus : null;
+                mic.Strictness = strictness;
                 if (testing && !mic.Active) log?.Log(mic.Calibration != null ? "calibration_start" : "test_start");
                 mic.Gain = gain; mic.Threshold = threshold; mic.Tail = tail;
                 mic.AutoLevel = autoLevel;
@@ -173,6 +224,14 @@ namespace SaltyProximityVoiceChat
                 else if (micShouting != call) mic.ChangeRoute();
                 micShouting = call;
                 mic.Pump(outgoing, call ? Wire.ShoutSize : Wire.LocalSize, Broadcast);
+                if (mic.Sample?.Complete == true)
+                {
+                    var recording = mic.Sample.Recording;
+                    mic.Sample = null;
+                    StopTest(); ReleaseFocus();
+                    focus = new VoiceFocus(FocusDirectory, ProfilePath, recording);
+                    enrolling = true;
+                }
                 if (testing && tab == 1 && monitor != null)
                 {
                     int step = PreviewStep;
@@ -192,6 +251,7 @@ namespace SaltyProximityVoiceChat
             catch (Exception ex)
             {
                 // A missing input must not tear down the receive channel.
+                if (mic.Sample != null) StopTest();
                 micFailed = true;
                 shout.Stop();
                 micRetry = now + 2;

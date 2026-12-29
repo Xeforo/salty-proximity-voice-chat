@@ -92,3 +92,17 @@ Acoustics	Acústica
 Advanced	Avanzado
 Bindings	Asignación de teclas
 Display	Indicadores
+Special	Especial
+Isolation	Aislamiento de voz (experimental)
+OnlyMe	Solo mi voz
+Strictness	Rigor de verificación
+RecordVoice	Grabar muestra
+CancelVoice	Cancelar
+DeleteVoice	Eliminar perfil
+NoVoice	Sin perfil de voz
+VoiceReady	Perfil de voz listo
+FocusError	Error de aislamiento. Revisa el perfil en F8.
+RetryVoice	Repite en silencio sin saturar el micrófono.
+FocusHint	Inicia la grabación y lee en voz alta durante 6 segundos en silencio. Haz una prueba antes de activar.
+ReadAloud	El sol sale sobre el mar del norte. Hoy zarparemos para explorar nuevas tierras y construir una fortaleza.
+FocusPrivacy	El perfil se guarda en este equipo. El filtro aumenta el uso de CPU y la latencia y puede dejar pasar otras voces.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -18,7 +19,7 @@ namespace SaltyProximityVoiceChat
         string T(string key) => language[key];
         string Measure(float value, string unit, string format = "0.##") => language.Number(value, format) + "\u00a0" + T(unit);
         float languageCheck;
-        static readonly string[] Tabs = { "Mic", "Sound", "Players", "Controls" };
+        static readonly string[] Tabs = { "Mic", "Sound", "Players", "Controls", "Special" };
         static readonly string[] Modes = { "Hold", "Toggle", "Voice", "Open" };
         static readonly string[] Hints = { "HoldHint", "ToggleHint", "VoiceHint", "OpenHint" };
         GameObject uiRoot, shortcut, shade, card, page, hud, bindingGuard;
@@ -308,7 +309,8 @@ namespace SaltyProximityVoiceChat
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int index = i;
-                var heading = ButtonAt(panel, T(Tabs[i]), 40 + i * 230, 54, 230, 46, () =>
+                float width = 920f / Tabs.Length;
+                var heading = ButtonAt(panel, T(Tabs[i]), 40 + i * width, 54, width, 46, () =>
                 {
                     if (tab == index) return;
                     StopTest(); binding = -1; noteKey = null; tab = index; BuildPage();
@@ -357,7 +359,7 @@ namespace SaltyProximityVoiceChat
             if (!font) font = Array.Find(available, item => item.HasCharacters(T("Title"), out uint[] _, true, true));
         }
 
-        readonly TMP_Text[] tabLabels = new TMP_Text[4];
+        readonly TMP_Text[] tabLabels = new TMP_Text[Tabs.Length];
 
         void OpenOptions()
         {
@@ -429,10 +431,80 @@ namespace SaltyProximityVoiceChat
                 case 0: MicrophonePage(); break;
                 case 1: SoundPage(); break;
                 case 2: PlayersPage(); break;
-                default: ControlsPage(); break;
+                case 3: ControlsPage(); break;
+                case 4: SpecialPage(); break;
             }
             if (focusWasInPage) EventSystem.current.SetSelectedGameObject(tabLabels[tab].transform.parent.gameObject);
             refreshAt = 0;
+        }
+
+        void SpecialPage()
+        {
+            var root = page.transform;
+            Section("Isolation", 0);
+            Setting(T("OnlyMe"), 37);
+            var enable = CheckBox(320, 37, () => focusEnabled, () =>
+            {
+                StopTest(); noteKey = null; focusFailed = false;
+                focusEnabled = !focusEnabled;
+                if (!focusEnabled) ReleaseFocus();
+            });
+            var status = Text(root, "", 382, 34, 470, 46, 15, true);
+            SliderAt(T("Strictness"), 82, 0, 100, 5, strictness, "%", x => strictness = (int)x);
+            Text(root, T("FocusHint"), 26, 130, 828, 58, 15, true);
+            Text(root, T("ReadAloud"), 32, 199, 816, 82, 18, true).color = Gold;
+            Paint(root, 80, 298, 720, 10, Shade);
+            var progress = Paint(root, 80, 298, 0, 10, Sage);
+            var record = ButtonAt(root, "", 22, 334, 262, 46, () =>
+            {
+                bool cancel = mic.Sample != null;
+                StopTest(); noteKey = null;
+                if (cancel) return;
+                mic.Sample = new VoiceSample();
+                testing = true; micRetry = 0; micFailed = false;
+            });
+            var preview = ButtonAt(root, "", 309, 334, 262, 46, () =>
+            {
+                if (testing) { StopTest(); return; }
+                noteKey = null; focusFailed = micFailed = false; micRetry = 0;
+                if (focus == null) focus = new VoiceFocus(FocusDirectory, ProfilePath);
+                previewFocus = testing = true;
+            });
+            var remove = ButtonAt(root, T("DeleteVoice"), 596, 334, 262, 46, () =>
+            {
+                StopTest(); ReleaseFocus();
+                try
+                {
+                    File.Delete(ProfilePath);
+                    // Keep the mic blocked until the player explicitly switches
+                    // off isolation or creates a replacement profile.
+                    focusFailed = focusEnabled; noteKey = null;
+                }
+                catch (Exception ex) { log?.Error("focus_delete", ex); noteKey = "FocusError"; }
+            });
+            Text(root, T("FocusPrivacy"), 26, 396, 828, 82, 15, true);
+            var recordButton = record.transform.parent.GetComponent<Button>();
+            var previewButton = preview.transform.parent.GetComponent<Button>();
+            var deleteButton = remove.transform.parent.GetComponent<Button>();
+            refresh.Add(() =>
+            {
+                bool exists = File.Exists(ProfilePath);
+                var sample = mic?.Sample;
+                bool busy = enrolling || focus != null && !focus.Ready && focus.Failure == null;
+                status.text = sample != null ? T("Speak") + " · " + Measure((sample.Recording.Length - sample.Count) / 16000f, "Seconds", "0.0") :
+                    busy ? "VoxLock..." : T(!exists ? "NoVoice" : focusFailed ? "FocusError" : "VoiceReady");
+                status.color = exists && !focusFailed ? Sage : Caption;
+                progress.rectTransform.sizeDelta = new Vector2(sample == null ? 0 : 720f * sample.Count / sample.Recording.Length, 10);
+                enable.interactable = !testing && !enrolling && (exists || focusEnabled);
+                recordButton.interactable = !enrolling && !previewFocus;
+                previewButton.interactable = exists && !enrolling && sample == null;
+                deleteButton.interactable = exists && !testing && !enrolling;
+                record.text = T(sample == null ? "RecordVoice" : "CancelVoice");
+                preview.text = T(previewFocus ? "Stop" : "Test");
+                record.color = sample != null ? Ember : ButtonText;
+                preview.color = !previewButton.interactable ? Color.gray : previewFocus ? Ember : ButtonText;
+                remove.color = deleteButton.interactable ? ButtonText : Color.gray;
+            });
         }
 
         void MicrophonePage()
@@ -635,6 +707,7 @@ namespace SaltyProximityVoiceChat
 
         string SettingsStatus()
         {
+            if (focusFailed && focusEnabled && mic?.Sample == null) return T("FocusError");
             if (micFailed) return T("Error");
             if (testing) return T("Local");
             if (noteKey == "Result") return language.Format("Result", Measure(calibratedThreshold, "Db"));
@@ -648,6 +721,8 @@ namespace SaltyProximityVoiceChat
         {
             string incomingMuted = deaf ? "\n" + T("Deaf") : "";
             if (muted) return T("Muted") + incomingMuted;
+            if (focusEnabled && focusFailed) return T("FocusError");
+            if (focusEnabled && (enrolling || focus?.Ready != true)) return "VoxLock...";
             if (micFailed) return T("Signal") + incomingMuted;
             if (shout.Active)
                 return T("Call") + " · " + Measure(Mathf.Max(0, Mathf.CeilToInt(shout.EndsAt - now)), "Seconds") + "\n" + T("World") + ": " + worldListeners;
@@ -692,7 +767,7 @@ namespace SaltyProximityVoiceChat
             bool inputAllowed = playing && Application.isFocused && !Console.IsVisible() && !(Chat.instance && Chat.instance.HasFocus());
             bool noOne = inputAllowed && listeners == 0 && (mode == Mode.Hold || mode == Mode.Toggle) && Input.GetKey(key);
             bool callKey = inputAllowed && ShoutPressed();
-            bool display = playing && (shout.Active || showHud && (held || muted || deaf || noOne || micFailed || callKey));
+            bool display = playing && (shout.Active || showHud && (held || muted || deaf || noOne || micFailed || focusFailed && focusEnabled || callKey));
             if (hud.activeSelf != display) hud.SetActive(display);
             if (now >= refreshAt)
             {

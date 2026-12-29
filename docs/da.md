@@ -37,6 +37,8 @@ Automatisk lydstyrkejustering forstærker svag tale og begrænser lydtoppe. Redu
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Særligt** · Stemmeisolering (forsøg) (VoxLock + CAM++). Start optagelsen, og læs højt i 6 sekunder i et stille rum. Test før aktivering. **Optag stemmeprøve** → **Test mikrofon** → **Kun min stemme**. Profilen bliver på computeren. Filteret belaster processoren, giver forsinkelse og kan lade andre stemmer slippe igennem. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Slet profil**.
+
 **F8 → Tekststørrelse** · − / + · 90–120%
 
 **Kalibrer tærskel** · For stemmeaktivering skal du starte kalibreringen og forblive stille i 2,5 sekunder. Juster tærsklen og forsinkelsen efter tale, hvis det er nødvendigt.

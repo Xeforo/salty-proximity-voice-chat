@@ -25,6 +25,10 @@ namespace SaltyProximityVoiceChat
         internal int Tail = 250;
         internal bool Gated;
         internal Calibration Calibration;
+        internal VoiceSample Sample;
+        internal VoiceFocus Focus;
+        internal int Strictness;
+        readonly float[] isolated = new float[240];
         readonly Diagnostics log;
         long requested;
         bool first;
@@ -65,6 +69,7 @@ namespace SaltyProximityVoiceChat
 
         internal void Stop()
         {
+            if (clip) Focus?.Reset();
             if (!clip) return;
             log?.Log("mic_stop", 0, Diagnostics.Since(requested), first ? 1 : 0);
             Speech.Reset();
@@ -75,6 +80,7 @@ namespace SaltyProximityVoiceChat
 
         internal void ChangeRoute()
         {
+            Focus?.Reset();
             // Never send queued local speech or codec history to the whole world.
             int position = Microphone.GetPosition(device);
             if (position < 0) throw new InvalidOperationException("No microphone samples");
@@ -94,6 +100,7 @@ namespace SaltyProximityVoiceChat
             if (available > 2880)
             {
                 log?.Log("capture_skip", a: available - 2880);
+                Focus?.Reset();
                 leveler.Reset();
                 available = 2880;
                 cursor = (position - available + clip.samples) % clip.samples;
@@ -105,30 +112,41 @@ namespace SaltyProximityVoiceChat
                 if (!clip.GetData(input, cursor)) throw new InvalidOperationException("Microphone read failed");
                 cursor = (cursor + 480) % clip.samples;
                 available -= 480;
-                leveler.Process(input, pcm, Gain, AutoLevel, Suppression);
-                float gateRms = Math.Min(1, leveler.FilteredRms * Gain);
-                if (log != null && Time.realtimeSinceStartup >= nextLevelLog)
-                {
-                    nextLevelLog = Time.realtimeSinceStartup + .1f;
-                    log.Log("mic_level", 0, (int)(leveler.InputRms * 32767), (int)leveler.OutputRms,
-                        (int)(Gain * 100), (int)(leveler.Multiplier * 100), AutoLevel ? 1 : 0, (int)(leveler.FilteredRms * 32767));
-                }
-                if (Calibration != null)
-                {
-                    Calibration.Add(gateRms, Suppression > 0);
-                    continue;
-                }
-                if (!Speech.Evaluate(gateRms, Gated, Threshold, Tail))
-                {
-                    log?.Log("gate_closed", a: (int)(gateRms * 32767));
-                    continue;
-                }
-                long encode = Diagnostics.Tick;
-                int size = encoder.Encode(pcm, 0, pcm.Length, packet, offset, packet.Length - offset) + offset;
-                log?.Log("capture", 0, Diagnostics.Us(encode - read), Diagnostics.Since(encode), available,
-                    (int)leveler.OutputRms, leveler.Peak, leveler.Over);
-                send(size);
+                leveler.Filter(input, Suppression);
+                if (Sample != null) { Sample.Add(input); continue; }
+                if (Focus != null && Calibration == null) { Focus.Push(input, Strictness); continue; }
+                Encode(input, packet, offset, send, read, available);
             }
+            if (Sample != null || Calibration != null || Focus == null) return;
+            while (Focus.Pop(isolated)) Encode(isolated, packet, offset, send, Diagnostics.Tick, 0);
+        }
+
+        void Encode(float[] frame, byte[] packet, int offset, Action<int> send, long read, int available)
+        {
+            leveler.Level(frame, pcm, Gain, AutoLevel);
+            float gateRms = Math.Min(1, leveler.FilteredRms * Gain);
+            if (log != null && Time.realtimeSinceStartup >= nextLevelLog)
+            {
+                nextLevelLog = Time.realtimeSinceStartup + .1f;
+                if (Focus != null) log.Log("mic_focus", a: Focus.LastUs, b: Focus.Dropped);
+                log.Log("mic_level", 0, (int)(leveler.InputRms * 32767), (int)leveler.OutputRms,
+                    (int)(Gain * 100), (int)(leveler.Multiplier * 100), AutoLevel ? 1 : 0, (int)(leveler.FilteredRms * 32767));
+            }
+            if (Calibration != null)
+            {
+                Calibration.Add(gateRms, Suppression > 0);
+                return;
+            }
+            if (!Speech.Evaluate(gateRms, Gated, Threshold, Tail))
+            {
+                log?.Log("gate_closed", a: (int)(gateRms * 32767));
+                return;
+            }
+            long encode = Diagnostics.Tick;
+            int size = encoder.Encode(pcm, 0, pcm.Length, packet, offset, packet.Length - offset) + offset;
+            log?.Log("capture", 0, Diagnostics.Us(encode - read), Diagnostics.Since(encode), available,
+                (int)leveler.OutputRms, leveler.Peak, leveler.Over);
+            send(size);
         }
     }
 

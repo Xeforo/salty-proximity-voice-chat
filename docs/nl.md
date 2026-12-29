@@ -37,6 +37,8 @@ Automatische volumeaanpassing versterkt zachte spraak en beperkt pieken. Verlaag
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Speciaal** · Stemisolatie (experimenteel) (VoxLock + CAM++). Start de opname en lees 6 seconden hardop in een stille ruimte. Test voor gebruik. **Stem opnemen** → **Microfoon testen** → **Alleen mijn stem**. Het profiel blijft op deze computer. Het filter belast de processor, geeft vertraging en kan andere stemmen doorlaten. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Profiel verwijderen**.
+
 **F8 → Tekstgrootte** · − / + · 90–120%
 
 **Drempel kalibreren** · Voor stemactivering start u de kalibratie en blijft u 2,5 seconden stil. Pas indien nodig de drempelwaarde en de vertraging na spraak aan.

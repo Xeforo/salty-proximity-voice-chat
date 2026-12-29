@@ -1,3 +1,10 @@
+## 0.9.4
+
+- Added **F8 → Special → Only my voice**. Experimental voice isolation is off by default. Record a six-second sample, test locally with headphones and adjust verification strictness.
+- VoxLock and CAM++ run locally on a background thread. Isolation adds latency and CPU load and may let other voices through. If the profile or model cannot load while isolation is enabled, transmission stops.
+- Keep `BepInEx/SaltyVoicePrivate/` private. Use **Delete profile** to remove the saved voice features.
+- Updated all 36 guides. Existing settings and voice packets remain compatible with 0.9.3.
+
 ## 0.9.3
 
 - Added local RNNoise microphone noise suppression for Windows, Proton and Linux x86-64. Enabled by default under F8 → Microphone.

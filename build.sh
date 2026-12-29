@@ -9,6 +9,7 @@ csc=${csc%]}/${sdk%% *}/Roslyn/bincore/csc.dll
 out=dist/BepInEx/plugins/SaltyProximityVoiceChat
 mkdir -p "$out" obj
 bash build-rnnoise.sh
+bash build-focus.sh
 commit=0043b77835c7e9d75aacb426fdb39f4ce5c5cc89
 if [[ ! -f obj/source.zip ]]; then
   curl -fsSL "https://codeload.github.com/lostromb/concentus/zip/$commit" -o obj/source.zip

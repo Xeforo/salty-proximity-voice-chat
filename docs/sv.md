@@ -37,6 +37,8 @@ Automatisk volymjustering ökar tyst tal och begränsar toppar. Minska förstär
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Special** · Röstisolering (experimentell) (VoxLock + CAM++). Starta inspelningen och läs högt i 6 sekunder i ett tyst rum. Testa innan du aktiverar. **Spela in röstprov** → **Testa mikrofonen** → **Bara min röst**. Profilen sparas på datorn. Filtret belastar processorn, ger fördröjning och kan släppa igenom andras röster. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Ta bort profil**.
+
 **F8 → Textstorlek** · − / + · 90–120%
 
 **Kalibrera tröskeln** · För röstaktivering, starta kalibreringen och håll tyst i 2,5 sekunder. Justera tröskeln och fördröjningen efter tal om det behövs.

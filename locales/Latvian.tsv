@@ -92,3 +92,17 @@ Acoustics	Akustika
 Advanced	Papildu iestatījumi
 Bindings	Taustiņu piesaiste
 Display	Rādījumi
+Special	Īpaši
+Isolation	Balss izolēšana (eksperimentāla)
+OnlyMe	Tikai mana balss
+Strictness	Pārbaudes stingrība
+RecordVoice	Ierakstīt paraugu
+CancelVoice	Atcelt
+DeleteVoice	Dzēst profilu
+NoVoice	Nav balss profila
+VoiceReady	Balss profils gatavs
+FocusError	Izolēšana neizdevās. Pārbaudi profilu izvēlnē F8.
+RetryVoice	Mēģini vēlreiz klusumā, nepārslogojot mikrofonu.
+FocusHint	Sāc ierakstu un klusā telpā 6 sekundes lasi balsī. Pirms ieslēgšanas izmēģini.
+ReadAloud	Virs ziemeļu jūras aust saule. Šodien dosimies ceļā, izpētīsim jaunas zemes un uzcelsim cietoksni.
+FocusPrivacy	Profils paliek šajā datorā. Filtrs noslogo procesoru, palielina aizkavi un var laist cauri citas balsis.

@@ -37,6 +37,8 @@ El ajuste automático del volumen potencia el habla tranquila y limita los picos
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Especial** · Aislamiento de voz (experimental) (VoxLock + CAM++). Inicia la grabación y lee en voz alta durante 6 segundos en silencio. Haz una prueba antes de activar. **Grabar muestra** → **Probar micrófono** → **Solo mi voz**. El perfil se guarda en este equipo. El filtro aumenta el uso de CPU y la latencia y puede dejar pasar otras voces. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Eliminar perfil**.
+
 **F8 → Tamaño del texto** · − / + · 90–120%
 
 **Calibrar umbral** · Para activación por voz, inicie la calibración y permanezca en silencio durante 2,5 segundos. Ajuste el umbral y la duración de transmisión tras hablar si es necesario.

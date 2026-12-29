@@ -92,3 +92,17 @@ Acoustics	Akusztika
 Advanced	Speciális
 Bindings	Billentyűkiosztás
 Display	Megjelenítés
+Special	Speciális
+Isolation	Hang elkülönítése (kísérleti)
+OnlyMe	Csak a saját hangom
+Strictness	Ellenőrzés szigorúsága
+RecordVoice	Hangminta felvétele
+CancelVoice	Mégse
+DeleteVoice	Profil törlése
+NoVoice	Nincs hangprofil
+VoiceReady	A hangprofil elkészült
+FocusError	Hiba az elkülönítéskor. Ellenőrizd a profilt az F8 menüben.
+RetryVoice	Próbáld újra csendben, a mikrofon túlvezérlése nélkül.
+FocusHint	Indítsd el a felvételt, és olvass fel hangosan 6 másodpercig csendes helyen. Bekapcsolás előtt teszteld.
+ReadAloud	Felkel a nap az északi tenger felett. Ma útra kelünk, új földeket fedezünk fel, és erődöt építünk.
+FocusPrivacy	A profil ezen a gépen marad. A szűrő terheli a processzort, növeli a késést, és mások hangját is átengedheti.

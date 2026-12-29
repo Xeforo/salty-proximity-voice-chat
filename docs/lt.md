@@ -37,6 +37,8 @@ Automatinis garsumo reguliavimas sustiprina tylią kalbą ir apriboja garsumo š
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Specialūs** · Balso išskyrimas (bandomasis) (VoxLock + CAM++). Pradėk įrašymą ir tylioje patalpoje garsiai skaityk 6 sekundes. Prieš įjungdamas išbandyk. **Įrašyti pavyzdį** → **Išbandyti mikrofoną** → **Tik mano balsas**. Profilis lieka šiame kompiuteryje. Filtras apkrauna procesorių, didina delsą ir gali praleisti kitų žmonių balsus. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Ištrinti profilį**.
+
 **F8 → Teksto dydis** · − / + · 90–120%
 
 **Kalibruoti slenkstį** · Norėdami suaktyvinti balsu, pradėkite kalibravimą ir tylėkite 2,5 sekundės. Jei reikia, pakoreguokite slenkstį ir delsą po kalbos.

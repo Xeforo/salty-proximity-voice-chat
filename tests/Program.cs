@@ -157,6 +157,7 @@ leveler.Process(twoChannel, autoPcm, 1, false);
 if (autoPcm.Any(x => x != 327)) throw new Exception("Stereo mic downmix");
 Console.WriteLine("OK: mic leveling, first-sample peak control, noise floor, manual bypass and stereo mic");
 NoiseTests.Run();
+FocusTests.Run();
 float previous = 1;
 for (int i = 0; i <= 600; i++)
 {

@@ -92,3 +92,17 @@ Acoustics	Hljómburður
 Advanced	Ítarlegt
 Bindings	Lyklastillingar
 Display	Birting
+Special	Sérstakt
+Isolation	Raddsíun (tilraun)
+OnlyMe	Aðeins mín rödd
+Strictness	Nákvæmni greiningar
+RecordVoice	Taka upp raddsýni
+CancelVoice	Hætta við
+DeleteVoice	Eyða raddsniði
+NoVoice	Ekkert raddsnið
+VoiceReady	Raddsnið tilbúið
+FocusError	Síun mistókst. Athugaðu raddsnið í F8.
+RetryVoice	Reyndu aftur í kyrrð án þess að tala of hátt.
+FocusHint	Byrjaðu upptöku og lestu upphátt í 6 sekúndur í kyrrð. Prófaðu áður en þú virkjar síuna.
+ReadAloud	Sólin rís yfir hafinu í norðri. Í dag leggjum við af stað til að kanna ný lönd og reisa virki.
+FocusPrivacy	Raddsniðið er á þessari tölvu. Sían eykur álag á örgjörva og töf og getur hleypt öðrum röddum í gegn.

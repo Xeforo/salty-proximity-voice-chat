@@ -37,6 +37,8 @@ Automātiskā skaļuma regulēšana uzlabo klusu runu un ierobežo maksimumus. S
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Īpaši** · Balss izolēšana (eksperimentāla) (VoxLock + CAM++). Sāc ierakstu un klusā telpā 6 sekundes lasi balsī. Pirms ieslēgšanas izmēģini. **Ierakstīt paraugu** → **Pārbaudīt mikrofonu** → **Tikai mana balss**. Profils paliek šajā datorā. Filtrs noslogo procesoru, palielina aizkavi un var laist cauri citas balsis. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Dzēst profilu**.
+
 **F8 → Teksta lielums** · − / + · 90–120%
 
 **Kalibrēt slieksni** · Lai aktivizētu balsi, sāciet kalibrēšanu un klusējiet 2,5 sekundes. Ja nepieciešams, pielāgojiet slieksni un aizkavi pēc runas.

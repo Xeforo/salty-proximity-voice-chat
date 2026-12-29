@@ -92,3 +92,17 @@ Acoustics	Akustik
 Advanced	Avancerat
 Bindings	Tangentbindningar
 Display	Visning
+Special	Special
+Isolation	Röstisolering (experimentell)
+OnlyMe	Bara min röst
+Strictness	Kontrollens strikthet
+RecordVoice	Spela in röstprov
+CancelVoice	Avbryt
+DeleteVoice	Ta bort profil
+NoVoice	Ingen röstprofil
+VoiceReady	Röstprofilen är klar
+FocusError	Isolering misslyckades. Kontrollera profilen i F8.
+RetryVoice	Försök igen i tyst miljö utan överstyrning.
+FocusHint	Starta inspelningen och läs högt i 6 sekunder i ett tyst rum. Testa innan du aktiverar.
+ReadAloud	Solen går upp över havet i norr. I dag ska vi ge oss av, utforska nya länder och bygga en fästning.
+FocusPrivacy	Profilen sparas på datorn. Filtret belastar processorn, ger fördröjning och kan släppa igenom andras röster.

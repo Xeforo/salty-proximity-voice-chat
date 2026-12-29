@@ -37,6 +37,8 @@ Die automatische Lautstärkeanpassung verstärkt leise Sprache und begrenzt Laut
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Spezial** · Stimmisolation (experimentell) (VoxLock + CAM++). Starte die Aufnahme und lies in Ruhe 6 Sekunden laut vor. Teste das Ergebnis vor dem Einschalten. **Stimmprobe aufnehmen** → **Mikrofon testen** → **Nur meine Stimme**. Das Profil bleibt auf diesem Computer. Der Filter erhöht CPU-Last und Verzögerung und kann fremde Stimmen durchlassen. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Profil löschen**.
+
 **F8 → Textgröße** · − / + · 90–120%
 
 **Schwelle kalibrieren** · Starten Sie zur Sprachaktivierung die Kalibrierung und bleiben Sie 2,5 Sekunden lang stumm. Passen Sie bei Bedarf den Schwellenwert und die Verzögerung nach dem Sprechen an.

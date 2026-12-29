@@ -37,6 +37,8 @@ La regolazione automatica del volume migliora il parlato a bassa voce e limita i
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Speciale** · Isolamento vocale (sperimentale) (VoxLock + CAM++). Avvia la registrazione e leggi ad alta voce per 6 secondi in silenzio. Prova prima di attivare. **Registra campione** → **Prova il microfono** → **Solo la mia voce**. Il profilo resta sul computer. Il filtro aumenta il carico della CPU e la latenza e può lasciar passare altre voci. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Elimina profilo**.
+
 **F8 → Dimensione testo** · − / + · 90–120%
 
 **Calibra soglia** · Per l'attivazione vocale, avvia la calibrazione e rimani in silenzio per 2,5 secondi. Se necessario, regolare la soglia e il ritardo dopo il parlato.

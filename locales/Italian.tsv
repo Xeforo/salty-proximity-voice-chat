@@ -92,3 +92,17 @@ Acoustics	Acustica
 Advanced	Avanzate
 Bindings	Assegnazione tasti
 Display	Visualizzazione
+Special	Speciale
+Isolation	Isolamento vocale (sperimentale)
+OnlyMe	Solo la mia voce
+Strictness	Rigore del controllo
+RecordVoice	Registra campione
+CancelVoice	Annulla
+DeleteVoice	Elimina profilo
+NoVoice	Nessun profilo vocale
+VoiceReady	Profilo vocale pronto
+FocusError	Isolamento non riuscito. Controlla il profilo in F8.
+RetryVoice	Riprova in silenzio senza saturare il microfono.
+FocusHint	Avvia la registrazione e leggi ad alta voce per 6 secondi in silenzio. Prova prima di attivare.
+ReadAloud	Il sole sorge sul mare del nord. Oggi partiremo per esplorare nuove terre e costruire una fortezza.
+FocusPrivacy	Il profilo resta sul computer. Il filtro aumenta il carico della CPU e la latenza e può lasciar passare altre voci.

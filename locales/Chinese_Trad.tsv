@@ -92,3 +92,17 @@ Acoustics	音效
 Advanced	進階
 Bindings	按鍵設定
 Display	顯示
+Special	特殊
+Isolation	人聲分離（實驗性）
+OnlyMe	只保留我的聲音
+Strictness	驗證嚴格度
+RecordVoice	錄製樣本
+CancelVoice	取消
+DeleteVoice	刪除聲紋
+NoVoice	尚無聲紋
+VoiceReady	聲紋已就緒
+FocusError	分離失敗，請按 F8 檢查聲紋。
+RetryVoice	請在安靜的環境中重試，避免麥克風過載。
+FocusHint	開始錄音後，在安靜的環境中朗讀 6 秒。啟用前請先測試。
+ReadAloud	太陽從北方的海面升起。今天我們將揚帆遠航，探索新的土地，建造一座堅固的堡壘。
+FocusPrivacy	聲紋只儲存在本機。此功能會增加處理器負載和延遲，其他人的聲音仍有可能傳出。

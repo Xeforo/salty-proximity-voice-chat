@@ -37,6 +37,8 @@ Le réglage automatique du volume amplifie les voix faibles et limite les pics. 
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Spécial** · Isolation de la voix (expérimental) (VoxLock + CAM++). Lancez l’enregistrement et lisez à voix haute pendant 6 secondes au calme. Testez avant d’activer. **Enregistrer ma voix** → **Tester le micro** → **Ma voix uniquement**. Le profil reste sur cet ordinateur. Le filtre sollicite le processeur, ajoute de la latence et peut laisser passer d’autres voix. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Supprimer le profil**.
+
 **F8 → Taille du texte** · − / + · 90–120%
 
 **Calibrer le seuil** · Pour l'activation vocale, démarrez l'étalonnage et restez silencieux pendant 2,5 secondes. Ajustez le seuil et le délai après la parole si nécessaire.

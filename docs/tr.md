@@ -37,6 +37,8 @@ Otomatik seviye ayarı, alçak sesle konuşmayı güçlendirir ve ani ses yükse
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Özel** · Ses yalıtımı (deneysel) (VoxLock + CAM++). Kaydı başlat ve sessiz bir yerde 6 saniye sesli oku. Etkinleştirmeden önce dene. **Ses örneği kaydet** → **Mikrofonu test et** → **Yalnızca benim sesim**. Profil bu bilgisayarda kalır. Filtre işlemci yükünü ve gecikmeyi artırır, başka sesleri de geçirebilir. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Profili sil**.
+
 **F8 → Metin boyutu** · − / + · %90–120
 
 **Eşiği kalibre et** · Sesli aktivasyon için kalibrasyonu başlatın ve 2,5 saniye sessiz kalın. Gerekirse eşiği ve konuşma sonrası gecikmeyi ayarlayın.

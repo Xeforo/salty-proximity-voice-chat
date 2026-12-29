@@ -92,3 +92,17 @@ Acoustics	Acoustics
 Advanced	Advanced
 Bindings	Key bindings
 Display	Display
+Special	Special
+Isolation	Voice isolation (experimental)
+OnlyMe	Only my voice
+Strictness	Verification strictness
+RecordVoice	Record sample
+CancelVoice	Cancel
+DeleteVoice	Delete profile
+NoVoice	No voice profile
+VoiceReady	Voice profile ready
+FocusError	Isolation failed. Check your profile in F8.
+RetryVoice	Try again in a quiet room without clipping.
+FocusHint	Select Record sample and read aloud for 6 seconds in a quiet room. Test before enabling.
+ReadAloud	The sun is rising over the northern sea. Today we will set sail, explore new lands and build a fortress.
+FocusPrivacy	The profile stays on this computer. The filter uses extra CPU, adds delay and may let other voices through.

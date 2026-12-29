@@ -92,3 +92,17 @@ Acoustics	Akustyka
 Advanced	Zaawansowane
 Bindings	Przypisanie klawiszy
 Display	Wyświetlanie
+Special	Specjalne
+Isolation	Izolacja głosu (eksperymentalna)
+OnlyMe	Tylko mój głos
+Strictness	Rygor weryfikacji
+RecordVoice	Nagraj próbkę
+CancelVoice	Anuluj
+DeleteVoice	Usuń profil
+NoVoice	Brak profilu głosu
+VoiceReady	Profil głosu gotowy
+FocusError	Błąd izolacji. Sprawdź profil pod F8.
+RetryVoice	Spróbuj ponownie w ciszy, bez przesterowania.
+FocusHint	Rozpocznij nagrywanie i czytaj na głos przez 6 sekund w ciszy. Przetestuj przed włączeniem.
+ReadAloud	Nad północnym morzem wschodzi słońce. Dziś wyruszymy w podróż, odkryjemy nowe ziemie i zbudujemy twierdzę.
+FocusPrivacy	Profil pozostaje na tym komputerze. Filtr obciąża procesor, dodaje opóźnienie i może przepuszczać inne głosy.

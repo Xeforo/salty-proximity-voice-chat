@@ -37,6 +37,8 @@ Automatisk volumjustering øker stille tale og begrenser topper. Reduser forster
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Spesielt** · Stemmeisolering (forsøk) (VoxLock + CAM++). Start opptaket og les høyt i 6 sekunder i et stille rom. Test før aktivering. **Ta opp stemmeprøve** → **Test mikrofonen** → **Bare min stemme**. Profilen blir på datamaskinen. Filteret belaster prosessoren, gir forsinkelse og kan slippe gjennom andre stemmer. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Slett profil**.
+
 **F8 → Tekststørrelse** · − / + · 90–120%
 
 **Kalibrer terskelen** · For stemmeaktivering, start kalibrering og hold deg stille i 2,5 sekunder. Juster terskelen og forsinkelsen etter tale om nødvendig.

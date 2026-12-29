@@ -4,9 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace SaltyProximityVoiceChat
 {
-    // One instance per capture stream. Load only the library beside the plugin,
-    // including when a mod manager installs it outside the game directory.
-    internal sealed class NeuralFilter : IDisposable
+    internal sealed class PluginLibrary : IDisposable
     {
         [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern IntPtr LoadLibraryW(string path);
         [DllImport("kernel32", ExactSpelling = true)] static extern IntPtr GetProcAddress(IntPtr lib, string name);
@@ -14,14 +12,41 @@ namespace SaltyProximityVoiceChat
         [DllImport("libdl.so.2")] static extern IntPtr dlopen(string path, int flags);
         [DllImport("libdl.so.2")] static extern IntPtr dlsym(IntPtr lib, string name);
         [DllImport("libdl.so.2")] static extern int dlclose(IntPtr lib);
+        readonly bool windows = Environment.OSVersion.Platform == PlatformID.Win32NT;
+        IntPtr library;
+
+        internal PluginLibrary(string directory, string name)
+        {
+            string path = Path.Combine(Path.GetFullPath(directory), windows ? name + ".dll" : "lib" + name + ".so");
+            library = windows ? LoadLibraryW(path) : dlopen(path, 2);
+            if (library == IntPtr.Zero) throw new DllNotFoundException(Path.GetFileName(path));
+        }
+
+        internal T Resolve<T>(string name) where T : Delegate
+        {
+            var address = windows ? GetProcAddress(library, name) : dlsym(library, name);
+            if (address == IntPtr.Zero) throw new EntryPointNotFoundException(name);
+            return Marshal.GetDelegateForFunctionPointer<T>(address);
+        }
+
+        public void Dispose()
+        {
+            if (library == IntPtr.Zero) return;
+            if (windows) FreeLibrary(library); else dlclose(library);
+            library = IntPtr.Zero;
+        }
+    }
+
+    internal sealed class NeuralFilter : IDisposable
+    {
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int FrameSize();
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate IntPtr Create(IntPtr model);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Init(IntPtr state, IntPtr model);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate void Destroy(IntPtr state);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate float Run(IntPtr state, [Out] float[] output, [In] float[] input);
 
-        readonly bool windows = Environment.OSVersion.Platform == PlatformID.Win32NT;
-        IntPtr library, state;
+        readonly PluginLibrary library;
+        IntPtr state;
         readonly Init init;
         readonly Destroy destroy;
         readonly Run run;
@@ -36,25 +61,16 @@ namespace SaltyProximityVoiceChat
         int offset;
         bool active;
 
-        T Resolve<T>(string name) where T : Delegate
-        {
-            var address = windows ? GetProcAddress(library, name) : dlsym(library, name);
-            if (address == IntPtr.Zero) throw new EntryPointNotFoundException(name);
-            return Marshal.GetDelegateForFunctionPointer<T>(address);
-        }
-
         internal NeuralFilter(string directory)
         {
-            string path = Path.Combine(Path.GetFullPath(directory), windows ? "salty_rnnoise.dll" : "libsalty_rnnoise.so");
-            library = windows ? LoadLibraryW(path) : dlopen(path, 2);
-            if (library == IntPtr.Zero) throw new DllNotFoundException(Path.GetFileName(path));
+            library = new PluginLibrary(directory, "salty_rnnoise");
             try
             {
-                if (Resolve<FrameSize>("rnnoise_get_frame_size")() != Frame) throw new InvalidOperationException("RNNoise frame size");
-                init = Resolve<Init>("rnnoise_init");
-                destroy = Resolve<Destroy>("rnnoise_destroy");
-                run = Resolve<Run>("rnnoise_process_frame");
-                state = Resolve<Create>("rnnoise_create")(IntPtr.Zero);
+                if (library.Resolve<FrameSize>("rnnoise_get_frame_size")() != Frame) throw new InvalidOperationException("RNNoise frame size");
+                init = library.Resolve<Init>("rnnoise_init");
+                destroy = library.Resolve<Destroy>("rnnoise_destroy");
+                run = library.Resolve<Run>("rnnoise_process_frame");
+                state = library.Resolve<Create>("rnnoise_create")(IntPtr.Zero);
                 if (state == IntPtr.Zero) throw new InvalidOperationException("RNNoise model initialization failed");
             }
             catch { Dispose(); throw; }
@@ -117,9 +133,7 @@ namespace SaltyProximityVoiceChat
         {
             if (state != IntPtr.Zero) destroy(state);
             state = IntPtr.Zero;
-            if (library == IntPtr.Zero) return;
-            if (windows) FreeLibrary(library); else dlclose(library);
-            library = IntPtr.Zero;
+            library.Dispose();
             active = false;
         }
     }

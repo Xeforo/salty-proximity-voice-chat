@@ -37,6 +37,8 @@ Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Drag
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Sérstakt** · Raddsíun (tilraun) (VoxLock + CAM++). Byrjaðu upptöku og lestu upphátt í 6 sekúndur í kyrrð. Prófaðu áður en þú virkjar síuna. **Taka upp raddsýni** → **Prófa hljóðnema** → **Aðeins mín rödd**. Raddsniðið er á þessari tölvu. Sían eykur álag á örgjörva og töf og getur hleypt öðrum röddum í gegn. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Eyða raddsniði**.
+
 **F8 → Textastærð** · − / + · 90–120%
 
 **Kvarða þröskuld** · Fyrir raddvirkjun, byrjaðu kvörðun og vertu hljóður í 2,5 sekúndur. Stilltu þröskuldinn og seinkun eftir ræðu ef þörf krefur.

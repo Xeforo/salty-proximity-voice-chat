@@ -92,3 +92,17 @@ Acoustics	Akustik
 Advanced	Gelişmiş
 Bindings	Tuş atamaları
 Display	Görünüm
+Special	Özel
+Isolation	Ses yalıtımı (deneysel)
+OnlyMe	Yalnızca benim sesim
+Strictness	Doğrulama hassasiyeti
+RecordVoice	Ses örneği kaydet
+CancelVoice	İptal
+DeleteVoice	Profili sil
+NoVoice	Ses profili yok
+VoiceReady	Ses profili hazır
+FocusError	Yalıtım başarısız. F8 ile profili kontrol et.
+RetryVoice	Sessiz bir yerde mikrofonu aşırı yüklemeden tekrar dene.
+FocusHint	Kaydı başlat ve sessiz bir yerde 6 saniye sesli oku. Etkinleştirmeden önce dene.
+ReadAloud	Kuzey denizinin üzerinde güneş doğuyor. Bugün yeni toprakları keşfetmek ve bir kale inşa etmek için yola çıkacağız.
+FocusPrivacy	Profil bu bilgisayarda kalır. Filtre işlemci yükünü ve gecikmeyi artırır, başka sesleri de geçirebilir.

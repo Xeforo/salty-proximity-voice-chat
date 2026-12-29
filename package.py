@@ -90,7 +90,7 @@ def guides(root):
             raise ValueError(f'Ambiguous directions or modes: {path}')
         page = docs / f'{code}.md'
         text = page.read_text(encoding='utf-8')
-        for key in ('Noise', 'TextSize'):
+        for key in ('Noise', 'TextSize', 'Special', 'OnlyMe'):
             if current[key] not in text:
                 raise ValueError(f'Missing UI label in guide: {page}: {key}')
         if not all(token in text for token in ('F8', 'F9', 'F10', 'MaxRadius', 'AllowShout', 'Enabled = false',
@@ -140,6 +140,10 @@ def build():
     common = {plugin / name: dist / plugin / name for name in ('SaltyProximityVoiceChat.dll', 'Concentus.dll', 'LICENSE', 'LICENSE-Concentus.txt')}
     for name in ('salty_rnnoise.dll', 'libsalty_rnnoise.so', 'LICENSE-RNNoise.txt'):
         common[plugin / name] = dist / plugin / name
+    for name in ('salty_focus.dll', 'libsalty_focus.so', 'salty_ort.dll', 'libsalty_ort.so',
+                 'enroll.onnx', 'chunk_int8.onnx', 'camp.onnx', 'LICENSE-Apache.txt',
+                 'LICENSE-ONNXRuntime.txt', 'ThirdPartyNotices.txt', 'FOCUS.txt'):
+        common[plugin / 'Focus' / name] = dist / plugin / 'Focus' / name
     common.update({plugin / 'docs' / path.name: path for path in guides(root)})
     archives = {
         'SaltyProximityVoiceChat.zip': {

@@ -39,6 +39,8 @@ Mic ± · Piwôdwa — Automatic volume adjustment boosts quiet speech and limit
 
 **RNNoise** (default, 20 ms) runs locally on Windows/Proton and Linux x86-64. Uncheck it for the original filter (5 ms). A disabled checkbox indicates fallback to that filter. At 0% both are bypassed. Recalibrate voice activation after changing filters.
 
+**F8 → Special** · Voice isolation (experimental) (VoxLock + CAM++). Select Record sample and read aloud for 6 seconds in a quiet room. Test before enabling. **Record sample** → **Kwagwatsido mic** → **Only my voice**. The profile stays on this computer. The filter uses extra CPU, adds delay and may let other voices through. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Delete profile**.
+
 **F8 → Text size** · − / + · 90–120%
 
 **Alômsagw · dB** · Alômsagw → Chigabi 2.5 s → dB — For voice activation, start calibration and stay silent for 2.5 seconds. Adjust the threshold and the delay after speech if needed.

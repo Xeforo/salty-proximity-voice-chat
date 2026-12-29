@@ -37,6 +37,8 @@ Az automatikus hangerő-beállítás növeli a halk beszédet és korlátozza a 
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Speciális** · Hang elkülönítése (kísérleti) (VoxLock + CAM++). Indítsd el a felvételt, és olvass fel hangosan 6 másodpercig csendes helyen. Bekapcsolás előtt teszteld. **Hangminta felvétele** → **Mikrofon kipróbálása** → **Csak a saját hangom**. A profil ezen a gépen marad. A szűrő terheli a processzort, növeli a késést, és mások hangját is átengedheti. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Profil törlése**.
+
 **F8 → Szövegméret** · − / + · 90–120%
 
 **Küszöb kalibrálása** · Hangos aktiváláshoz indítsa el a kalibrálást, és maradjon csendben 2,5 másodpercig. Ha szükséges, állítsa be a küszöböt és a beszéd utáni késleltetést.

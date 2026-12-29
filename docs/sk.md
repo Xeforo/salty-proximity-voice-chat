@@ -37,6 +37,8 @@ Automatické nastavenie hlasitosti zosilňuje tichú reč a obmedzuje špičky. 
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Špeciálne** · Izolácia hlasu (experimentálna) (VoxLock + CAM++). Spustite záznam a čítajte nahlas 6 sekúnd v tichej miestnosti. Pred zapnutím vyskúšajte. **Nahrať vzorku** → **Vyskúšať mikrofón** → **Iba môj hlas**. Profil zostáva v tomto počítači. Filter zaťažuje procesor, zvyšuje oneskorenie a môže prepustiť cudzie hlasy. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Odstrániť profil**.
+
 **F8 → Veľkosť textu** · − / + · 90–120%
 
 **Kalibrovať prah** · Ak chcete aktivovať hlas, spustite kalibráciu a zostaňte ticho na 2,5 sekundy. V prípade potreby upravte prah a dobeh po dohovorení.

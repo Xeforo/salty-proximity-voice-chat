@@ -37,6 +37,8 @@ Reglarea automată a volumului sporește vorbirea liniștită și limitează vâ
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Special** · Izolarea vocii (experimentală) (VoxLock + CAM++). Pornește înregistrarea și citește cu voce tare 6 secunde în liniște. Testează înainte de activare. **Înregistrează o mostră** → **Testează microfonul** → **Doar vocea mea**. Profilul rămâne pe acest computer. Filtrul solicită procesorul, introduce întârziere și poate lăsa să treacă alte voci. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Șterge profilul**.
+
 **F8 → Mărimea textului** · − / + · 90–120%
 
 **Calibrează pragul** · Pentru activarea vocală, începeți calibrarea și rămâneți tăcut timp de 2,5 secunde. Ajustați pragul și întârzierea după vorbire, dacă este necesar.

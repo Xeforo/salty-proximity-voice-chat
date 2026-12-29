@@ -37,6 +37,8 @@ Automaattinen äänenvoimakkuuden säätö lisää hiljaista puhetta ja rajoitta
 
 **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
+**F8 → Erikoiset** · Äänen eristys (kokeellinen) (VoxLock + CAM++). Aloita tallennus ja lue ääneen 6 sekuntia hiljaisessa tilassa. Testaa ennen käyttöönottoa. **Tallenna ääninäyte** → **Testaa mikrofonia** → **Vain oma ääneni**. Profiili säilyy tällä tietokoneella. Suodatin lisää suorittimen kuormaa ja viivettä ja voi päästää muita ääniä läpi. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Poista profiili**.
+
 **F8 → Tekstin koko** · − / + · 90–120%
 
 **Kalibroi kynnys** · Ääniaktivointia varten käynnistä kalibrointi ja ole hiljaa 2,5 sekuntia. Säädä kynnystä ja viivettä puheen jälkeen tarvittaessa.
