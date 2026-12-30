@@ -48,7 +48,7 @@ namespace SaltyProximityVoiceChat
                 if (keys[i].Value == shoutKey.Value) shoutKey.Value = KeyCode.None;
             selectedDevice = Config.Bind("Voice", "Microphone", "", "Blank uses the default input");
             transmit = Config.Bind("Voice", "Mode", Mode.Open, "Hold, Toggle, Voice, Open (automatically transmits to nearby listeners)");
-            rangeSetting = Config.Bind("Voice", "Radius", 60f, "Metres, 3 to 60");
+            rangeSetting = Config.Bind("Voice", "Radius", VoiceRange.Default, "Metres, 3 to 240");
             fullSetting = Config.Bind("Voice", "FullVolumeMeters", 3f, "Distance before attenuation");
             volumeSetting = Config.Bind("Voice", "Volume", 1f, "Incoming volume, 0 to 3");
             bufferSetting = Config.Bind("Voice", "BufferMs", 30, "10 to 80 ms, steps of 10");
@@ -78,7 +78,7 @@ namespace SaltyProximityVoiceChat
             key = talkKey.Value;
             device = selectedDevice.Value;
             mode = transmit.Value;
-            radius = Mathf.Clamp(rangeSetting.Value, 3, 60);
+            radius = Mathf.Clamp(rangeSetting.Value, VoiceRange.Minimum, VoiceRange.Maximum);
             fullRange = Mathf.Clamp(fullSetting.Value, 0, radius - 1);
             volume = Mathf.Clamp(volumeSetting.Value, 0, 3);
             autoLevel = autoLevelSetting.Value;

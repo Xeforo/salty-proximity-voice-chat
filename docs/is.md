@@ -10,7 +10,7 @@ Lokaðu leiknum. Settu upp BepInExPack Valheim og viðbótina í r2modman. Flytt
 
 Þegar þú uppfærir skaltu fjarlægja gamla viðbótina fyrst. Haltu stillingarskránni þinni: `BepInEx/config/salty.proximitychat.cfg`
 
-**Viðmótið fylgir leiktungumálinu. Hljóðneminn er sjálfgefið opinn. Öll hljóð, þar á meðal bakgrunnshljóð, eru send sjálfkrafa til nálægra hlustenda innan 60 metra.**
+**Viðmótið fylgir leiktungumálinu. Hljóðneminn er sjálfgefið opinn. Öll hljóð, þar á meðal bakgrunnshljóð, eru send sjálfkrafa til nálægra hlustenda innan 120 metra.**
 
 ## Sjálfgefnir takkar
 
@@ -80,11 +80,11 @@ Settu upp sama pakka með BepInEx á þjóninum til að setja algengar reglur. R
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` setur hámarksdrægi venjulegs tals, 3–60 m. `AllowShout = false` slekkur á sendingu og móttöku heimskalla í samhæfum biðlurum.
+`MaxRadius` setur hámarksdrægi venjulegs tals, 3–240 m. `AllowShout = false` slekkur á sendingu og móttöku heimskalla í samhæfum biðlurum.
 
 Samhæfðir viðskiptavinir nota þessar reglur án þess að breyta vistuðum stillingum þeirra. Eldri eða breyttir viðskiptavinir geta hunsað þá. Netþjónareglur hafa aðeins verið prófaðar með hermuðum tengingum.
 
@@ -95,7 +95,7 @@ Lokaðu leiknum áður en þú breytir þessari skrá. Eftirfarandi gildi eru sj
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

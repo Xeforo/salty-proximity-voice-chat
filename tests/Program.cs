@@ -159,12 +159,18 @@ if (autoPcm.Any(x => x != 327)) throw new Exception("Stereo mic downmix");
 Console.WriteLine("OK: mic leveling, first-sample peak control, noise floor, manual bypass and stereo mic");
 NoiseTests.Run();
 FocusTests.Run();
-float previous = 1;
-for (int i = 0; i <= 600; i++)
+foreach (int radius in new[] { 3, 60, 120, 240 })
 {
-    float v = Acoustics.Falloff(i * .1f, 2, 60);
-    if (v > previous || v < 0 || (i <= 20 && v != 1) || i == 600 && v != 0) throw new Exception("Distance");
-    previous = v;
+    float previous = 1;
+    for (int i = 0; i <= radius * 10 + 1; i++)
+    {
+        float v = Acoustics.Falloff(i * .1f, 2, radius);
+        if (!float.IsFinite(v) || v > previous || v < 0 || (i <= 20 && v != 1) || (v > 0) != (i < radius * 10))
+            throw new Exception($"Distance: {i/10f} m, radius {radius}");
+        previous = v;
+    }
+    if (radius >= 60 && (Acoustics.Falloff(radius / 2, 3, radius) < .25f || Acoustics.Cutoff(0, radius / 2, false, radius) < 10000))
+        throw new Exception("Voice too faint or muffled halfway through extended range");
 }
 float wood = Acoustics.Obstruction(.53f, 0, 0), stone = Acoustics.Obstruction(.22f, 0, 0);
 float gap = Acoustics.Obstruction(.53f, 2, .5f);
@@ -304,8 +310,11 @@ Console.WriteLine("OK: explicit press, 10 s / 1000 frames, release, mute, 60 s c
 
 packet[1] = 80; packet[2] = 67; packet[3] = Wire.Hello; packet[4] = 60;
 if (!Wire.Valid(packet, 5) || Wire.Valid(packet, 4) || Wire.Valid(packet, 6)) throw new Exception("Hello length");
-packet[4] = 61;
-if (Wire.Valid(packet, 5)) throw new Exception("Hello range");
+for (int metres = 0; metres <= byte.MaxValue; metres++)
+{
+    packet[4] = (byte)metres;
+    if (Wire.Valid(packet, 5) != (metres >= 3 && metres <= 240)) throw new Exception("Hello range");
+}
 packet[3] = Wire.Shout;
 Wire.Write(packet, 4, 65535);
 Wire.Write(packet, 6, 999);

@@ -10,7 +10,7 @@
 
 업그레이드할 때 먼저 이전 플러그인을 제거하세요. 구성 파일을 유지하십시오. `BepInEx/config/salty.proximitychat.cfg`
 
-**인터페이스는 게임 언어를 따릅니다. 마이크는 기본적으로 열려 있습니다. 배경 소음을 포함한 모든 소리는 60m 이내에 있는 근처 청취자에게 자동으로 전송됩니다.**
+**인터페이스는 게임 언어를 따릅니다. 마이크는 기본적으로 열려 있습니다. 배경 소음을 포함한 모든 소리는 120m 이내에 있는 근처 청취자에게 자동으로 전송됩니다.**
 
 ## 기본 키
 
@@ -80,11 +80,11 @@ Enabled = false
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius`는 일반 음성 대화의 최대 범위를 3~60 m 사이로 제한합니다. `AllowShout = false`는 호환 클라이언트에서 월드 외침 송신과 수신을 끕니다.
+`MaxRadius`는 일반 음성 대화의 최대 범위를 3~240 m 사이로 제한합니다. `AllowShout = false`는 호환 클라이언트에서 월드 외침 송신과 수신을 끕니다.
 
 호환되는 클라이언트는 저장된 설정을 변경하지 않고 이러한 규칙을 적용합니다. 이전 또는 수정된 클라이언트는 이를 무시할 수 있습니다. 서버 규칙은 시뮬레이션된 연결로만 테스트되었습니다.
 
@@ -95,7 +95,7 @@ AllowShout = true
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

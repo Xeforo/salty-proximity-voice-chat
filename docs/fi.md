@@ -10,7 +10,7 @@ Sulje peli. Asenna BepInExPack Valheim ja modi r2modmanilla. Tuo paikallinen `*-
 
 Kun päivität, poista ensin vanha laajennus. Säilytä määritystiedostosi: `BepInEx/config/salty.proximitychat.cfg`
 
-**Käyttöliittymä noudattaa pelin kieltä. Mikrofoni on oletuksena auki. Kaikki äänet, mukaan lukien taustamelu, lähetetään automaattisesti läheisille kuuntelijoille 60 metrin säteellä.**
+**Käyttöliittymä noudattaa pelin kieltä. Mikrofoni on oletuksena auki. Kaikki äänet, mukaan lukien taustamelu, lähetetään automaattisesti läheisille kuuntelijoille 120 metrin säteellä.**
 
 ## Oletusnäppäimet
 
@@ -80,11 +80,11 @@ Asenna sama paketti BepInExin kanssa palvelimelle yhteisten sääntöjen määri
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` asettaa tavallisen puheen enimmäiskantaman välille 3–60 m. `AllowShout = false` estää kutsujen lähettämisen ja vastaanottamisen yhteensopivilla asiakkailla.
+`MaxRadius` asettaa tavallisen puheen enimmäiskantaman välille 3–240 m. `AllowShout = false` estää kutsujen lähettämisen ja vastaanottamisen yhteensopivilla asiakkailla.
 
 Yhteensopivat asiakkaat soveltavat näitä sääntöjä muuttamatta tallennettuja asetuksiaan. Vanhemmat tai muokatut asiakkaat voivat jättää ne huomiotta. Palvelinsääntöjä on testattu vain simuloiduilla yhteyksillä.
 
@@ -95,7 +95,7 @@ Poistu pelistä ennen tämän tiedoston muokkaamista. Seuraavat arvot ovat oletu
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

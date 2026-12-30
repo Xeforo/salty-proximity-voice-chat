@@ -10,7 +10,7 @@ Zárd be a játékot. Az r2modmanban telepítse a BepInExPack Valheim csomagot �
 
 Frissítéskor először távolítsa el a régi bővítményt. Tartsa meg konfigurációs fájlját: `BepInEx/config/salty.proximitychat.cfg`
 
-**A felület a játék nyelvét követi. A mikrofon alapértelmezés szerint nyitva van. Minden hang, beleértve a háttérzajt is, automatikusan elküldésre kerül a közeli hallgatóknak 60 méteren belül.**
+**A felület a játék nyelvét követi. A mikrofon alapértelmezés szerint nyitva van. Minden hang, beleértve a háttérzajt is, automatikusan elküldésre kerül a közeli hallgatóknak 120 méteren belül.**
 
 ## Alapértelmezett billentyűk
 
@@ -80,11 +80,11 @@ Telepítse ugyanazt a csomagot a BepInEx-el a kiszolgálón a közös szabályok
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-A `MaxRadius` a normál beszéd hatótávjának felső határát adja meg 3–60 m között. Az `AllowShout = false` letiltja a világhívások küldését és fogadását a kompatibilis klienseken.
+A `MaxRadius` a normál beszéd hatótávjának felső határát adja meg 3–240 m között. Az `AllowShout = false` letiltja a világhívások küldését és fogadását a kompatibilis klienseken.
 
 A kompatibilis ügyfelek a mentett beállítások módosítása nélkül alkalmazzák ezeket a szabályokat. A régebbi vagy módosított kliensek figyelmen kívül hagyhatják őket. A szerverszabályokat csak szimulált kapcsolatokkal tesztelték.
 
@@ -95,7 +95,7 @@ A fájl szerkesztése előtt lépjen ki a játékból. A következő értékek a
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

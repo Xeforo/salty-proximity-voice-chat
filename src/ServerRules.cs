@@ -3,6 +3,16 @@ using System.Collections.Generic;
 
 namespace SaltyProximityVoiceChat
 {
+    internal static class VoiceRange
+    {
+        internal const int Minimum = 3;
+        internal const int Maximum = 240;
+        internal const float Default = 120f;
+        internal const int LegacyMaximum = 60;
+
+        internal static bool Valid(int metres) => metres >= Minimum && metres <= Maximum;
+    }
+
     // Only the two settings below go through the game's authenticated server
     // connection. Voice data continues to travel directly between Steam players.
     internal sealed class ServerRules
@@ -15,14 +25,14 @@ namespace SaltyProximityVoiceChat
         ZRpc server;
         float retry, nextScan;
         int attempts;
-        internal int Radius { get; private set; } = 60;
+        internal int Radius { get; private set; } = VoiceRange.Maximum;
         internal bool AllowShout { get; private set; } = true;
         internal bool Received { get; private set; }
         internal float Limit(float local) => Math.Min(local, Radius);
 
         internal void Configure(int radius, bool shout)
         {
-            Radius = Math.Max(3, Math.Min(radius, 60));
+            Radius = Math.Max(VoiceRange.Minimum, Math.Min(radius, VoiceRange.Maximum));
             AllowShout = shout;
         }
 
@@ -52,9 +62,12 @@ namespace SaltyProximityVoiceChat
         void Respond(ZRpc rpc, int version)
         {
             float now = UnityEngine.Time.realtimeSinceStartup;
-            if (version != 1 || !clients.TryGetValue(rpc, out var after) || now < after) return;
+            if ((version != 1 && version != 2) || !clients.TryGetValue(rpc, out var after) || now < after) return;
             clients[rpc] = now + 1;
-            rpc.Invoke(Reply, Radius, AllowShout ? 1 : 0);
+            // Older clients discard the entire reply, including AllowShout,
+            // when the server advertises more than 60 metres.
+            int limit = version == 1 ? Math.Min(Radius, VoiceRange.LegacyMaximum) : Radius;
+            rpc.Invoke(Reply, limit, AllowShout ? 1 : 0);
         }
 
         internal void Connect(ZRpc rpc, float now)
@@ -63,7 +76,7 @@ namespace SaltyProximityVoiceChat
             {
                 server?.Unregister(Reply);
                 server = rpc;
-                Configure(60, true);
+                Configure(VoiceRange.Maximum, true);
                 Received = false;
                 attempts = 0;
                 retry = now;
@@ -74,12 +87,15 @@ namespace SaltyProximityVoiceChat
             if (server == null || Received || attempts >= 3 || now < retry) return;
             attempts++;
             retry = now + 2;
-            server.Invoke(Request, 1);
+            // ZRpc is ordered. Updated servers answer v2 and rate-limit v1;
+            // old servers ignore v2, then answer the compatibility request.
+            server.Invoke(Request, 2);
+            if (!Received) server.Invoke(Request, 1);
         }
 
         void Apply(ZRpc rpc, int radius, int shout)
         {
-            if (rpc != server || radius < 3 || radius > 60 || (shout != 0 && shout != 1)) return;
+            if (rpc != server || !VoiceRange.Valid(radius) || (shout != 0 && shout != 1)) return;
             Configure(radius, shout == 1);
             Received = true;
         }

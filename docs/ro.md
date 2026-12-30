@@ -10,7 +10,7 @@ Instalați modul pe computerul fiecărui jucător. Utilizați versiunea Steam a 
 
 Când faceți upgrade, eliminați mai întâi vechiul plugin. Păstrați fișierul de configurare: `BepInEx/config/salty.proximitychat.cfg`
 
-**Interfața urmează limbajul jocului. Microfonul este deschis implicit. Toate sunetele, inclusiv zgomotul de fundal, sunt trimise automat ascultătorilor din apropiere pe o rază de 60 de metri.**
+**Interfața urmează limbajul jocului. Microfonul este deschis implicit. Toate sunetele, inclusiv zgomotul de fundal, sunt trimise automat ascultătorilor din apropiere pe o rază de 120 de metri.**
 
 ## Taste implicite
 
@@ -80,11 +80,11 @@ Instalați același pachet cu BepInEx pe server pentru a stabili reguli comune. 
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` stabilește o limită de 3–60 m pentru conversația obișnuită. `AllowShout = false` dezactivează trimiterea și primirea chemărilor în toată lumea pe clienții compatibili.
+`MaxRadius` stabilește o limită de 3–240 m pentru conversația obișnuită. `AllowShout = false` dezactivează trimiterea și primirea chemărilor în toată lumea pe clienții compatibili.
 
 Clienții compatibili aplică aceste reguli fără a modifica setările lor salvate. Clienții mai vechi sau modificați le pot ignora. Regulile serverului au fost testate doar cu conexiuni simulate.
 
@@ -95,7 +95,7 @@ Ieșiți din joc înainte de a edita acest fișier. Următoarele valori sunt val
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

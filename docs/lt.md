@@ -10,7 +10,7 @@ Uždarykite žaidimą. Per r2modman įdiekite BepInExPack Valheim ir modą. Viet
 
 Atnaujindami pirmiausia pašalinkite seną papildinį. Išsaugokite konfigūracijos failą: `BepInEx/config/salty.proximitychat.cfg`
 
-**Sąsaja atitinka žaidimo kalbą. Mikrofonas atidarytas pagal numatytuosius nustatymus. Visi garsai, įskaitant foninį triukšmą, automatiškai siunčiami netoliese esantiems klausytojams 60 metrų atstumu.**
+**Sąsaja atitinka žaidimo kalbą. Mikrofonas atidarytas pagal numatytuosius nustatymus. Visi garsai, įskaitant foninį triukšmą, automatiškai siunčiami netoliese esantiems klausytojams 120 metrų atstumu.**
 
 ## Numatytieji klavišai
 
@@ -80,11 +80,11 @@ Enabled = false
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` nustato didžiausią įprasto pokalbio atstumą nuo 3 iki 60 m. `AllowShout = false` išjungia pasaulio šauksmų siuntimą ir gavimą suderinamuose klientuose.
+`MaxRadius` nustato didžiausią įprasto pokalbio atstumą nuo 3 iki 240 m. `AllowShout = false` išjungia pasaulio šauksmų siuntimą ir gavimą suderinamuose klientuose.
 
 Suderinami klientai taiko šias taisykles nekeisdami išsaugotų nustatymų. Senesni arba modifikuoti klientai gali jų nepaisyti. Serverio taisyklės buvo išbandytos tik naudojant imituotus ryšius.
 
@@ -95,7 +95,7 @@ Išeikite iš žaidimo prieš redaguodami šį failą. Šios vertės yra numatyt
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

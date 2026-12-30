@@ -62,10 +62,21 @@ namespace SaltyProximityVoiceChat
         // there. A normal hello on respawn revokes it before the roster catches up.
         internal bool CanTalk(float now) => Available && (!Grave || now < graveUntil);
 
-        internal void Remote(Player player, bool loadingAtGrave, float now)
+        internal void Remote(Player player, bool loadingAtGrave, float now, Vector3? publicPosition = null)
         {
             confirmed = false;
             if (player && player.GetZDOID() != ZDOID.None) Observe(player, now);
+            else if (!Grave && !loadingAtGrave && publicPosition.HasValue)
+            {
+                // A 240 m radius can extend beyond the loaded character area.
+                // Only use a position the player already shares via Valheim.
+                // A map entry must never serve as evidence of a death.
+                live = null;
+                observed = submerged = interior = sheltered = false;
+                Position = publicPosition.Value;
+                Head = new Vector3(Position.x, Position.y + 1.7f, Position.z);
+                Available = true;
+            }
             else
             {
                 live = null;

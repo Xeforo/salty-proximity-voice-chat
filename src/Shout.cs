@@ -21,7 +21,7 @@ namespace SaltyProximityVoiceChat
         internal static bool Valid(byte[] data, int size)
         {
             if (size < 5 || size > data.Length || data[0] != 83 || data[1] != 80 || data[2] != 67) return false;
-            if (IsHello(data[3])) return size == HelloSize && data[4] >= 3 && data[4] <= 60;
+            if (IsHello(data[3])) return size == HelloSize && VoiceRange.Valid(data[4]);
             switch (data[3])
             {
                 case Local: return size > LocalSize;

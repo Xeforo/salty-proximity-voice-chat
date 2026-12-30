@@ -10,7 +10,7 @@ Aizveriet spēli. Ar r2modman instalējiet BepInExPack Valheim un modifikāciju.
 
 Veicot jaunināšanu, vispirms noņemiet veco spraudni. Saglabājiet savu konfigurācijas failu: `BepInEx/config/salty.proximitychat.cfg`
 
-**Interfeiss atbilst spēles valodai. Mikrofons pēc noklusējuma ir atvērts. Visas skaņas, ieskaitot fona troksni, tiek automātiski nosūtītas tuvumā esošajiem klausītājiem 60 metru rādiusā.**
+**Interfeiss atbilst spēles valodai. Mikrofons pēc noklusējuma ir atvērts. Visas skaņas, ieskaitot fona troksni, tiek automātiski nosūtītas tuvumā esošajiem klausītājiem 120 metru rādiusā.**
 
 ## Noklusējuma taustiņi
 
@@ -80,11 +80,11 @@ Lai iestatītu kopīgus noteikumus, serverī instalējiet to pašu pakotni ar Be
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` nosaka parastās sarunas maksimālo rādiusu no 3 līdz 60 m. `AllowShout = false` saderīgajiem klientiem izslēdz saucienu sūtīšanu un saņemšanu.
+`MaxRadius` nosaka parastās sarunas maksimālo rādiusu no 3 līdz 240 m. `AllowShout = false` saderīgajiem klientiem izslēdz saucienu sūtīšanu un saņemšanu.
 
 Saderīgi klienti piemēro šos noteikumus, nemainot savus saglabātos iestatījumus. Vecāki vai pārveidoti klienti var tos ignorēt. Servera noteikumi ir pārbaudīti tikai ar simulētiem savienojumiem.
 
@@ -95,7 +95,7 @@ Pirms šī faila rediģēšanas izejiet no spēles. Tālāk norādītās vērtī
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

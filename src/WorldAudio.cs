@@ -112,7 +112,7 @@ namespace SaltyProximityVoiceChat
             strength = Mathf.Clamp01(Acoustics.Obstruction(through, openings, extra) * weight);
         }
 
-        internal void Update(VoicePoint me, VoicePoint player, bool walls, bool reverb, float weight, float roomMix, Diagnostics log, int peer)
+        internal void Update(VoicePoint me, VoicePoint player, float range, bool walls, bool reverb, float weight, float roomMix, Diagnostics log, int peer)
         {
             float now = Time.realtimeSinceStartup;
             Vector3 ear = me.Head, mouth = player.Head;
@@ -139,7 +139,7 @@ namespace SaltyProximityVoiceChat
             first = false;
             bend = Vector3.Lerp(bend, targetBend, blend);
             level = Mathf.Lerp(level, Acoustics.Gain(strength, submerged), blend);
-            Cutoff = Acoustics.Cutoff(strength, distance, submerged);
+            Cutoff = Acoustics.Cutoff(strength, distance, submerged, range);
             Direction = mouth - ear + bend;
         }
     }

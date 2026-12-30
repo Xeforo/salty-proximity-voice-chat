@@ -1,3 +1,9 @@
+## 0.11.0
+
+- Proximity voice range is now 120 m for new profiles. Set 3–240 m in **F8 → Audio**. New dedicated servers cap the range at 240 m. Existing settings are preserved.
+- Volume and high frequencies fade over the negotiated range. Beyond character loading distance, proximity chat uses positions already shared on the Valheim map. Ordinary voice packets still contain no coordinates.
+- Update both players and any server enforcing voice rules to use ranges above 60 m. Older versions can still talk within their original limits.
+
 ## 0.10.0
 
 - The Thunderstore package now ships two managed assemblies built from source: SaltyProximityVoiceChat and Concentus. Noise suppression uses the built-in 5 ms spectral filter. Native libraries and ONNX models are excluded.

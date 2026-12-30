@@ -612,7 +612,7 @@ namespace SaltyProximityVoiceChat
             Section("Playback", 0);
             SliderAt(T("Volume"), 32, 0, 300, 5, volume * 100, "%", x => volume = x / 100);
             Slider near = null;
-            SliderAt(T("Range"), 72, 3, 60, 1, radius, "Meters", x =>
+            SliderAt(T("Range"), 72, VoiceRange.Minimum, VoiceRange.Maximum, 1, radius, "Meters", x =>
             { radius = x; near.maxValue = x - 1; fullRange = near.value; });
             near = SliderAt(T("Near"), 112, 0, radius - 1, 1, fullRange, "Meters", x => fullRange = x);
 

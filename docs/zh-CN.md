@@ -10,7 +10,7 @@
 
 升级时，先删除旧插件。保留您的配置文件： `BepInEx/config/salty.proximitychat.cfg`
 
-**界面遵循游戏语言。麦克风默认打开。所有声音（包括背景噪音）都会自动发送至 60 米范围内的附近听众。**
+**界面遵循游戏语言。麦克风默认打开。所有声音（包括背景噪音）都会自动发送至 120 米范围内的附近听众。**
 
 ## 默认按键
 
@@ -80,11 +80,11 @@ Enabled = false
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` 为普通语音设置 3–60 米的范围上限。`AllowShout = false` 会在兼容客户端上禁用发送和接收全世界喊话。
+`MaxRadius` 为普通语音设置 3–240 米的范围上限。`AllowShout = false` 会在兼容客户端上禁用发送和接收全世界喊话。
 
 兼容的客户端应用这些规则而不更改其保存的设置。较旧的或修改过的客户端可以忽略它们。服务器规则仅通过模拟连接进行了测试。
 
@@ -95,7 +95,7 @@ AllowShout = true
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

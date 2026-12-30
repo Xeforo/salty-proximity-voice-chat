@@ -10,7 +10,7 @@ Zamknij grę. Zainstaluj BepInExPack Valheim i mod w r2modman. Aby zaimportować
 
 Podczas aktualizacji najpierw usuń starą wtyczkę. Zachowaj plik konfiguracyjny: `BepInEx/config/salty.proximitychat.cfg`
 
-**Interfejs jest zgodny z językiem gry. Mikrofon jest domyślnie otwarty. Wszystkie dźwięki, w tym dźwięki tła, są automatycznie wysyłane do pobliskich słuchaczy w promieniu 60 metrów.**
+**Interfejs jest zgodny z językiem gry. Mikrofon jest domyślnie otwarty. Wszystkie dźwięki, w tym dźwięki tła, są automatycznie wysyłane do pobliskich słuchaczy w promieniu 120 metrów.**
 
 ## Domyślne klawisze
 
@@ -80,11 +80,11 @@ Zainstaluj ten sam pakiet z BepInEx na serwerze, aby ustawić wspólne zasady. U
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` wyznacza górny limit od 3 do 60 m dla zwykłej rozmowy. `AllowShout = false` wyłącza nadawanie i odbieranie zewów na zgodnych klientach.
+`MaxRadius` wyznacza górny limit od 3 do 240 m dla zwykłej rozmowy. `AllowShout = false` wyłącza nadawanie i odbieranie zewów na zgodnych klientach.
 
 Kompatybilni klienci stosują te reguły bez zmiany zapisanych ustawień. Starsi lub zmodyfikowani klienci mogą je zignorować. Reguły serwera zostały przetestowane wyłącznie z symulowanymi połączeniami.
 
@@ -95,7 +95,7 @@ Wyjdź z gry przed edycją tego pliku. Poniższe wartości są wartościami domy
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

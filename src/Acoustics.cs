@@ -5,6 +5,11 @@ namespace SaltyProximityVoiceChat
     // Perceptual tuning, not measured transmission coefficients. One unit = one metre.
     internal static class Acoustics
     {
+        // Stretch the original attenuation and air absorption curves together.
+        // Keep real distances for routing, direction and obstruction tests.
+        static float AcousticDistance(float metres, float range) => range > VoiceRange.LegacyMaximum
+            ? metres * VoiceRange.LegacyMaximum / range : metres;
+
         internal static float Falloff(float distance, float near, float range)
         {
             if (distance >= range) return 0;
@@ -13,7 +18,7 @@ namespace SaltyProximityVoiceChat
             float t = beyond / (range - near);
             // Ease the last third down to silence with zero slope at the boundary.
             float edge = Math.Min(1, (1 - t) * 3);
-            return (1 - t * t) / (1 + .057f * beyond) * edge * edge * (3 - 2 * edge);
+            return (1 - t * t) / (1 + .057f * AcousticDistance(beyond, range)) * edge * edge * (3 - 2 * edge);
         }
 
         internal static float ShoutDistance(float metres) => metres / (metres + 250);
@@ -36,9 +41,10 @@ namespace SaltyProximityVoiceChat
             // Stacked pieces should sound muffled but still carry a conversation.
             => (1 - .52f * obstruction) * (submerged ? .52f : 1);
 
-        internal static float Cutoff(float obstruction, float distance, bool submerged)
+        internal static float Cutoff(float obstruction, float distance, bool submerged, float range = VoiceRange.LegacyMaximum)
         {
             // Add wall filtering to air loss without multiplying the two losses.
+            distance = AcousticDistance(distance, range);
             float hz = 20000 / (1 + .00092f * distance * distance + 5.5f * obstruction);
             return Math.Max(550, submerged ? Math.Min(850, hz) : hz);
         }

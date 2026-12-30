@@ -10,7 +10,7 @@ Close the game. In r2modman, install BepInExPack Valheim, then install the mod f
 
 Keep `BepInEx/config/salty.proximitychat.cfg` when upgrading. Delete the old mod folder from `BepInEx/plugins`, including any copy named `SaltyProximityChat`, to clear obsolete libraries and models. Install only one edition.
 
-**The interface follows Valheim’s language. The microphone is open by default:** it sends microphone audio, including background noise, when a compatible player is in range (up to 60 m by default). Press **F9** to stop transmitting.
+**The interface follows Valheim’s language. The microphone is open by default:** it sends microphone audio, including background noise, when a compatible player is in range (up to 120 m by default). Press **F9** to stop transmitting.
 
 ## Default keys
 
@@ -79,11 +79,11 @@ Install the same package with BepInEx on the server to set common rules. Start t
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` caps the range of ordinary voice chat at 3–60 m. `AllowShout = false` disables sending and receiving world calls on compatible clients. Received rules are shown at the bottom of **Audio** and **Controls**. The server does not relay audio.
+`MaxRadius` caps the range of ordinary voice chat at 3–240 m (default 240 m). `AllowShout = false` disables sending and receiving world calls on compatible clients. Received rules are shown at the bottom of **Audio** and **Controls**. The server does not relay audio.
 
 Compatible clients apply these rules without changing their saved settings. Older or modified clients can ignore them. Server rules have only been tested with simulated connections.
 
@@ -94,7 +94,7 @@ Exit the game before editing this file. The following values are the defaults fo
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -108,7 +108,9 @@ Reverb = true
 RoomMix = 0.8
 ```
 
-By default, distance does not reduce volume within the first 3 m. The smallest of the two players’ ranges and the server limit applies. The voice fades to silence at that boundary.
+Set **F8 → Audio → Voice range** to 3–240 m. Upgrading keeps your saved range. Both players and any server enforcing voice rules need 0.11.0 or later for ranges above 60 m. The smallest of the two players’ ranges and the server limit applies. By default, volume stays constant within the first 3 m, then fades to silence at the boundary.
+
+Beyond the area where Valheim loads characters, proximity chat can use positions already shared on the game map. Map positions may lag slightly. If a character is unloaded and hidden on the map, proximity chat with that player is unavailable. The mod never enables map sharing for you.
 
 The microphone gain is 400% by default. Automatic levelling acts before encoding and also applies to calls. The meter and calibration use the level before automatic correction.
 

@@ -12,7 +12,7 @@ Akwi Valheim · r2modman → BepInExPack Valheim → SaltyProximityVoiceChat —
 
 Azwatôzik · .cfg — When upgrading, remove the old plugin first. Keep your configuration file: `BepInEx/config/salty.proximitychat.cfg`
 
-**Mic · Askami → Pasojiwi ≤ 60 m — The interface follows the game language. The microphone is open by default. All sounds, including background noise, are sent automatically to nearby listeners within 60 metres.**
+**Mic · Askami → Pasojiwi ≤ 120 m — The interface follows the game language. The microphone is open by default. All sounds, including background noise, are sent automatically to nearby listeners within 120 metres.**
 
 ## Patnesal — Default keys
 
@@ -82,11 +82,11 @@ Môja → Akwi → Azwatôzik → Mina môja — Install the same package with B
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-3–60 m · Ôda saskwawôgan — The server can limit the range to between 3 and 60 metres. `AllowShout = false` disables sending and receiving calls for compatible clients.
+3–240 m · Ôda saskwawôgan — The server can limit the range to between 3 and 240 metres. `AllowShout = false` disables sending and receiving calls for compatible clients.
 
 Adalmôwhlômek · Kwagwatsido — Compatible clients apply these rules without changing their saved settings. Older or modified clients can ignore them. Server rules have only been tested with simulated connections.
 
@@ -97,7 +97,7 @@ Exit the game before editing this file. The following values are the defaults fo
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4

@@ -212,9 +212,9 @@ namespace SaltyProximityVoiceChat
 
         internal void Preview(float pan, float rear, float room) => playback.Environment(20000, room, pan, rear);
 
-        internal void Move(VoicePoint listener, VoicePoint player, float gain, bool walls, bool reverb, float weight, float roomMix)
+        internal void Move(VoicePoint listener, VoicePoint player, float range, float gain, bool walls, bool reverb, float weight, float roomMix)
         {
-            environment.Update(listener, player, walls, reverb, weight, roomMix, log, peer);
+            environment.Update(listener, player, range, walls, reverb, weight, roomMix, log, peer);
             Orient(environment.Direction, environment.Cutoff, environment.Room);
             playback.Gain = gain * environment.Gain;
         }

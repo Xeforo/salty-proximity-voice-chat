@@ -2,7 +2,9 @@
 
 Talk to nearby Vikings in Steam Valheim. Voices follow camera direction and fade with distance. Walls, doors, water and rooms change how you hear other players. Hold **B** for a world-wide call with a distant echo.
 
-**Open microphone by default.** Your microphone transmits automatically when another compatible player is in range (up to 60 m by default). **F9** stops transmission. **F8** opens the settings in a world. The interface follows Valheim’s language. The package includes a guide for each of the 36 languages next to the DLL under `docs/`. [Online guides](https://github.com/Xeforo/salty-proximity-voice-chat/tree/main/docs). Most translations are machine-assisted; the Western Abenaki interface is experimental and its guide includes English explanations.
+**Open microphone by default.** Your microphone transmits automatically when another compatible player is in range (120 m by default). **F9** stops transmission. **F8** opens the settings in a world. The interface follows Valheim’s language. The package includes a guide for each of the 36 languages next to the DLL under `docs/`. [Online guides](https://github.com/Xeforo/salty-proximity-voice-chat/tree/main/docs). Most translations are machine-assisted; the Western Abenaki interface is experimental and its guide includes English explanations.
+
+**F8 → Audio → Voice range**: 3–240 m. Upgrades keep your previous setting. The shortest player or server range applies. For distances above 60 m, update both clients and any server running the mod. Beyond character loading distance, players need to share their positions on the Valheim map.
 
 ## Installation
 
@@ -42,13 +44,15 @@ Install the same package alongside BepInEx on a Valheim dedicated server. Start 
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` is an upper limit of 3–60 m for nearby speech. `AllowShout = false` disables sending and receiving world calls on compatible clients. Clients running 0.7.0 or later apply these rules when received and show them under **Audio** and **Controls**. Older or modified clients can ignore them. The server does not relay voice. Rule exchange has been tested with simulated connections.
+`MaxRadius` is an upper limit of 3–240 m for nearby speech. `AllowShout = false` disables sending and receiving world calls on compatible clients. Clients running 0.7.0 or later apply these rules when received and show them under **Audio** and **Controls**. Older or modified clients can ignore them. The server does not relay voice. Rule exchange has been tested with simulated connections.
 
 ## По-русски
+
+**F8 → Звук**: радиус от 3 до 240 м, в новом профиле — 120 м. Обновление сохраняет прежнее значение. Для связи дальше 60 м обновите оба клиента и серверный мод, если он установлен. За пределами загрузки персонажей нужна видимость игроков на карте Valheim.
 
 Если у обоих игроков версия 0.9.6 или новее, до возрождения можно разговаривать с теми, кто рядом с местом гибели. Открытый микрофон продолжает работать при наличии слушателей. **F9** отключает его.
 

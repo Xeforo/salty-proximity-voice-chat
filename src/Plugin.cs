@@ -32,7 +32,9 @@ namespace SaltyProximityVoiceChat
             internal readonly IncomingShout Window = new IncomingShout();
             internal Vector3 Origin;
             internal Vector3 Mouth => Point.Available ? Point.Head : Origin;
-            internal float ReadyUntil, HelloAt, Gain, LastVoice, LastCall, Range = 60;
+            internal float ReadyUntil, HelloAt, Gain, LastVoice, LastCall;
+            internal int Range = VoiceRange.LegacyMaximum;
+            internal Vector3? PublicPosition;
             internal bool Found;
             internal int Id, State = -1;
             internal float Distance;
@@ -79,7 +81,7 @@ namespace SaltyProximityVoiceChat
                 (ZNet.instance && ZNet.instance.IsDedicated());
             if (dedicated)
             {
-                rules.Configure(Config.Bind("Server", "MaxRadius", 60, "Maximum talking distance in metres (3-60)").Value,
+                rules.Configure(Config.Bind("Server", "MaxRadius", VoiceRange.Maximum, "Maximum talking distance in metres (3-240)").Value,
                     Config.Bind("Server", "AllowShout", true, "Allow world-wide calls").Value);
                 Logger.LogInfo($"Dedicated server: MaxRadius={rules.Radius}, AllowShout={rules.AllowShout}. Voice stays peer-to-peer.");
                 return;
@@ -199,7 +201,7 @@ namespace SaltyProximityVoiceChat
                 listeners = worldListeners = 0;
                 foreach (var peer in peers.Values)
                 {
-                    peer.Point.Remote(peer.Player, waiting, now);
+                    peer.Point.Remote(peer.Player, waiting, now, peer.PublicPosition);
                     float distance = peer.Point.Available ? Vector3.Distance(listener.Position, peer.Point.Position) : float.PositiveInfinity;
                     peer.Distance = distance;
                     float range = peer.UpdateRange(EffectiveRadius, fullRange, now);
@@ -207,7 +209,16 @@ namespace SaltyProximityVoiceChat
                     if (now >= peer.HelloAt || presence != peer.Presence)
                     {
                         peer.Presence = outgoing[3] = presence;
-                        outgoing[4] = (byte)Mathf.RoundToInt(EffectiveRadius);
+                        int advertised = Mathf.RoundToInt(EffectiveRadius);
+                        // Pre-0.11 peers reject the whole hello above 60 m. Send
+                        // them a compatible presence before the full range.
+                        if (advertised > VoiceRange.LegacyMaximum && peer.Range <= VoiceRange.LegacyMaximum)
+                        {
+                            outgoing[4] = VoiceRange.LegacyMaximum;
+                            Marshal.Copy(outgoing, 0, memory, Wire.HelloSize);
+                            Send(peer, Wire.HelloSize);
+                        }
+                        outgoing[4] = (byte)advertised;
                         Marshal.Copy(outgoing, 0, memory, Wire.HelloSize);
                         Send(peer, Wire.HelloSize);
                         peer.HelloAt = now + (presence != Wire.Hello ? .4f : peer.ReadyUntil > now ? 3 : 1);
@@ -215,7 +226,7 @@ namespace SaltyProximityVoiceChat
                     bool silent = peer.LevelGain <= 0 || deaf || volume == 0;
                     if (silent || now - peer.LastVoice > 1) peer.Silence();
                     else if (peer.Gain <= 0) peer.Speaker?.FadeOut();
-                    else peer.Speaker?.Move(listener, peer.Point, peer.Mix * volume, walls, reverb, wallStrength, roomMix);
+                    else peer.Speaker?.Move(listener, peer.Point, range, peer.Mix * volume, walls, reverb, wallStrength, roomMix);
                     if (silent || !rules.AllowShout || now - peer.LastCall > 2.5f) peer.StopCall();
                     else if (peer.Call != null) peer.Call.MoveShout(listener.Head, peer.Mouth, peer.LevelGain * volume);
                     if (peer.ReadyUntil > now)
@@ -315,6 +326,7 @@ namespace SaltyProximityVoiceChat
                     {
                         peer.Found = true;
                         peer.Player = null;
+                        peer.PublicPosition = null;
                     }
                     continue;
                 }
@@ -335,6 +347,7 @@ namespace SaltyProximityVoiceChat
                     peer.Silence(); peer.StopCall();
                 }
                 peer.Found = true;
+                peer.PublicPosition = info.m_publicPosition ? info.m_position : (Vector3?)null;
                 peer.Player = null;
                 unloaded++;
                 foreach (var player in Player.GetAllPlayers())
@@ -469,7 +482,7 @@ namespace SaltyProximityVoiceChat
                         long start = Diagnostics.Tick;
                         peer.Speaker = new Speaker(buffer, log, peer.Id);
                         log?.Log("speaker_start", peer.Id, Diagnostics.Since(start));
-                        peer.Speaker.Move(listener, peer.Point, peer.Mix * volume, walls, reverb, wallStrength, roomMix);
+                        peer.Speaker.Move(listener, peer.Point, Mathf.Min(EffectiveRadius, peer.Range), peer.Mix * volume, walls, reverb, wallStrength, roomMix);
                     }
                     peer.LastVoice = now;
                     peer.Speaker.Receive(incoming, size, now);

@@ -45,11 +45,20 @@ static class GraveTests
         seenA.Remote(first, false, 0); seenB.Remote(other, false, 0);
         seenB.Remote(null, false, .1f);
         Check(!seenB.Available, "Unloading a living peer created a grave");
+        var mapPosition = new Vector3(205, 0, 0);
+        seenB.Remote(null, false, .12f, mapPosition);
+        Check(seenB.CanTalk(.12f) && !seenB.Grave && seenB.Position == mapPosition, "Missing public position at 205 m");
+        seenB.Remote(null, false, .14f);
+        Check(!seenB.Available, "Hidden map position remained available");
+        seenB.Remote(other, false, .16f, mapPosition);
+        Check(seenB.Position == other.position, "Map position overrode live player");
         seenB.Remote(other, false, .2f);
         first.Dead = true;
         Check(a.Local(first, false), "Death stopped local voice");
         seenA.Remote(first, false, 1);
         var grave = first.GetCenterPoint();
+        seenA.Remote(null, false, 1.1f, mapPosition);
+        Check(seenA.Grave && seenA.Head == grave, "A public map marker moved the grave");
         first.position = new Vector3(200, 0, 0);
         a.Local(first, false); seenA.Remote(first, false, 2);
         Check(a.Grave && seenA.Grave && a.Head == grave && seenA.Head == grave, "Grave followed moving body");
@@ -95,7 +104,8 @@ static class GraveTests
         {
             var hello = new byte[] {83,80,67,kind,60,0};
             Check(Wire.Valid(hello, 5) && !Wire.Valid(hello, 6), "Invalid grave presence length");
-            hello[4] = 61; Check(!Wire.Valid(hello, 5), "Invalid grave radius");
+            hello[4] = 240; Check(Wire.Valid(hello, 5), "Extended grave radius");
+            hello[4] = 241; Check(!Wire.Valid(hello, 5), "Invalid grave radius");
         }
         Console.WriteLine("OK: simulated grave conversation, range, character unload, expiry, two deaths, respawn and logout");
     }

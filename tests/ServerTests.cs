@@ -43,6 +43,7 @@ static class ServerTests
     {
         var host = new ServerRules();
         var client = new ServerRules();
+        if (VoiceRange.Default != 120 || client.Limit(240) != 240) throw new Exception("Default range");
         var net = new ZNet();
         var a = new ZRpc();
         var b = new ZRpc { Remote = a };
@@ -60,19 +61,34 @@ static class ServerTests
         if (!client.Received || client.AllowShout || client.Limit(55) != 27 || client.Limit(12) != 12) throw new Exception("Server rules");
         a.Invoke("SaltyProximityChat.RequestRules.v1", 1);
         if (b.Sent != 1) throw new Exception("Unbounded replies");
-        b.Invoke("SaltyProximityChat.Rules.v1", 61, 1);
+        b.Invoke("SaltyProximityChat.Rules.v1", 241, 1);
+        b.Invoke("SaltyProximityChat.Rules.v1", 2, 1);
         b.Invoke("SaltyProximityChat.Rules.v1", 10, 2);
         if (client.AllowShout || client.Radius != 27) throw new Exception("Invalid server rules accepted");
+        host.Configure(240, false);
+        UnityEngine.Time.realtimeSinceStartup = 3;
+        a.Invoke("SaltyProximityChat.RequestRules.v1", 2);
+        if (client.AllowShout || client.Limit(240) != 240 || client.Limit(120) != 120) throw new Exception("Extended range");
+        UnityEngine.Time.realtimeSinceStartup = 4;
+        a.Invoke("SaltyProximityChat.RequestRules.v1", 1);
+        if (client.AllowShout || client.Radius != 60) throw new Exception("Legacy client rules");
         net.Peers.Clear();
         host.Host(net, 3);
         client.Connect(null, 3);
-        if (a.Handlers.Count + b.Handlers.Count != 0 || !client.AllowShout || client.Received || client.Radius != 60)
+        if (a.Handlers.Count + b.Handlers.Count != 0 || !client.AllowShout || client.Received || client.Radius != 240)
             throw new Exception("Server rules leaked into other worlds");
+        b.Register<int>("SaltyProximityChat.RequestRules.v1", (rpc, version) => {
+            if (version == 1) rpc.Invoke("SaltyProximityChat.Rules.v1", 45, 0);
+        });
+        client.Connect(a, 4);
+        if (!client.Received || client.AllowShout || client.Limit(120) != 45) throw new Exception("Legacy server rules");
+        client.Connect(null, 4);
+        b.Unregister("SaltyProximityChat.RequestRules.v1");
         int sent = a.Sent;
         for (int i = 0; i < 30; i++) client.Connect(a, 4+i);
-        if (a.Sent - sent != 3 || client.Received || !client.AllowShout) throw new Exception("Vanilla fallback");
-        host.Configure(100, false);
-        if (host.Radius != 60) throw new Exception("Upper radius");
+        if (a.Sent - sent != 6 || client.Received || !client.AllowShout) throw new Exception("Vanilla fallback");
+        host.Configure(300, false);
+        if (host.Radius != 240) throw new Exception("Upper radius");
         host.Configure(1, true);
         if (host.Radius != 3) throw new Exception("Lower radius");
         client.Stop(); host.Stop();

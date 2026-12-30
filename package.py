@@ -40,6 +40,7 @@ def markdown_links(path):
 
 
 def config_examples(examples, source):
+    ranges = dict(re.findall(r'const (?:int|float) (\w+) = (\d+)f?;', source))
     bindings = {(section, key): value for section, key, value in re.findall(
         r'\bConfig\.Bind\("(\w+)", "(\w+)", ([^,]+),', source)}
     for example in examples:
@@ -49,6 +50,8 @@ def config_examples(examples, source):
         for row in rows:
             key, value = row.split(' = ')
             default = bindings[section[1:-1], key].removeprefix('Mode.').removesuffix('f')
+            if default.startswith('VoiceRange.'):
+                default = ranges[default.split('.')[1]]
             if default.startswith('.'):
                 default = '0' + default
             if value != default and not (key == 'Enabled' and value == 'false' and section == '[Diagnostics]'):
@@ -77,7 +80,7 @@ def guides(root):
         raise ValueError(f'Missing UI keys: {sorted(literal_keys - english.keys())}')
     base = (docs / 'en.md').read_text(encoding='utf-8')
     examples = re.findall(r'^```(?:ini|sh)\n(.*?)^```$', base, flags=re.M | re.S)
-    config_examples(examples, source + (root / 'src/Plugin.cs').read_text())
+    config_examples(examples, source + (root / 'src/Plugin.cs').read_text() + (root / 'src/ServerRules.cs').read_text())
     for language, code in GAME_LANGUAGES.items():
         path = locales / f'{language}.tsv'
         current = catalog(path)

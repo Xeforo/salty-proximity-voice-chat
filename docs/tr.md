@@ -10,7 +10,7 @@ Oyunu kapatın. r2modman’da BepInExPack Valheim’i ve modu kurun. Yerel `*-Th
 
 Yükseltme yaparken öncelikle eski eklentiyi kaldırın. Yapılandırma dosyanızı saklayın: `BepInEx/config/salty.proximitychat.cfg`
 
-**Arayüz oyun dilini takip eder. Mikrofon varsayılan olarak açıktır. Arka plan gürültüsü de dahil olmak üzere tüm sesler, 60 metre mesafedeki yakındaki dinleyicilere otomatik olarak gönderilir.**
+**Arayüz oyun dilini takip eder. Mikrofon varsayılan olarak açıktır. Arka plan gürültüsü de dahil olmak üzere tüm sesler, 120 metre mesafedeki yakındaki dinleyicilere otomatik olarak gönderilir.**
 
 ## Varsayılan tuşlar
 
@@ -80,11 +80,11 @@ Ortak kuralları belirlemek için BepInEx ile aynı paketi sunucuya yükleyin. S
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` normal konuşma menziline 3–60 m arasında üst sınır koyar. `AllowShout = false`, uyumlu istemcilerde dünya çağrılarının gönderilmesini ve alınmasını kapatır.
+`MaxRadius` normal konuşma menziline 3–240 m arasında üst sınır koyar. `AllowShout = false`, uyumlu istemcilerde dünya çağrılarının gönderilmesini ve alınmasını kapatır.
 
 Uyumlu istemciler, kayıtlı ayarlarını değiştirmeden bu kuralları uygular. Daha eski veya değiştirilmiş istemciler bunları göz ardı edebilir. Sunucu kuralları yalnızca simüle edilmiş bağlantılarla test edilmiştir.
 
@@ -95,7 +95,7 @@ Bu dosyayı düzenlemeden önce oyundan çıkın. Aşağıdaki değerler yeni pr
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
