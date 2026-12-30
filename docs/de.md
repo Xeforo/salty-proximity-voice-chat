@@ -45,6 +45,8 @@ Die automatische Lautstärkeanpassung verstärkt leise Sprache und begrenzt Laut
 
 ## Ton und Spieler
 
+Ab Version 0.9.6 auf beiden PCs kannst du bis zum Wiedereinstieg mit Spielern in der Nähe deines Grabs sprechen. Ein offenes Mikrofon bleibt aktiv. Mit F9 schaltest du es stumm.
+
 Es gilt der kürzere der beiden Stimmbereiche. Stimmen verblassen mit zunehmender Entfernung. Drehen Sie die Kamera, um die Hörrichtung zu ändern. Wände, Wasser und Räume beeinflussen den Klang.
 
 **Audio → Tests → Stereotest mit Mikrofon** · Verwenden Sie Stereokopfhörer. Sprechen Sie während des Stereotests kontinuierlich. Die Richtung ändert sich alle zwei Sekunden.

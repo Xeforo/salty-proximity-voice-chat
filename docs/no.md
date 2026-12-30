@@ -45,6 +45,8 @@ Automatisk volumjustering øker stille tale og begrenser topper. Reduser forster
 
 ## Lyd og spillere
 
+Hvis begge har versjon 0.9.6 eller nyere, kan du snakke med spillere i nærheten av graven din til du gjenoppstår. En åpen mikrofon forblir aktiv. Slå den av med F9.
+
 Det korteste av de to stemmeområdene gjelder. Stemmer blekner med avstand. Vri kameraet for å endre lytteretningen. Vegger, vann og rom påvirker lyden.
 
 **Lyd → Tester → Stereo test med mikrofon** · Bruk stereohodetelefoner. Snakk kontinuerlig under stereotesten. Retningen endres hvert annet sekund.

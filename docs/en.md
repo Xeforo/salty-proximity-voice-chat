@@ -47,6 +47,8 @@ Isolation increases CPU use and latency and may let other voices through. It app
 
 ## Audio and players
 
+**After death** you can talk to and hear players near the spot where you died until you respawn. Both players need 0.9.6 or later. Your open mic stays active around listeners. Press **F9** to mute it. The usual range and server limits apply. If the area unloads, the mod uses the last known positions while peers confirm proximity. Players who never loaded the death location may miss the conversation. Respawning moves voice back to your character.
+
 The smallest of both players’ ranges and the server limit applies. Distance is measured from your character; left and right follow the camera. Walls, water and rooms affect how voices sound.
 
 Under **Audio → Tests**, wear stereo headphones and start **Stereo test**. Keep speaking as the sound moves left, front, right and back every two seconds. If the channels sound the same, check your system or headset’s mono audio setting. Switching tabs, closing the panel or losing window focus stops the test.

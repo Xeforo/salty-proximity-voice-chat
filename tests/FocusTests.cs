@@ -50,12 +50,23 @@ static class FocusTests
             using var model = new FocusModel(directory);
             model.Load(path);
             var input = new float[640]; var output = new float[640];
+            float score = -2;
             for (int i = 0; i < 16; i++)
             {
                 for (int j = 0; j < input.Length; j++) input[j] = .06f * MathF.Sin(.135f * (640*i+j));
-                float score = model.Process(input, output, i == 0, 60);
+                score = model.Process(input, output, i == 0, 60);
                 if (Array.Exists(output, x => !float.IsFinite(x)) || !float.IsFinite(score)) throw new Exception("Invalid output");
             }
+            if (score == -2) throw new Exception("Continuous signal never verified");
+            var silence = new float[640];
+            for (int i = 0; i < 16; i++) score = model.Process(silence, output, false, 60);
+            if (score != -2) throw new Exception("Stale speaker decision after silence");
+            for (int i = 0; i < 3; i++)
+                if (model.Process(input, output, false, 60) != -2) throw new Exception("Verified a short onset against old audio");
+            for (int i = 0; i < 10; i++) score = model.Process(input, output, false, 60);
+            if (score == -2) throw new Exception("Verification did not resume");
+            if (model.Process(input, output, false, 0) != -2) throw new Exception("Verification bypass retained a decision");
+            Console.WriteLine("OK: verification expires in silence, protects short onsets and resumes during speech");
             using (var f = File.Open(path, FileMode.Open, FileAccess.ReadWrite))
             {
                 int first = f.ReadByte(); f.Position = 0; f.WriteByte((byte)(first ^ 1));

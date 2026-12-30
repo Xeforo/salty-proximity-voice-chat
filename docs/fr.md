@@ -45,6 +45,8 @@ Le réglage automatique du volume amplifie les voix faibles et limite les pics. 
 
 ## Audio et joueurs
 
+Avec la version 0.9.6 ou ultérieure sur les deux PC, vous pouvez parler aux joueurs près de votre tombe jusqu’à votre réapparition. Le micro ouvert reste actif. Appuyez sur F9 pour le couper.
+
 La plus courte des deux portées vocales s'applique. Les voix s'estompent avec la distance. Tournez la caméra pour changer la direction d'écoute. Les murs, l’eau et les pièces affectent le son.
 
 **Audio → Tests → Test stéréo avec microphone** · Utilisez des écouteurs stéréo. Pendant le test stéréo, parlez continuellement. La direction change toutes les deux secondes.

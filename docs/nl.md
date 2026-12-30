@@ -45,6 +45,8 @@ Automatische volumeaanpassing versterkt zachte spraak en beperkt pieken. Verlaag
 
 ## Geluid en spelers
 
+Als jullie allebei versie 0.9.6 of hoger gebruiken, kun je tot je weer tot leven komt praten met spelers in de buurt van je graf. Een open microfoon blijft actief. Druk op F9 om hem te dempen.
+
 Het kortste van de twee stembereiken is van toepassing. Stemmen vervagen met de afstand. Draai de camera om de luisterrichting te veranderen. Muren, water en kamers beïnvloeden het geluid.
 
 **Geluid → Tests → Stereotest met microfoon** · Gebruik een stereohoofdtelefoon. Spreek tijdens de stereotest voortdurend. De richting verandert elke twee seconden.

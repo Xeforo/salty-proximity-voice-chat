@@ -45,6 +45,8 @@ Automatisk lydstyrkejustering forstærker svag tale og begrænser lydtoppe. Redu
 
 ## Lyd og spillere
 
+Hvis begge har version 0.9.6 eller nyere, kan du tale med spillere ved din grav, indtil du genopstår. En åben mikrofon forbliver aktiv. Slå den fra med F9.
+
 Det korteste af de to lydområder gælder. Stemmer falmer med afstand. Drej kameraet for at ændre lytteretningen. Vægge, vand og rum påvirker lyden.
 
 **Lyd → Test → Stereo test med mikrofon** · Brug stereohovedtelefoner. Tal kontinuerligt under stereotesten. Retningen skifter hvert andet sekund.

@@ -45,6 +45,8 @@ Automatické nastavení hlasitosti zesiluje tichou řeč a omezuje špičky. Pok
 
 ## Zvuk a hráči
 
+Pokud máte oba verzi 0.9.6 nebo novější, můžete až do znovuzrození mluvit s hráči poblíž svého hrobu. Otevřený mikrofon zůstává aktivní. Ztlumíte ho klávesou F9.
+
 Platí kratší z obou hlasových rozsahů. Hlasy s odstupem slábnou. Otočením kamery změňte směr poslechu. Stěny, voda a místnosti ovlivňují zvuk.
 
 **Zvuk → Zkoušky → Stereo test s mikrofonem** · Používejte stereo sluchátka. Během testu sterea mluvte nepřetržitě. Směr se mění každé dvě sekundy.

@@ -45,6 +45,8 @@ Automatické nastavenie hlasitosti zosilňuje tichú reč a obmedzuje špičky. 
 
 ## Zvuk a hráči
 
+Ak máte obaja verziu 0.9.6 alebo novšiu, až do oživenia sa môžete rozprávať s hráčmi pri svojom hrobe. Otvorený mikrofón zostáva aktívny. Stlmíte ho klávesom F9.
+
 Platí kratší z dvoch hlasových rozsahov. Hlasy slabnú s diaľkou. Otočením kamery zmeníte smer počúvania. Steny, voda a miestnosti ovplyvňujú zvuk.
 
 **Zvuk → Skúšky → Stereo test s mikrofónom** · Používajte stereo slúchadlá. Počas stereo testu hovorte nepretržite. Smer sa mení každé dve sekundy.

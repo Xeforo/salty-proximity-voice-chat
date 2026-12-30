@@ -45,6 +45,8 @@ Automaattinen äänenvoimakkuuden säätö lisää hiljaista puhetta ja rajoitta
 
 ## Ääni ja pelaajat
 
+Kun molemmilla on versio 0.9.6 tai uudempi, voit jutella hautasi lähellä olevien pelaajien kanssa, kunnes palaat henkiin. Avoin mikrofoni pysyy päällä. Mykistä se painamalla F9.
+
 Lyhyempi kahdesta äänialueesta on voimassa. Äänet haalistuvat etäisyyden myötä. Käännä kameraa vaihtaaksesi kuuntelusuuntaa. Seinät, vesi ja huoneet vaikuttavat ääneen.
 
 **Äänet → Testit → Stereotesti mikrofonilla** · Käytä stereokuulokkeita. Puhu jatkuvasti stereotestin aikana. Suunta vaihtuu kahden sekunnin välein.

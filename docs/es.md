@@ -45,6 +45,8 @@ El ajuste automático del volumen potencia el habla tranquila y limita los picos
 
 ## Sonido y jugadores
 
+Si ambos usan la versión 0.9.6 o posterior, puedes hablar con los jugadores que estén cerca de tu tumba hasta que reaparezcas. El micrófono abierto sigue activo. Pulsa F9 para silenciarlo.
+
 Se aplica el rango de voz más corto de los dos. Las voces se desvanecen con la distancia. Gire la cámara para cambiar la dirección de escucha. Las paredes, el agua y las habitaciones influyen en el sonido.
 
 **Sonido → Pruebas → Prueba estéreo con micrófono** · Utilice auriculares estéreo. Durante la prueba estéreo, hable continuamente. La dirección cambia cada dos segundos.

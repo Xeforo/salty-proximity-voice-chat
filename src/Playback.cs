@@ -8,7 +8,7 @@ namespace SaltyProximityVoiceChat
     {
         const int Capacity = 4096;
         readonly short[] samples = new short[Capacity];
-        int head, count, startup;
+        int head, count, startup, waited;
         int target, fade, fadeLength;
         RoomSound sound;
         StereoVoice stereo;
@@ -51,9 +51,15 @@ namespace SaltyProximityVoiceChat
             lock (samples)
             {
                 if (reset) { playing = false; count = 0; phase = 0; drainedAt = 0; target = startup; }
-                if (measure && count == 0) firstPush = Diagnostics.Tick;
+                if (count == 0)
+                {
+                    waited = 0;
+                    if (measure) firstPush = Diagnostics.Tick;
+                }
                 // Discard stale audio after a game or network stall.
-                if (count + frame.Length > target + 1440)
+                // Two 40 ms isolation bursts may land between adjacent mixer
+                // callbacks. Allow that jitter without raising the startup delay.
+                if (count + frame.Length > Math.Min(Capacity, target + 2160))
                 {
                     // Dropping straight to the startup threshold used to trigger repeated
                     // starvation when microphone frames arrived in 40–60 ms bursts.
@@ -110,7 +116,9 @@ namespace SaltyProximityVoiceChat
                     if (lastMix != 0) maxInterval = Math.Max(maxInterval, Diagnostics.Us(begin - lastMix));
                     lastMix = begin;
                 }
-                if (!playing && count >= target && count > 0)
+                // A short final burst can be smaller than the prebuffer. Play
+                // it once the normal wait has elapsed even if no more arrives.
+                if (!playing && count > 0 && (count >= target || waited * step >= target))
                 {
                     playing = true;
                     primed = true;
@@ -122,6 +130,7 @@ namespace SaltyProximityVoiceChat
                         maxStart = Math.Max(maxStart, Diagnostics.Since(firstPush));
                     }
                 }
+                if (!playing && count > 0) waited += data.Length / channels;
                 while (playing && i < data.Length)
                 {
                     int a = samples[head], b = count > 1 ? samples[(head + 1) % Capacity] : a;

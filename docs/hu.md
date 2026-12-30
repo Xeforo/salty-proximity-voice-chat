@@ -45,6 +45,8 @@ Az automatikus hangerő-beállítás növeli a halk beszédet és korlátozza a 
 
 ## Hang és játékosok
 
+Ha mindketten a 0.9.6-os vagy újabb verziót használjátok, az újjáéledésig beszélgethetsz a sírod közelében lévő játékosokkal. A nyitott mikrofon aktív marad. Az F9 gombbal némíthatod el.
+
 A két hangtartomány közül a rövidebb érvényes. A hangok elhalkulnak a távolságtól. Fordítsa el a kamerát a hallgatási irány megváltoztatásához. A falak, a víz és a helyiségek befolyásolják a hangot.
 
 **Hang → Tesztek → Sztereó teszt mikrofonnal** · Használjon sztereó fejhallgatót. A sztereó teszt alatt folyamatosan beszéljen. Az irány két másodpercenként változik.

@@ -16,17 +16,22 @@ namespace SaltyProximityVoiceChat
         const int Channel = 27413;
         const int MaxPacket = 256;
         readonly ServerRules rules = new ServerRules();
+        readonly VoicePoint listener = new VoicePoint();
+        ZNet world;
         bool dedicated;
         float EffectiveRadius => rules.Limit(radius);
         sealed class Peer
         {
             internal Player Player;
+            internal ZDOID Character;
+            internal readonly VoicePoint Point = new VoicePoint();
+            internal byte Presence;
             internal SteamNetworkingIdentity Identity;
             internal string Name;
             internal Speaker Speaker, Call;
             internal readonly IncomingShout Window = new IncomingShout();
             internal Vector3 Origin;
-            internal Vector3 Mouth => Player ? Player.GetHeadPoint() : Origin;
+            internal Vector3 Mouth => Point.Available ? Point.Head : Origin;
             internal float ReadyUntil, HelloAt, Gain, LastVoice, LastCall, Range = 60;
             internal bool Found;
             internal int Id, State = -1;
@@ -35,10 +40,10 @@ namespace SaltyProximityVoiceChat
             internal ConfigEntry<bool> Muted;
             internal float LevelGain => Muted.Value ? 0 : Mathf.Clamp(Level.Value, 0, 2);
             internal float Mix => Gain * LevelGain;
-            internal float UpdateRange(float local, float near)
+            internal float UpdateRange(float local, float near, float now)
             {
                 float range = Mathf.Min(local, Range);
-                Gain = Acoustics.Falloff(Distance, Mathf.Min(near, range - 1), range);
+                Gain = Point.CanTalk(now) ? Acoustics.Falloff(Distance, Mathf.Min(near, range - 1), range) : 0;
                 return range;
             }
             internal void Silence() { Speaker?.Destroy(); Speaker = null; }
@@ -134,16 +139,22 @@ namespace SaltyProximityVoiceChat
             try
             {
                 var net = ZNet.instance;
+                if (request != null && world != net) Cleanup();
                 rules.Connect(net && !net.IsServer() ? net.GetServerPeer()?.m_rpc : null, now);
                 var me = Player.m_localPlayer;
-                if (!me || !ZNet.instance || me.IsDead() || !SteamManager.Initialized)
+                var game = Game.instance;
+                bool connected = net && game && !game.IsShuttingDown() && ZNet.GetConnectionStatus() == ZNet.ConnectionStatus.Connected;
+                bool waiting = connected && game.WaitingForRespawn();
+                bool wasDead = listener.Grave;
+                if (!connected || !SteamManager.Initialized || !listener.Local(me, waiting))
                 {
-                    SetState(!me ? "no_player" : !ZNet.instance ? "no_world" : me.IsDead() ? "dead" : "no_steam");
+                    SetState(!connected ? "no_world" : !SteamManager.Initialized ? "no_steam" : "no_player");
                     Cleanup();
                     return;
                 }
                 if (request == null)
                 {
+                    world = net;
                     request = Callback<SteamNetworkingMessagesSessionRequest_t>.Create(OnSession);
                     memory = Marshal.AllocHGlobal(MaxPacket);
                     mic = new MicrophoneInput(log);
@@ -154,9 +165,22 @@ namespace SaltyProximityVoiceChat
                         log?.Error("rnnoise_load", ex);
                     }
                     previousGc = GC.CollectionCount(0);
-                    SetState("active");
                     log?.Log("devices", a: Microphone.devices.Length);
                     Logger.LogInfo("Steam voice ready. Inputs: " + string.Join(", ", Microphone.devices));
+                }
+                SetState(listener.Grave ? "grave" : "active");
+                if (wasDead && !listener.Grave)
+                {
+                    // Never carry buffered speech across the teleport to a bed.
+                    mic.Stop();
+                    switched = false;
+                    shout.Stop();
+                    scanAt = 0;
+                    foreach (var peer in peers.Values)
+                    {
+                        peer.Silence(); peer.StopCall(); peer.HelloAt = 0;
+                        peer.Point.Confirm(Wire.Hello, now);
+                    }
                 }
                 stage = "scan";
                 HandleKeys();
@@ -175,24 +199,25 @@ namespace SaltyProximityVoiceChat
                 listeners = worldListeners = 0;
                 foreach (var peer in peers.Values)
                 {
-                    var player = peer.Player;
-                    float distance = player && !player.IsDead() ? Vector3.Distance(me.transform.position, player.transform.position) : float.PositiveInfinity;
+                    peer.Point.Remote(peer.Player, waiting, now);
+                    float distance = peer.Point.Available ? Vector3.Distance(listener.Position, peer.Point.Position) : float.PositiveInfinity;
                     peer.Distance = distance;
-                    float range = peer.UpdateRange(EffectiveRadius, fullRange);
-                    if (now >= peer.HelloAt)
+                    float range = peer.UpdateRange(EffectiveRadius, fullRange, now);
+                    byte presence = Wire.Presence(listener.Grave, peer.Point.Grave, distance < range);
+                    if (now >= peer.HelloAt || presence != peer.Presence)
                     {
-                        outgoing[3] = Wire.Hello;
+                        peer.Presence = outgoing[3] = presence;
                         outgoing[4] = (byte)Mathf.RoundToInt(EffectiveRadius);
                         Marshal.Copy(outgoing, 0, memory, Wire.HelloSize);
                         Send(peer, Wire.HelloSize);
-                        peer.HelloAt = now + (peer.ReadyUntil > now ? 3 : 1);
+                        peer.HelloAt = now + (presence != Wire.Hello ? .4f : peer.ReadyUntil > now ? 3 : 1);
                     }
                     bool silent = peer.LevelGain <= 0 || deaf || volume == 0;
                     if (silent || now - peer.LastVoice > 1) peer.Silence();
                     else if (peer.Gain <= 0) peer.Speaker?.FadeOut();
-                    else peer.Speaker?.Move(player, peer.Mix * volume, walls, reverb, wallStrength, roomMix);
+                    else peer.Speaker?.Move(listener, peer.Point, peer.Mix * volume, walls, reverb, wallStrength, roomMix);
                     if (silent || !rules.AllowShout || now - peer.LastCall > 2.5f) peer.StopCall();
-                    else if (peer.Call != null) peer.Call.MoveShout(peer.Mouth, peer.LevelGain * volume);
+                    else if (peer.Call != null) peer.Call.MoveShout(listener.Head, peer.Mouth, peer.LevelGain * volume);
                     if (peer.ReadyUntil > now)
                     {
                         worldListeners++;
@@ -251,7 +276,7 @@ namespace SaltyProximityVoiceChat
         {
             if (shoutKey.Value == KeyCode.None || !Input.GetKey(shoutKey.Value) || !Application.isFocused) return false;
             var me = Player.m_localPlayer;
-            return me && !me.InCutscene() && !me.IsTeleporting() && !InventoryGui.IsVisible() && !Console.IsVisible() &&
+            return (listener.Grave || (me && !me.InCutscene() && !me.IsTeleporting())) && !InventoryGui.IsVisible() && !Console.IsVisible() &&
                 !(Chat.instance && Chat.instance.HasFocus()) && !Minimap.IsOpen() && !TextInput.IsVisible() &&
                 !StoreGui.IsVisible() && !(TextViewer.instance && TextViewer.instance.IsVisible()) &&
                 !PlayerCustomizaton.IsBarberGuiVisible() && !(Hud.instance && Hud.instance.m_buildUi && Hud.instance.m_buildUi.SearchFieldFocused);
@@ -277,11 +302,23 @@ namespace SaltyProximityVoiceChat
             foreach (var info in ZNet.instance.GetPlayerList())
             {
                 var user = info.m_userInfo.m_id;
-                if (info.m_characterID == ZDOID.None) { noCharacter++; continue; }
                 if (!string.Equals(user.m_platform.ToString(), "Steam", StringComparison.OrdinalIgnoreCase)
                     || !user.TryParseAsUInt64(out ulong id) || id == 0) { notSteam++; continue; }
                 if (id == SteamUser.GetSteamID().m_SteamID) continue;
-                if (!peers.TryGetValue(id, out var peer))
+                peers.TryGetValue(id, out var peer);
+                if (info.m_characterID == ZDOID.None)
+                {
+                    noCharacter++;
+                    // A connected player loses the character ID while respawning.
+                    // Keep only an observed death, never a generic missing avatar.
+                    if (peer != null && peer.Point.Grave)
+                    {
+                        peer.Found = true;
+                        peer.Player = null;
+                    }
+                    continue;
+                }
+                if (peer == null)
                 {
                     peer = new Peer { Id = ++nextId, Name = info.m_name,
                         Level = Config.Bind("Players", "Volume_" + id, 1f, "Individual playback volume"),
@@ -290,6 +327,12 @@ namespace SaltyProximityVoiceChat
                     peers.Add(id, peer);
                     rosterVersion++;
                     log?.Log("join", peer.Id);
+                }
+                if (peer.Character != info.m_characterID)
+                {
+                    peer.Character = info.m_characterID;
+                    peer.Point.Reset();
+                    peer.Silence(); peer.StopCall();
                 }
                 peer.Found = true;
                 peer.Player = null;
@@ -333,7 +376,7 @@ namespace SaltyProximityVoiceChat
             if (micShouting)
             {
                 if (!shout.TakeFrame(now)) return;
-                var mouth = Player.m_localPlayer.GetHeadPoint();
+                var mouth = listener.Head;
                 Wire.Write(outgoing, 6, shout.Frames - 1);
                 Wire.Position(outgoing, 8, mouth.x);
                 Wire.Position(outgoing, 10, mouth.y);
@@ -348,7 +391,7 @@ namespace SaltyProximityVoiceChat
 
         void Send(Peer peer, int size)
         {
-            bool hello = outgoing[3] == Wire.Hello;
+            bool hello = Wire.IsHello(outgoing[3]);
             int flags = hello ? Constants.k_nSteamNetworkingSend_UnreliableNoNagle : Constants.k_nSteamNetworkingSend_UnreliableNoDelay;
             long start = Diagnostics.Tick;
             var result = SteamNetworkingMessages.SendMessageToUser(ref peer.Identity, memory, (uint)size,
@@ -379,11 +422,12 @@ namespace SaltyProximityVoiceChat
                     Marshal.Copy(msg.m_pData, incoming, 0, size);
                     if (!Wire.Valid(incoming, size))
                     { log?.Log("bad_header", peer.Id); continue; }
-                    if (incoming[3] == Wire.Hello)
+                    if (Wire.IsHello(incoming[3]))
                     {
                         log?.Log("hello_rx", peer.Id, incoming[4]);
+                        peer.Point.Confirm(incoming[3], now);
                         peer.Range = incoming[4];
-                        peer.UpdateRange(EffectiveRadius, fullRange);
+                        peer.UpdateRange(EffectiveRadius, fullRange, now);
                         peer.ReadyUntil = now + 8;
                         continue;
                     }
@@ -413,7 +457,7 @@ namespace SaltyProximityVoiceChat
                         if (peer.Call == null)
                         {
                             peer.Call = new Speaker(buffer, log, peer.Id, shout: true);
-                            peer.Call.MoveShout(peer.Mouth, peer.LevelGain * volume);
+                            peer.Call.MoveShout(listener.Head, peer.Mouth, peer.LevelGain * volume);
                             log?.Log("shout_rx", peer.Id, peer.Player ? 1 : 0);
                         }
                         peer.LastCall = now;
@@ -425,7 +469,7 @@ namespace SaltyProximityVoiceChat
                         long start = Diagnostics.Tick;
                         peer.Speaker = new Speaker(buffer, log, peer.Id);
                         log?.Log("speaker_start", peer.Id, Diagnostics.Since(start));
-                        peer.Speaker.Move(peer.Player, peer.Mix * volume, walls, reverb, wallStrength, roomMix);
+                        peer.Speaker.Move(listener, peer.Point, peer.Mix * volume, walls, reverb, wallStrength, roomMix);
                     }
                     peer.LastVoice = now;
                     peer.Speaker.Receive(incoming, size, now);
@@ -467,6 +511,9 @@ namespace SaltyProximityVoiceChat
         }
         void Cleanup()
         {
+            world = null;
+            listener.Reset();
+            scanAt = 0;
             if (optionsOpen || uiRoot) DestroyUI();
             switched = false;
             shout.Stop();

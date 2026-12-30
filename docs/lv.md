@@ -45,6 +45,8 @@ Automātiskā skaļuma regulēšana uzlabo klusu runu un ierobežo maksimumus. S
 
 ## Skaņa un spēlētāji
 
+Ja abi izmantojat versiju 0.9.6 vai jaunāku, līdz atdzimšanai varat sarunāties ar spēlētājiem sava kapa tuvumā. Atvērtais mikrofons paliek ieslēgts. Nospiediet F9, lai to izslēgtu.
+
 Tiek piemērots īsākais no diviem balss diapazoniem. Balsis pazūd līdz ar attālumu. Pagrieziet kameru, lai mainītu klausīšanās virzienu. Sienas, ūdens un telpas ietekmē skaņu.
 
 **Skaņa → Pārbaudes → Stereo tests ar mikrofonu** · Izmantojiet stereo austiņas. Stereo pārbaudes laikā runājiet nepārtraukti. Virziens mainās ik pēc divām sekundēm.

@@ -190,8 +190,8 @@ namespace SaltyProximityVoiceChat
         {
             // Camera yaw gives screen left/right even with a steep downward pitch.
             // Use the player's head as the origin so zoom cannot reverse front/back.
-            var view = GameCamera.instance ? GameCamera.instance.transform : Player.m_localPlayer.transform;
-            Vector3 right = view.right;
+            Vector3 right = GameCamera.instance ? GameCamera.instance.transform.right :
+                Player.m_localPlayer ? Player.m_localPlayer.transform.right : Vector3.right;
             right.y = 0;
             right.Normalize();
             Vector3 forward = Vector3.Cross(right, Vector3.up);
@@ -201,18 +201,17 @@ namespace SaltyProximityVoiceChat
 
         internal void Preview(float pan, float rear, float room) => playback.Environment(20000, room, pan, rear);
 
-        internal void Move(Player player, float gain, bool walls, bool reverb, float weight, float roomMix)
+        internal void Move(VoicePoint listener, VoicePoint player, float gain, bool walls, bool reverb, float weight, float roomMix)
         {
-            environment.Update(player, walls, reverb, weight, roomMix, log, peer);
+            environment.Update(listener, player, walls, reverb, weight, roomMix, log, peer);
             Orient(environment.Direction, environment.Cutoff, environment.Room);
             playback.Gain = gain * environment.Gain;
         }
 
         internal void FadeOut() => playback.Gain = 0;
 
-        internal void MoveShout(Vector3 mouth, float gain)
+        internal void MoveShout(Vector3 ear, Vector3 mouth, float gain)
         {
-            Vector3 ear = Player.m_localPlayer.GetHeadPoint();
             Vector3 delta = mouth - ear;
             float far = Acoustics.ShoutDistance(delta.magnitude);
             Orient(delta, 4900 - 2100 * far, .55f + .2f * far);

@@ -45,6 +45,8 @@ Otomatik seviye ayarı, alçak sesle konuşmayı güçlendirir ve ani ses yükse
 
 ## Ses ve oyuncular
 
+İkiniz de 0.9.6 veya daha yeni bir sürüm kullanıyorsanız yeniden doğana kadar mezarınızın yakınındaki oyuncularla konuşabilirsiniz. Açık mikrofon etkin kalır. Susturmak için F9'a basın.
+
 İki ses aralığından kısa olanı geçerlidir. Uzaklaştıkça sesler kaybolur. Dinleme yönünü değiştirmek için kamerayı çevirin. Duvarlar, su ve odalar sesi etkiler.
 
 **Ses → Testler → Mikrofonla stereo testi** · Stereo kulaklık kullanın. Stereo testi sırasında sürekli konuşun. Yön her iki saniyede bir değişir.

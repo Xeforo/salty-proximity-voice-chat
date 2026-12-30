@@ -45,6 +45,8 @@ La regolazione automatica del volume migliora il parlato a bassa voce e limita i
 
 ## Audio e giocatori
 
+Se entrambi usate la versione 0.9.6 o successiva, puoi parlare con i giocatori vicini alla tua tomba fino alla rinascita. Il microfono aperto resta attivo. Premi F9 per silenziarlo.
+
 Si applica la più breve delle due gamme vocali. Le voci svaniscono con la distanza. Girare la fotocamera per cambiare la direzione di ascolto. Pareti, acqua e stanze influenzano il suono.
 
 **Audio → Prove → Prova stereo con microfono** · Usa le cuffie stereo. Durante il test stereo, parla continuamente. La direzione cambia ogni due secondi.

@@ -45,6 +45,8 @@ Automatisk volymjustering ökar tyst tal och begränsar toppar. Minska förstär
 
 ## Ljud och spelare
 
+Om båda har version 0.9.6 eller senare kan du prata med spelare nära din grav tills du återuppstår. En öppen mikrofon förblir aktiv. Stäng av den med F9.
+
 Det kortare av de två röstområdena gäller. Röster bleknar med avståndet. Vrid kameran för att ändra lyssningsriktning. Väggar, vatten och rum påverkar ljudet.
 
 **Ljud → Tester → Stereotest med mikrofon** · Använd stereohörlurar. Tala kontinuerligt under stereotestet. Riktningen ändras varannan sekund.

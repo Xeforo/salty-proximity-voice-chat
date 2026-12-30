@@ -47,6 +47,8 @@ Mic ± · Piwôdwa — Automatic volume adjustment boosts quiet speech and limit
 
 ## Alkwazik · Wskitgamigwinnowak — Sound and players
 
+With 0.9.6 or later on both PCs, you can talk to players near your grave until you respawn. An open mic stays active around listeners. Press F9 to mute it.
+
 Wagôlosen · Nebi · Alômigwôma → Alkwazik — The smallest of both players’ ranges and the server limit applies. Voices fade with distance. Turn the camera to change the listening direction. Walls, water and rooms affect the sound.
 
 **Kwagwatsido mic · Stereo** · Klozi · Tbestamasi · Pôjiwi → Nikôniwi → Alnakaiwi → Wazwawi — Use stereo headphones. During the stereo test, speak continuously. The direction changes every two seconds.

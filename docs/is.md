@@ -45,6 +45,8 @@ Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Drag
 
 ## Hljóð og leikmenn
 
+Ef báðir leikmenn eru með útgáfu 0.9.6 eða nýrri geturðu talað við leikmenn nálægt gröfinni þinni þar til þú lifnar við. Opinn hljóðnemi er áfram virkur. Ýttu á F9 til að slökkva á honum.
+
 Stærsta raddsviðið af tveimur á við. Raddir dofna með fjarlægð. Snúðu myndavélinni til að breyta hlustunarstefnu. Veggir, vatn og herbergi hafa áhrif á hljóðið.
 
 **Hljóð → Prófanir → Stereo próf með hljóðnema** · Notaðu steríó heyrnartól. Talaðu stöðugt meðan á hljómtæki prófinu stendur. Stefnan breytist á tveggja sekúndna fresti.

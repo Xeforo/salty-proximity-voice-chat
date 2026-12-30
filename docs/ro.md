@@ -45,6 +45,8 @@ Reglarea automată a volumului sporește vorbirea liniștită și limitează vâ
 
 ## Sunet și jucători
 
+Dacă amândoi folosiți versiunea 0.9.6 sau una mai nouă, poți vorbi cu jucătorii din apropierea mormântului tău până când reînvii. Microfonul deschis rămâne activ. Apasă F9 pentru a-l opri.
+
 Se aplică cel mai scurt dintre cele două intervale de voce. Vocile se estompează odată cu distanța. Rotiți camera pentru a schimba direcția de ascultare. Pereții, apa și încăperile afectează sunetul.
 
 **Setări audio → Teste → Test stereo cu microfon** · Folosiți căști stereo. În timpul testului stereo, vorbiți continuu. Direcția se schimbă la fiecare două secunde.

@@ -797,12 +797,12 @@ namespace SaltyProximityVoiceChat
             foreach (var peer in peers.Values)
             {
                 badges.TryGetValue(peer.Id, out var badge);
-                if (!camera || !peer.Player || peer.Gain <= 0 || !Speaking(peer) || peer.Speaker.Hidden)
+                if (!camera || !peer.Point.Available || peer.Gain <= 0 || !Speaking(peer) || peer.Speaker.Hidden)
                 {
                     if (badge && badge.gameObject.activeSelf) badge.gameObject.SetActive(false);
                     continue;
                 }
-                var point = camera.WorldToScreenPoint(peer.Player.GetHeadPoint() + Vector3.up * .55f);
+                var point = camera.WorldToScreenPoint(peer.Point.Head + Vector3.up * .55f);
                 if (point.z <= 0) { if (badge) badge.gameObject.SetActive(false); continue; }
                 if (!badge)
                 {

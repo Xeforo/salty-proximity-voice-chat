@@ -45,6 +45,8 @@ Automatyczna regulacja głośności wzmacnia cichą mowę i ogranicza szczyty. Z
 
 ## Dźwięk i gracze
 
+Jeśli oboje używacie wersji 0.9.6 lub nowszej, do odrodzenia możesz rozmawiać z graczami w pobliżu swojego grobu. Otwarty mikrofon pozostaje aktywny. Wycisz go klawiszem F9.
+
 Obowiązuje krótszy z dwóch zakresów głosu. Głosy zanikają wraz z odległością. Obróć kamerę, aby zmienić kierunek słuchania. Ściany, woda i pomieszczenia wpływają na dźwięk.
 
 **Dźwięk → Testy → Test stereo z mikrofonem** · Używaj słuchawek stereo. Podczas testu stereo mów ciągle. Kierunek zmienia się co dwie sekundy.

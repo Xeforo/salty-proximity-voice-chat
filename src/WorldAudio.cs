@@ -112,20 +112,22 @@ namespace SaltyProximityVoiceChat
             strength = Mathf.Clamp01(Acoustics.Obstruction(through, openings, extra) * weight);
         }
 
-        internal void Update(Player player, bool walls, bool reverb, float weight, float roomMix, Diagnostics log, int peer)
+        internal void Update(VoicePoint me, VoicePoint player, bool walls, bool reverb, float weight, float roomMix, Diagnostics log, int peer)
         {
             float now = Time.realtimeSinceStartup;
-            var me = Player.m_localPlayer;
-            Vector3 ear = me.GetHeadPoint(), mouth = player.GetHeadPoint();
+            Vector3 ear = me.Head, mouth = player.Head;
             float distance = Vector3.Distance(ear, mouth);
             if (now >= nextProbe)
             {
                 long tick = Diagnostics.Tick;
                 nextProbe = now + .11f + (peer % 5) * .007f;
-                Probe(ear, mouth, walls, weight);
-                submerged = (me.InWater() && ear.y < me.GetLiquidLevel()) ||
-                            (player.InWater() && mouth.y < player.GetLiquidLevel());
-                room = reverb ? Acoustics.Reflections(me.InInterior(), me.InShelter(), Enclosure(ear, now), distance, roomMix) : 0;
+                // Keep the last acoustic probe if Valheim unloaded the grave's area.
+                if (!me.Grave || !ZoneSystem.instance || ZoneSystem.instance.IsZoneLoaded(ear))
+                {
+                    Probe(ear, mouth, walls, weight);
+                    submerged = me.Submerged || player.Submerged;
+                    room = reverb ? Acoustics.Reflections(me.Interior, me.Sheltered, Enclosure(ear, now), distance, roomMix) : 0;
+                }
                 if (log != null && now >= nextLog)
                 {
                     nextLog = now + .5f;

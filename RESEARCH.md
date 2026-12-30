@@ -17,7 +17,7 @@
 ## Внешние приложения и текстовые чаты
 
 - [PositionalAudio 3.1.0](https://thunderstore.io/c/valheim/p/jrobsonchase/PositionalAudio/) · [код](https://gitlab.com/jrobsonchase/ValheimPositionalAudio) — координаты и контекст мира передаются в MumbleLink, включая переключение на общий контекст.
-- [MeadhallChronicles MumbleContextRepair 0.2.0](https://thunderstore.io/c/valheim/p/junoe/MeadhallChronicles_MumbleContextRepair/) — восстановление контекста Mumble после возрождения. В Salty при смерти сбрасывается состояние передачи.
+- [MeadhallChronicles MumbleContextRepair 0.2.0](https://thunderstore.io/c/valheim/p/junoe/MeadhallChronicles_MumbleContextRepair/) — восстановление контекста Mumble после возрождения. С версии 0.9.6 Salty сохраняет связь у места гибели до возрождения.
 - [HeimdallVoice 0.1.0](https://thunderstore.io/c/valheim/p/Varkon/HeimdallVoice/) — переключение комнат Discord по зонам с привязкой аккаунтов. Ссылка на GitHub из метаданных вернула 404, проверена сборка. Сторонний сервис в Salty не добавлен.
 - [RPChat 0.4.2](https://thunderstore.io/c/valheim/p/bid/RPChat/) и [Classic Chat Everywhere 1.0.0](https://thunderstore.io/c/valheim/p/BenjSammy/Classic_Chat_Everywhere/) управляют дальностью текстового чата. В число голосовых модов не входят.
 

@@ -15,6 +15,7 @@
     <Compile Include="../src/NoiseSuppressor.cs" />
     <Compile Include="../src/NeuralFilter.cs" />
     <Compile Include="../src/VoiceFocus.cs" />
+    <Compile Include="../src/VoicePoint.cs" />
     <Compile Include="../src/Shout.cs" />
     <Compile Include="../src/Acoustics.cs" />
   </ItemGroup>

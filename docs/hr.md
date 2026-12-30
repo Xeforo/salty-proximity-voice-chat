@@ -45,6 +45,8 @@ Automatsko podešavanje glasnoće pojačava tihi govor i ograničava vršne zvuk
 
 ## Zvuk i igrači
 
+Ako oboje imate verziju 0.9.6 ili noviju, do ponovnog pojavljivanja možete razgovarati s igračima u blizini svojeg groba. Otvoreni mikrofon ostaje aktivan. Isključite ga tipkom F9.
+
 Primjenjuje se kraći od dva raspona glasova. Glasovi blijede s daljinom. Okrenite kameru za promjenu smjera slušanja. Zidovi, voda i prostorije utječu na zvuk.
 
 **Zvuk → Provjere → Stereo test s mikrofonom** · Koristite stereo slušalice. Tijekom stereo testa, govorite neprekidno. Smjer se mijenja svake dvije sekunde.

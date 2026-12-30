@@ -17,7 +17,7 @@ typedef struct { float spectrum[SPEC], k[KV], v[KV], speaker[DIM]; } Profile;
 typedef struct {
     float wav[HISTORY+BLOCK], h[STATE], c[STATE], ola[N], norm[N];
     float recent[WINDOW], gain, score;
-    int blocks, verified;
+    int blocks, quiet, verified, recheck;
 } Stream;
 typedef struct {
     const OrtApi *api;
@@ -179,22 +179,38 @@ EXPORT int focus_process(Engine *e,const float *input,float *out,int reset,int s
         memmove(s->ola,s->ola+HOP,HISTORY*sizeof(float)); memset(s->ola+HISTORY,0,HOP*sizeof(float));
         memmove(s->norm,s->norm+HOP,HISTORY*sizeof(float)); memset(s->norm+HISTORY,0,HOP*sizeof(float));
     }
-    // Verify the separated signal before attenuation, so a rejected speaker
-    // cannot lock the owner out. Recheck every 160 ms over the last 560 ms.
-    memmove(s->recent,s->recent+BLOCK,(WINDOW-BLOCK)*sizeof(float));
-    memcpy(s->recent+WINDOW-BLOCK,out,BLOCK*sizeof(float));
-    if (++s->blocks>=12 && s->blocks%4==0 && strict) {
-        float energy=0,vector[DIM];
-        for(int i=0;i<WINDOW;i++) energy+=s->recent[i]*s->recent[i];
-        if (energy>WINDOW*1e-7f) {
-            if (embedding(e,s->recent,WINDOW,vector)) return 1;
+    // Measure VoxLock's output *before* applying the verifier gain. An old
+    // rejection or a window of background noise must not mute the next word.
+    float energy=0;
+    for(int i=0;i<BLOCK;i++) energy+=out[i]*out[i];
+    // About -62 dBFS after separation, six blocks (240 ms) to end a phrase.
+    if (energy>BLOCK*6.4e-7f) s->quiet=0;
+    else if (s->quiet<6) s->quiet++;
+    if (!strict || s->quiet>=6) {
+        s->blocks=s->verified=s->recheck=0;
+    } else if (s->blocks || !s->quiet) {
+        memmove(s->recent,s->recent+BLOCK,(WINDOW-BLOCK)*sizeof(float));
+        memcpy(s->recent+WINDOW-BLOCK,out,BLOCK*sizeof(float));
+        // Use only this utterance for the first check. No extra buffering:
+        // VoxLock keeps separating voices while CAM++ collects evidence.
+        if (s->blocks<WINDOW/BLOCK) s->blocks++;
+        if (s->recheck) s->recheck--;
+        if (!s->quiet && s->blocks>=4 && !s->recheck) {
+            int length=s->blocks*BLOCK;
+            float vector[DIM];
+            if (embedding(e,s->recent+WINDOW-length,length,vector)) return 1;
             s->score=0;
             for(int i=0;i<DIM;i++) s->score+=vector[i]*p->speaker[i];
-            s->verified=1;
+            if (s->verified<2) s->verified++;
+            s->recheck=4;
         }
     }
     *score=s->verified?s->score:-2;
-    float target=strict && s->verified && s->score<(.003f*strict-.06f) ? 0 : 1;
+    // The first 160 ms often contain just a consonant. Attenuate a doubtful
+    // match, but require a second check before muting the rest of the word.
+    float target=1;
+    if (s->verified && s->score<(.003f*strict-.06f))
+        target=s->verified==1 ? .35f : 0;
     for(int i=0;i<BLOCK;i++) {
         if (!isfinite(out[i])) return 1;
         out[i]*=s->gain+(target-s->gain)*(i+1)/BLOCK;

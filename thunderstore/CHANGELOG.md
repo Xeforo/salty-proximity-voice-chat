@@ -1,3 +1,14 @@
+## 0.9.6
+
+- Keep talking to players near your grave until you respawn. Both sides need 0.9.6 or later. Proximity, mute controls and server limits still apply. An open microphone stays open near listeners during the death screen.
+- Shift voice back to your character on respawn and clear buffered speech. Nearby clients confirm proximity during loading without exchanging grave coordinates. Explicit world calls still share an approximate position.
+
+## 0.9.5
+
+- Reset speaker verification after a pause so a previous rejection cannot mute the next reply. VoxLock continues to separate voices while CAM++ checks the new speaker. Other voices may briefly be audible after a pause.
+- Play short bursts even if the buffer never fills. Allow more room for batches of incoming voice packets without increasing the configured startup delay.
+- Existing voice profiles and settings are compatible with 0.9.4.
+
 ## 0.9.4
 
 - Added **F8 → Special → Only my voice**. Experimental voice isolation is off by default. Record a six-second sample, test locally with headphones and adjust verification strictness.

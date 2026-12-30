@@ -30,6 +30,7 @@ language.Select("Unknown");
 if (language["Title"] != "Voice chat" || language.Number(2.5f, "0.0") != "2.5") throw new Exception("English fallback");
 Console.WriteLine("OK: 36 embedded languages, switching, fallback, timed notices, thresholds and numeric formats");
 ServerTests.Run();
+GraveTests.Run();
 var encoder = OpusEncoder.Create(24000, 1, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);
 encoder.Bitrate = 40000;
 encoder.Complexity = 5;
@@ -224,6 +225,24 @@ for (int i = 0; i < 3; i++) burst.Push(pcm, i == 0);
 render(block, 1);
 if (block[100] == 0) throw new Exception("Delay reset");
 Console.WriteLine("OK: 1024-sample DSP block, partial callback, adaptive headroom and reset");
+
+var shortBurst = new Playback();
+shortBurst.Configure(48000, 30);
+var renderShort = typeof(Playback).GetMethod("OnAudioFilterRead", BindingFlags.NonPublic | BindingFlags.Instance)
+    .CreateDelegate<Action<float[], int>>(shortBurst);
+var tenMs = new float[480];
+shortBurst.Push(pcm, true);
+for (int i = 0; i < 3; i++)
+{
+    renderShort(tenMs, 1);
+    if (tenMs.Any(x => x != 0)) throw new Exception("Prebuffer ended early");
+}
+renderShort(tenMs, 1);
+if (tenMs[200] == 0) throw new Exception("Short burst stranded");
+for (int i = 0; i < 11; i++) shortBurst.Push(i == 0 ? pcm : new short[240], i == 0);
+renderShort(tenMs, 1);
+if (tenMs[200] == 0) throw new Exception("Burst trimmed first syllable");
+Console.WriteLine("OK: short burst timeout and onset preservation across 40 ms packet batches");
 
 // Render a steady source, using the same game-thread gain and audio-thread callback as in Valheim.
 var walk = new Playback();

@@ -45,6 +45,8 @@ Automatinis garsumo reguliavimas sustiprina tylią kalbą ir apriboja garsumo š
 
 ## Garsas ir žaidėjai
 
+Jei abu naudojate 0.9.6 ar naujesnę versiją, iki atgimimo galite kalbėtis su žaidėjais šalia savo kapo. Atviras mikrofonas lieka įjungtas. Paspauskite F9, kad jį nutildytumėte.
+
 Taikomas trumpesnis iš dviejų balso diapazonų. Balsai gęsta nuo atstumo. Pasukite fotoaparatą, kad pakeistumėte klausymosi kryptį. Sienos, vanduo ir patalpos veikia garsą.
 
 **Garsas → Bandymai → Stereo testas su mikrofonu** · Naudokite stereo ausines. Stereofono testo metu nepertraukiamai kalbėkite. Kryptis keičiasi kas dvi sekundes.

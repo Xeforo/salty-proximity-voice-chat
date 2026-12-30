@@ -30,6 +30,8 @@ Use **F8 → Microphone → Transmission → Push to talk** to use **V** only wh
 
 ## Privacy
 
+With 0.9.6 or later on both PCs, proximity chat continues at the place of death until respawn. Your open microphone stays active around listeners. **F9** mutes it.
+
 World-wide calls send your approximate location in 8 m steps to listeners for directional audio, even if your position is hidden on the map. Normal voice packets do not include coordinates. Local diagnostics contain levels, timings and distances, with no audio recordings. Disable logging with `Enabled = false` under `[Diagnostics]` in `BepInEx/config/salty.proximitychat.cfg`. Individual mute and volume settings in this file use Steam IDs. Keep your config private.
 
 ## Dedicated server (optional, experimental)
@@ -45,6 +47,8 @@ AllowShout = true
 `MaxRadius` is an upper limit of 3–60 m for nearby speech. `AllowShout = false` disables sending and receiving world calls on compatible clients. Clients running 0.7.0 or later apply these rules when received and show them under **Audio** and **Controls**. Older or modified clients can ignore them. The server does not relay voice. Rule exchange has been tested with simulated connections.
 
 ## По-русски
+
+Если у обоих игроков версия 0.9.6 или новее, до возрождения можно разговаривать с теми, кто рядом с местом гибели. Открытый микрофон продолжает работать при наличии слушателей. **F9** отключает его.
 
 Мод нужен каждому участнику разговора. **По умолчанию микрофон открыт**: F9 отключает передачу, F10 заглушает собеседников, F8 открывает настройки. Чтобы передавать звук, только пока удерживаете V, выберите **Микрофон → Передача голоса → По удержанию**. Удерживайте B для дальнего зова. Зов передаёт примерные координаты, даже если вы скрыты на карте. Выделенный сервер с модом может ограничить радиус и отключить зов для совместимых клиентов.
 

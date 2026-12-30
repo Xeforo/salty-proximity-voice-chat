@@ -45,6 +45,8 @@ O ajuste automático do volume aumenta a fala silenciosa e limita os picos. Redu
 
 ## Áudio e jogadores
 
+Se os dois usarem a versão 0.9.6 ou mais recente, você poderá conversar com jogadores perto do seu túmulo até renascer. O microfone aberto continua ativo. Pressione F9 para silenciá-lo.
+
 Aplica-se o menor dos dois alcances de voz. As vozes desaparecem com a distância. Gire a câmera para mudar a direção de audição. Paredes, água e salas afetam o som.
 
 **Áudio → Testes → Teste estéreo com microfone** · Use fones de ouvido estéreo. Durante o teste estéreo, fale continuamente. A direção muda a cada dois segundos.
