@@ -10,7 +10,7 @@ Zárd be a játékot. Az r2modmanban telepítse a BepInExPack Valheim csomagot �
 
 Frissítéskor először távolítsa el a régi bővítményt. Tartsa meg konfigurációs fájlját: `BepInEx/config/salty.proximitychat.cfg`
 
-**A felület a játék nyelvét követi. A mikrofon alapértelmezés szerint nyitva van. Minden hang, beleértve a háttérzajt is, automatikusan elküldésre kerül a közeli hallgatóknak 60 méteren belül.**
+**A felület a játék nyelvét követi. A mikrofon alapértelmezés szerint nyitva van. Minden hang, beleértve a háttérzajt is, automatikusan elküldésre kerül a közeli hallgatóknak 120 méteren belül.**
 
 ## Alapértelmezett billentyűk
 
@@ -20,7 +20,7 @@ Frissítéskor először távolítsa el a régi bővítményt. Tartsa meg konfig
 - **V** — Beszélj
 - **B** — Világhívás · A híváshoz tartsd lenyomva legfeljebb 10 másodpercig.
 
-A játékvilágban nyomja meg az F8 billentyűt. Görgessen a lapon a további beállításokhoz. A „Irányítás → Billentyűkiosztás” alatt kattintson a jelenlegi hozzárendelésre, majd nyomja meg az új billentyűt. Válassza a „Mentés és bezárás” gombot.
+A játékvilágban nyomja meg az F8 billentyűt. A „Irányítás → Billentyűkiosztás” alatt kattintson a jelenlegi hozzárendelésre, majd nyomja meg az új billentyűt. Válassza a „Mentés és bezárás” gombot.
 
 ## Mikrofon módok
 
@@ -33,9 +33,25 @@ A játékvilágban nyomja meg az F8 billentyűt. Görgessen a lapon a további b
 
 Az automatikus hangerő-beállítás növeli a halk beszédet és korlátozza a csúcsokat. Csökkentse az erősítést, ha a háttérzaj túl erős.
 
+**F8 → Mikrofon → Zajszűrés** · Csökkenti az állandó háttérzajt, például a ventilátor zúgását. Alapérték: 60%. A kikapcsoláshoz állítsd 0%-ra.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Speciális** · Hang elkülönítése (kísérleti). Indítsd el a felvételt, és olvass fel hangosan 6 másodpercig csendes helyen. Bekapcsolás előtt teszteld. **Hangminta felvétele** → **Mikrofon kipróbálása** → **Csak a saját hangom**. A profil ezen a gépen marad. A szűrő terheli a processzort, növeli a késést, és mások hangját is átengedheti. `BepInEx/SaltyVoicePrivate/` · **Profil törlése**.
+
+- **Thunderstore** · `speaker-v1.bin` · A 0.9.x verzióról váltva rögzíts új hangmintát. A szűrő nem tudja szétválasztani az egyszerre beszélők hangját.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Csak a saját hangom** → **Zajszűrés** · **Ellenőrzés szigorúsága**: 60%
+
+**F8 → Szövegméret** · − / + · 90–120%
+
 **Küszöb kalibrálása** · Hangos aktiváláshoz indítsa el a kalibrálást, és maradjon csendben 2,5 másodpercig. Ha szükséges, állítsa be a küszöböt és a beszéd utáni késleltetést.
 
 ## Hang és játékosok
+
+Ha mindketten a 0.9.6-os vagy újabb verziót használjátok, az újjáéledésig beszélgethetsz a sírod közelében lévő játékosokkal. A nyitott mikrofon aktív marad. Az F9 gombbal némíthatod el.
 
 A két hangtartomány közül a rövidebb érvényes. A hangok elhalkulnak a távolságtól. Fordítsa el a kamerát a hallgatási irány megváltoztatásához. A falak, a víz és a helyiségek befolyásolják a hangot.
 
@@ -64,11 +80,11 @@ Telepítse ugyanazt a csomagot a BepInEx-el a kiszolgálón a közös szabályok
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-A `MaxRadius` a normál beszéd hatótávjának felső határát adja meg 3–60 m között. Az `AllowShout = false` letiltja a világhívások küldését és fogadását a kompatibilis klienseken.
+A `MaxRadius` a normál beszéd hatótávjának felső határát adja meg 3–240 m között. Az `AllowShout = false` letiltja a világhívások küldését és fogadását a kompatibilis klienseken.
 
 A kompatibilis ügyfelek a mentett beállítások módosítása nélkül alkalmazzák ezeket a szabályokat. A régebbi vagy módosított kliensek figyelmen kívül hagyhatják őket. A szerverszabályokat csak szimulált kapcsolatokkal tesztelték.
 
@@ -79,7 +95,7 @@ A fájl szerkesztése előtt lépjen ki a játékból. A következő értékek a
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ Linux rendszeren telepítse a következő eszközöket, és használja az alább
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

@@ -13,10 +13,12 @@ OpenHint	Viss audio tiek nosūtīts, kamēr klausītāji atrodas tuvumā.
 On	Iespējots
 Off	Atspējots
 Title	Balss tērzēšana
+TextSize	Teksta lielums
 Done	Saglabājiet un aizveriet
 Source	Ievades ierīce
 Default	Noklusējuma mikrofons
 Gain	Mikrofona pastiprinājums
+Noise	Trokšņu slāpēšana
 Level	Automātisks mikrofona līmenis
 Threshold	Balss slieksnis
 Tail	Pārraides ilgums pēc runas
@@ -90,3 +92,17 @@ Acoustics	Akustika
 Advanced	Papildu iestatījumi
 Bindings	Taustiņu piesaiste
 Display	Rādījumi
+Special	Īpaši
+Isolation	Balss izolēšana (eksperimentāla)
+OnlyMe	Tikai mana balss
+Strictness	Pārbaudes stingrība
+RecordVoice	Ierakstīt paraugu
+CancelVoice	Atcelt
+DeleteVoice	Dzēst profilu
+NoVoice	Nav balss profila
+VoiceReady	Balss profils gatavs
+FocusError	Izolēšana neizdevās. Pārbaudi profilu izvēlnē F8.
+RetryVoice	Mēģini vēlreiz klusumā, nepārslogojot mikrofonu.
+FocusHint	Sāc ierakstu un klusā telpā 6 sekundes lasi balsī. Pirms ieslēgšanas izmēģini.
+ReadAloud	Virs ziemeļu jūras aust saule. Šodien dosimies ceļā, izpētīsim jaunas zemes un uzcelsim cietoksni.
+FocusPrivacy	Profils paliek šajā datorā. Filtrs noslogo procesoru, palielina aizkavi un var laist cauri citas balsis.

@@ -13,10 +13,12 @@ OpenHint	Toate sunetele sunt trimise în timp ce ascultătorii sunt în apropier
 On	Activat
 Off	Dezactivat
 Title	Chat vocal
+TextSize	Mărimea textului
 Done	Salvați și închideți
 Source	Dispozitiv de intrare
 Default	Microfon implicit
 Gain	Amplificarea microfonului
+Noise	Reducerea zgomotului
 Level	Nivel automat al microfonului
 Threshold	Pragul de voce
 Tail	Durată după vorbire
@@ -90,3 +92,17 @@ Acoustics	Acustică
 Advanced	Avansat
 Bindings	Taste
 Display	Afișare
+Special	Special
+Isolation	Izolarea vocii (experimentală)
+OnlyMe	Doar vocea mea
+Strictness	Rigoarea verificării
+RecordVoice	Înregistrează o mostră
+CancelVoice	Anulează
+DeleteVoice	Șterge profilul
+NoVoice	Nu există profil vocal
+VoiceReady	Profilul vocal este gata
+FocusError	Izolarea a eșuat. Verifică profilul în F8.
+RetryVoice	Reîncearcă în liniște fără a suprasolicita microfonul.
+FocusHint	Pornește înregistrarea și citește cu voce tare 6 secunde în liniște. Testează înainte de activare.
+ReadAloud	Soarele răsare deasupra mării nordice. Astăzi vom porni la drum, vom explora ținuturi noi și vom construi o cetate.
+FocusPrivacy	Profilul rămâne pe acest computer. Filtrul solicită procesorul, introduce întârziere și poate lăsa să treacă alte voci.

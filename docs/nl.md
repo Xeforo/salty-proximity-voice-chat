@@ -10,7 +10,7 @@ Sluit het spel. Installeer BepInExPack Valheim en de mod in r2modman. Importeer 
 
 Verwijder bij het upgraden eerst de oude plug-in. Bewaar uw configuratiebestand: `BepInEx/config/salty.proximitychat.cfg`
 
-**De interface volgt de speltaal. De microfoon is standaard geopend. Alle geluiden, inclusief achtergrondgeluiden, worden automatisch naar luisteraars in de buurt binnen een straal van 60 meter gestuurd.**
+**De interface volgt de speltaal. De microfoon is standaard geopend. Alle geluiden, inclusief achtergrondgeluiden, worden automatisch naar luisteraars in de buurt binnen een straal van 120 meter gestuurd.**
 
 ## Standaardtoetsen
 
@@ -20,7 +20,7 @@ Verwijder bij het upgraden eerst de oude plug-in. Bewaar uw configuratiebestand:
 - **V** — Praat
 - **B** — Oproep aan de hele wereld · Houd de toets maximaal 10 seconden ingedrukt.
 
-Druk in de spelwereld op F8. Scrol in het tabblad om alle instellingen te zien. Klik bij ‘Bediening → Toetstoewijzing’ op de huidige toets en druk op de nieuwe. Kies ‘Opslaan en sluiten’.
+Druk in de spelwereld op F8. Klik bij ‘Bediening → Toetstoewijzing’ op de huidige toets en druk op de nieuwe. Kies ‘Opslaan en sluiten’.
 
 ## Microfoonmodi
 
@@ -33,9 +33,25 @@ Druk in de spelwereld op F8. Scrol in het tabblad om alle instellingen te zien. 
 
 Automatische volumeaanpassing versterkt zachte spraak en beperkt pieken. Verlaag de versterking als het achtergrondgeluid te luid is.
 
+**F8 → Microfoon → Ruisonderdrukking** · Dempt constant achtergrondgeluid, zoals het gezoem van een ventilator. Standaard: 60%. Kies 0% om het filter uit te schakelen.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Speciaal** · Stemisolatie (experimenteel). Start de opname en lees 6 seconden hardop in een stille ruimte. Test voor gebruik. **Stem opnemen** → **Microfoon testen** → **Alleen mijn stem**. Het profiel blijft op deze computer. Het filter belast de processor, geeft vertraging en kan andere stemmen doorlaten. `BepInEx/SaltyVoicePrivate/` · **Profiel verwijderen**.
+
+- **Thunderstore** · `speaker-v1.bin` · Neem na de overstap van 0.9.x een nieuw stemvoorbeeld op. Het filter kan stemmen van mensen die tegelijk praten niet scheiden.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Alleen mijn stem** → **Ruisonderdrukking** · **Strengheid van controle**: 60%
+
+**F8 → Tekstgrootte** · − / + · 90–120%
+
 **Drempel kalibreren** · Voor stemactivering start u de kalibratie en blijft u 2,5 seconden stil. Pas indien nodig de drempelwaarde en de vertraging na spraak aan.
 
 ## Geluid en spelers
+
+Als jullie allebei versie 0.9.6 of hoger gebruiken, kun je tot je weer tot leven komt praten met spelers in de buurt van je graf. Een open microfoon blijft actief. Druk op F9 om hem te dempen.
 
 Het kortste van de twee stembereiken is van toepassing. Stemmen vervagen met de afstand. Draai de camera om de luisterrichting te veranderen. Muren, water en kamers beïnvloeden het geluid.
 
@@ -64,11 +80,11 @@ Installeer hetzelfde pakket met BepInEx op de server om gemeenschappelijke regel
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` stelt een bovengrens van 3 tot 60 m in voor gewone spraak. `AllowShout = false` schakelt het verzenden en ontvangen van wereldwijde oproepen uit op compatibele clients.
+`MaxRadius` stelt een bovengrens van 3 tot 240 m in voor gewone spraak. `AllowShout = false` schakelt het verzenden en ontvangen van wereldwijde oproepen uit op compatibele clients.
 
 Compatibele clients passen deze regels toe zonder hun opgeslagen instellingen te wijzigen. Oudere of gewijzigde clients kunnen ze negeren. Serverregels zijn alleen getest met gesimuleerde verbindingen.
 
@@ -79,7 +95,7 @@ Sluit het spel af voordat je dit bestand bewerkt. De volgende waarden zijn de st
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ Installeer op Linux de volgende hulpprogramma's en gebruik de onderstaande opdra
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

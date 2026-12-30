@@ -10,7 +10,7 @@ Aizveriet spēli. Ar r2modman instalējiet BepInExPack Valheim un modifikāciju.
 
 Veicot jaunināšanu, vispirms noņemiet veco spraudni. Saglabājiet savu konfigurācijas failu: `BepInEx/config/salty.proximitychat.cfg`
 
-**Interfeiss atbilst spēles valodai. Mikrofons pēc noklusējuma ir atvērts. Visas skaņas, ieskaitot fona troksni, tiek automātiski nosūtītas tuvumā esošajiem klausītājiem 60 metru rādiusā.**
+**Interfeiss atbilst spēles valodai. Mikrofons pēc noklusējuma ir atvērts. Visas skaņas, ieskaitot fona troksni, tiek automātiski nosūtītas tuvumā esošajiem klausītājiem 120 metru rādiusā.**
 
 ## Noklusējuma taustiņi
 
@@ -20,7 +20,7 @@ Veicot jaunināšanu, vispirms noņemiet veco spraudni. Saglabājiet savu konfig
 - **V** — Runāt / pārslēgt
 - **B** — Sauciens visai pasaulei · Turiet nospiestu līdz 10 sekundēm.
 
-Spēles pasaulē nospiediet F8. Ritiniet cilnes saturu, lai redzētu visus iestatījumus. Sadaļā „Vadība → Taustiņu piesaiste” noklikšķiniet uz pašreizējā taustiņa un nospiediet jauno. Izvēlieties „Saglabājiet un aizveriet”.
+Spēles pasaulē nospiediet F8. Sadaļā „Vadība → Taustiņu piesaiste” noklikšķiniet uz pašreizējā taustiņa un nospiediet jauno. Izvēlieties „Saglabājiet un aizveriet”.
 
 ## Mikrofona režīmi
 
@@ -33,9 +33,25 @@ Spēles pasaulē nospiediet F8. Ritiniet cilnes saturu, lai redzētu visus iesta
 
 Automātiskā skaļuma regulēšana uzlabo klusu runu un ierobežo maksimumus. Samaziniet pastiprinājumu, ja fona troksnis ir pārāk skaļš.
 
+**F8 → Mikrofons → Trokšņu slāpēšana** · Slāpē pastāvīgu fona troksni, piemēram, ventilatora dūkoņu. Noklusējums: 60 %. Izvēlieties 0 %, lai izslēgtu filtru.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Īpaši** · Balss izolēšana (eksperimentāla). Sāc ierakstu un klusā telpā 6 sekundes lasi balsī. Pirms ieslēgšanas izmēģini. **Ierakstīt paraugu** → **Pārbaudīt mikrofonu** → **Tikai mana balss**. Profils paliek šajā datorā. Filtrs noslogo procesoru, palielina aizkavi un var laist cauri citas balsis. `BepInEx/SaltyVoicePrivate/` · **Dzēst profilu**.
+
+- **Thunderstore** · `speaker-v1.bin` · Pēc pārejas no 0.9.x versijas ieraksti jaunu paraugu. Filtrs nevar nošķirt balsis, ja vairāki cilvēki runā vienlaikus.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Tikai mana balss** → **Trokšņu slāpēšana** · **Pārbaudes stingrība**: 60%
+
+**F8 → Teksta lielums** · − / + · 90–120%
+
 **Kalibrēt slieksni** · Lai aktivizētu balsi, sāciet kalibrēšanu un klusējiet 2,5 sekundes. Ja nepieciešams, pielāgojiet slieksni un aizkavi pēc runas.
 
 ## Skaņa un spēlētāji
+
+Ja abi izmantojat versiju 0.9.6 vai jaunāku, līdz atdzimšanai varat sarunāties ar spēlētājiem sava kapa tuvumā. Atvērtais mikrofons paliek ieslēgts. Nospiediet F9, lai to izslēgtu.
 
 Tiek piemērots īsākais no diviem balss diapazoniem. Balsis pazūd līdz ar attālumu. Pagrieziet kameru, lai mainītu klausīšanās virzienu. Sienas, ūdens un telpas ietekmē skaņu.
 
@@ -64,11 +80,11 @@ Lai iestatītu kopīgus noteikumus, serverī instalējiet to pašu pakotni ar Be
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` nosaka parastās sarunas maksimālo rādiusu no 3 līdz 60 m. `AllowShout = false` saderīgajiem klientiem izslēdz saucienu sūtīšanu un saņemšanu.
+`MaxRadius` nosaka parastās sarunas maksimālo rādiusu no 3 līdz 240 m. `AllowShout = false` saderīgajiem klientiem izslēdz saucienu sūtīšanu un saņemšanu.
 
 Saderīgi klienti piemēro šos noteikumus, nemainot savus saglabātos iestatījumus. Vecāki vai pārveidoti klienti var tos ignorēt. Servera noteikumi ir pārbaudīti tikai ar simulētiem savienojumiem.
 
@@ -79,7 +95,7 @@ Pirms šī faila rediģēšanas izejiet no spēles. Tālāk norādītās vērtī
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ Operētājsistēmā Linux instalējiet tālāk norādītos rīkus un izmantojiet
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

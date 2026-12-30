@@ -12,7 +12,7 @@ Akwi Valheim · r2modman → BepInExPack Valheim → SaltyProximityVoiceChat —
 
 Azwatôzik · .cfg — When upgrading, remove the old plugin first. Keep your configuration file: `BepInEx/config/salty.proximitychat.cfg`
 
-**Mic · Askami → Pasojiwi ≤ 60 m — The interface follows the game language. The microphone is open by default. All sounds, including background noise, are sent automatically to nearby listeners within 60 metres.**
+**Mic · Askami → Pasojiwi ≤ 120 m — The interface follows the game language. The microphone is open by default. All sounds, including background noise, are sent automatically to nearby listeners within 120 metres.**
 
 ## Patnesal — Default keys
 
@@ -22,7 +22,7 @@ Azwatôzik · .cfg — When upgrading, remove the old plugin first. Keep your co
 - **V** — Klozi — Talk or toggle
 - **B** — Saskwawôgan · Kagalna 10 s — Hold to call for up to 10 seconds
 
-Alimôjahazik → Patnes → Pildowi patnes → Dagwagwto — Press F8 in a world and scroll within a tab to see all its controls. In the key bindings section, click the current binding and press the new key. Save and close with the bottom-right button.
+Alimôjahazik → Patnes → Pildowi patnes → Dagwagwto — Press F8 in a world. In the key bindings section, click the current binding and press the new key. Save and close with the bottom-right button.
 
 ## Mic · Klozimek — Microphone modes
 
@@ -35,9 +35,25 @@ Mic → Kwagwatsido → Klozi · Ôda Steam — Choose your input device with th
 
 Mic ± · Piwôdwa — Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gain if background noise is too loud.
 
+**F8 → Mic → Noise filter** · Reduces steady background noise such as a fan. Default: 60%. Set to 0% to turn it off.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Special** · Voice isolation (experimental). Select Record sample and read aloud for 6 seconds in a quiet room. Test before enabling. **Record sample** → **Kwagwatsido mic** → **Only my voice**. The profile stays on this computer. The filter uses extra CPU, adds delay and may let other voices through. `BepInEx/SaltyVoicePrivate/` · **Delete profile**.
+
+- **Thunderstore** · `speaker-v1.bin` · Record a new sample after switching from 0.9.x. The filter cannot separate voices that overlap.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Only my voice** → **Noise filter** · **Verification strictness**: 60%
+
+**F8 → Text size** · − / + · 90–120%
+
 **Alômsagw · dB** · Alômsagw → Chigabi 2.5 s → dB — For voice activation, start calibration and stay silent for 2.5 seconds. Adjust the threshold and the delay after speech if needed.
 
 ## Alkwazik · Wskitgamigwinnowak — Sound and players
+
+With 0.9.6 or later on both PCs, you can talk to players near your grave until you respawn. An open mic stays active around listeners. Press F9 to mute it.
 
 Wagôlosen · Nebi · Alômigwôma → Alkwazik — The smallest of both players’ ranges and the server limit applies. Voices fade with distance. Turn the camera to change the listening direction. Walls, water and rooms affect the sound.
 
@@ -66,11 +82,11 @@ Môja → Akwi → Azwatôzik → Mina môja — Install the same package with B
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-3–60 m · Ôda saskwawôgan — The server can limit the range to between 3 and 60 metres. `AllowShout = false` disables sending and receiving calls for compatible clients.
+3–240 m · Ôda saskwawôgan — The server can limit the range to between 3 and 240 metres. `AllowShout = false` disables sending and receiving calls for compatible clients.
 
 Adalmôwhlômek · Kwagwatsido — Compatible clients apply these rules without changing their saved settings. Older or modified clients can ignore them. Server rules have only been tested with simulated connections.
 
@@ -81,7 +97,7 @@ Exit the game before editing this file. The following values are the defaults fo
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -131,7 +147,16 @@ Run the commands below from the project directory on Linux. `./build.sh` uses th
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

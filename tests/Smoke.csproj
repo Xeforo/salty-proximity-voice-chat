@@ -2,17 +2,25 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
+    <DefineConstants Condition="'$(Full)' != 'true'">$(DefineConstants);MANAGED</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityVoiceChat/Concentus.dll" />
+    <Reference Include="Concentus" HintPath="../obj/managed/Concentus.dll" Condition="'$(Full)' != 'true'" />
+    <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityVoiceChat/Concentus.dll" Condition="'$(Full)' == 'true'" />
     <Compile Include="../src/Playback.cs" />
     <Compile Include="../src/DiscordInput.cs" />
+    <Compile Include="../src/DiscordCapture.cs" />
     <Compile Include="../src/VoiceLanguage.cs" />
     <EmbeddedResource Include="../locales/*.tsv" LogicalName="voice.%(Filename)" />
     <Compile Include="../src/ServerRules.cs" />
     <Compile Include="../src/Release.cs" />
     <Compile Include="../src/Diagnostics.cs" />
     <Compile Include="../src/Speech.cs" />
+    <Compile Include="../src/NoiseSuppressor.cs" />
+    <Compile Include="../src/native/*.cs" Condition="'$(Full)' == 'true'" />
+    <Compile Include="../src/managed/*.cs" Condition="'$(Full)' != 'true'" />
+    <Compile Include="../src/VoiceFocus.cs" />
+    <Compile Include="../src/VoicePoint.cs" />
     <Compile Include="../src/Shout.cs" />
     <Compile Include="../src/Acoustics.cs" />
   </ItemGroup>

@@ -13,10 +13,12 @@ OpenHint	Todo o áudio é enviado enquanto os ouvintes estão por perto.
 On	Habilitado
 Off	Desativado
 Title	Conversa por voz
+TextSize	Tamanho do texto
 Done	Guardar e fechar
 Source	Dispositivo de entrada
 Default	Microfone predefinido
 Gain	Ganho do microfone
+Noise	Redução de ruído
 Level	Nível automático do microfone
 Threshold	Limiar de ativação
 Tail	Transmissão após a fala
@@ -90,3 +92,17 @@ Acoustics	Acústica
 Advanced	Avançado
 Bindings	Atalhos
 Display	Apresentação
+Special	Especial
+Isolation	Isolamento de voz (experimental)
+OnlyMe	Só a minha voz
+Strictness	Rigor da verificação
+RecordVoice	Gravar amostra
+CancelVoice	Cancelar
+DeleteVoice	Eliminar perfil
+NoVoice	Sem perfil de voz
+VoiceReady	Perfil de voz pronto
+FocusError	Falha no isolamento. Verifica o perfil em F8.
+RetryVoice	Tenta novamente em silêncio sem saturar o microfone.
+FocusHint	Inicia a gravação e lê em voz alta durante 6 segundos em silêncio. Testa antes de ativar.
+ReadAloud	O sol nasce sobre o mar do norte. Hoje vamos partir à descoberta de novas terras e construir uma fortaleza.
+FocusPrivacy	O perfil fica neste computador. O filtro exige mais do processador, aumenta a latência e pode deixar passar outras vozes.

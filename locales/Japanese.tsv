@@ -13,10 +13,12 @@ OpenHint	範囲内に聞き手がいる間、周囲の音も含めてマイク�
 On	有効
 Off	無効
 Title	ボイスチャット
+TextSize	文字サイズ
 Done	保存して閉じる
 Source	入力デバイス
 Default	デフォルトのマイク
 Gain	マイクゲイン
+Noise	ノイズ抑制
 Level	マイク音量の自動調整
 Threshold	音声閾値
 Tail	発話後の送信保持時間
@@ -90,3 +92,17 @@ Acoustics	音響効果
 Advanced	詳細設定
 Bindings	キー割り当て
 Display	表示
+Special	特殊
+Isolation	音声分離（試験機能）
+OnlyMe	自分の声のみ
+Strictness	判定の厳しさ
+RecordVoice	サンプルを録音
+CancelVoice	キャンセル
+DeleteVoice	プロファイルを削除
+NoVoice	音声プロファイルなし
+VoiceReady	音声プロファイル作成済み
+FocusError	分離に失敗しました。F8 で設定を確認してください。
+RetryVoice	静かな場所で音割れしないように録音し直してください。
+FocusHint	静かな場所で録音を開始し、6 秒間声に出して読んでください。有効にする前にテストしてください。
+ReadAloud	北の海に朝日が昇る。今日は船で旅に出て、新しい大地を探索し、頑丈な砦を築こう。
+FocusPrivacy	プロファイルはこの端末にのみ保存されます。CPU 負荷と遅延が増え、他の人の声が混ざる場合があります。

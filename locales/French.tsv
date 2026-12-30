@@ -13,10 +13,12 @@ OpenHint	Tout l'audio est envoyé lorsque les auditeurs sont à proximité.
 On	Activé
 Off	Désactivé
 Title	Chat vocal
+TextSize	Taille du texte
 Done	Enregistrer et fermer
 Source	Périphérique d'entrée
 Default	Microphone par défaut
 Gain	Gain du microphone
+Noise	Réduction du bruit
 Level	Niveau micro automatique
 Threshold	Seuil vocal
 Tail	Maintien après la parole
@@ -90,3 +92,17 @@ Acoustics	Acoustique
 Advanced	Avancé
 Bindings	Raccourcis
 Display	Affichage
+Special	Spécial
+Isolation	Isolation de la voix (expérimental)
+OnlyMe	Ma voix uniquement
+Strictness	Rigueur du contrôle
+RecordVoice	Enregistrer ma voix
+CancelVoice	Annuler
+DeleteVoice	Supprimer le profil
+NoVoice	Aucun profil vocal
+VoiceReady	Profil vocal prêt
+FocusError	Échec de l’isolation. Vérifiez le profil dans F8.
+RetryVoice	Réessayez au calme sans saturer le micro.
+FocusHint	Lancez l’enregistrement et lisez à voix haute pendant 6 secondes au calme. Testez avant d’activer.
+ReadAloud	Le soleil se lève sur la mer du Nord. Aujourd’hui, nous partons explorer de nouvelles terres et bâtir une forteresse.
+FocusPrivacy	Le profil reste sur cet ordinateur. Le filtre sollicite le processeur, ajoute de la latence et peut laisser passer d’autres voix.

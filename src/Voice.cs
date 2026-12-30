@@ -1,96 +1,9 @@
 using System;
-using Concentus.Enums;
 using Concentus.Structs;
 using UnityEngine;
 
 namespace SaltyProximityVoiceChat
 {
-    internal sealed class MicrophoneInput
-    {
-        readonly OpusEncoder encoder = OpusEncoder.Create(24000, 1, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);
-        readonly short[] pcm = new short[240];
-        DiscordInput discord;
-        readonly float[] input = new float[240];
-        float nextLevelLog;
-        internal readonly Speech Speech = new Speech();
-        readonly MicLeveler leveler = new MicLeveler();
-        internal bool AutoLevel;
-        internal float Gain = 1, Threshold = -42;
-        internal int Tail = 250;
-        internal bool Gated;
-        readonly Diagnostics log;
-        long requested;
-        bool first;
-        internal bool Active => discord != null;
-        internal bool Offline => !discord.Connected && Diagnostics.Since(requested) > 500000;
-
-        internal MicrophoneInput(Diagnostics diagnostics)
-        {
-            log = diagnostics;
-            encoder.Bitrate = 40000;
-            encoder.Complexity = 5;
-        }
-
-        internal void Start()
-        {
-            requested = Diagnostics.Tick;
-            first = true;
-            encoder.ResetState();
-            var path = System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "bot", "bridge.key");
-            discord = new DiscordInput(System.IO.File.ReadAllBytes(path));
-            leveler.Reset();
-            Speech.Reset();
-            log?.Log("mic_start", 0, Diagnostics.Since(requested), 24000, 1, 240);
-        }
-
-        internal void Stop()
-        {
-            if (!Active) return;
-            log?.Log("mic_stop", 0, Diagnostics.Since(requested), first ? 1 : 0);
-            Speech.Reset();
-            discord.Dispose();
-            discord = null;
-        }
-
-        internal void ChangeRoute()
-        {
-            // Never send queued local speech or codec history to the whole world.
-            discord.Reset();
-            encoder.ResetState();
-            leveler.Reset();
-            Speech.Reset();
-        }
-
-        internal void Pump(byte[] packet, int offset, Action<int> send, bool preview)
-        {
-            int budget = 32;
-            if (discord.Silent) Speech.Reset();
-            for (int i = 0; i < 12 && discord.Read(input, ref budget, preview); i++)
-            {
-                long read = Diagnostics.Tick;
-                if (first) { log?.Log("mic_first", a: Diagnostics.Since(requested)); first = false; }
-                leveler.Process(input, pcm, Gain, AutoLevel);
-                float gateRms = Math.Min(1, leveler.InputRms * Gain);
-                if (!Speech.Evaluate(gateRms, Gated, Threshold, Tail))
-                {
-                    log?.Log("gate_closed", a: (int)(gateRms * 32767));
-                    continue;
-                }
-                long encode = Diagnostics.Tick;
-                int size = encoder.Encode(pcm, 0, pcm.Length, packet, offset, packet.Length - offset) + offset;
-                log?.Log("capture", 0, Diagnostics.Us(encode - read), Diagnostics.Since(encode), 0,
-                    (int)leveler.OutputRms, leveler.Peak, leveler.Over);
-                if (log != null && Time.realtimeSinceStartup >= nextLevelLog)
-                {
-                    nextLevelLog = Time.realtimeSinceStartup + .1f;
-                    log.Log("mic_level", 0, (int)(leveler.InputRms * 32767), (int)leveler.OutputRms,
-                        (int)(Gain * 100), (int)(leveler.Multiplier * 100), AutoLevel ? 1 : 0);
-                }
-                send(size);
-            }
-        }
-    }
-
     internal sealed class Speaker
     {
         readonly OpusDecoder decoder = OpusDecoder.Create(24000, 1);
@@ -131,8 +44,8 @@ namespace SaltyProximityVoiceChat
         {
             // Camera yaw gives screen left/right even with a steep downward pitch.
             // Use the player's head as the origin so zoom cannot reverse front/back.
-            var view = GameCamera.instance ? GameCamera.instance.transform : Player.m_localPlayer.transform;
-            Vector3 right = view.right;
+            Vector3 right = GameCamera.instance ? GameCamera.instance.transform.right :
+                Player.m_localPlayer ? Player.m_localPlayer.transform.right : Vector3.right;
             right.y = 0;
             right.Normalize();
             Vector3 forward = Vector3.Cross(right, Vector3.up);
@@ -142,18 +55,17 @@ namespace SaltyProximityVoiceChat
 
         internal void Preview(float pan, float rear, float room) => playback.Environment(20000, room, pan, rear);
 
-        internal void Move(Player player, float gain, bool walls, bool reverb, float weight, float roomMix)
+        internal void Move(VoicePoint listener, VoicePoint player, float range, float gain, bool walls, bool reverb, float weight, float roomMix)
         {
-            environment.Update(player, walls, reverb, weight, roomMix, log, peer);
+            environment.Update(listener, player, range, walls, reverb, weight, roomMix, log, peer);
             Orient(environment.Direction, environment.Cutoff, environment.Room);
             playback.Gain = gain * environment.Gain;
         }
 
         internal void FadeOut() => playback.Gain = 0;
 
-        internal void MoveShout(Vector3 mouth, float gain)
+        internal void MoveShout(Vector3 ear, Vector3 mouth, float gain)
         {
-            Vector3 ear = Player.m_localPlayer.GetHeadPoint();
             Vector3 delta = mouth - ear;
             float far = Acoustics.ShoutDistance(delta.magnitude);
             Orient(delta, 4900 - 2100 * far, .55f + .2f * far);

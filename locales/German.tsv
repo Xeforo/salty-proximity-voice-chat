@@ -13,10 +13,12 @@ OpenHint	Alle Audiodaten werden gesendet, während Zuhörer in der Nähe sind.
 On	Aktiviert
 Off	Deaktiviert
 Title	Sprachchat
+TextSize	Textgröße
 Done	Speichern und schließen
 Source	Eingabegerät
 Default	Standardmikrofon
 Gain	Mikrofonverstärkung
+Noise	Rauschunterdrückung
 Level	Automatischer Mikrofonpegel
 Threshold	Sprachschwelle
 Tail	Nachlauf nach dem Sprechen
@@ -90,3 +92,17 @@ Acoustics	Akustik
 Advanced	Erweitert
 Bindings	Tastenbelegung
 Display	Anzeige
+Special	Spezial
+Isolation	Stimmisolation (experimentell)
+OnlyMe	Nur meine Stimme
+Strictness	Erkennungsstrenge
+RecordVoice	Stimmprobe aufnehmen
+CancelVoice	Abbrechen
+DeleteVoice	Profil löschen
+NoVoice	Kein Stimmprofil
+VoiceReady	Stimmprofil bereit
+FocusError	Fehler bei der Isolation. Profil unter F8 prüfen.
+RetryVoice	In ruhiger Umgebung ohne Übersteuerung wiederholen.
+FocusHint	Starte die Aufnahme und lies in Ruhe 6 Sekunden laut vor. Teste das Ergebnis vor dem Einschalten.
+ReadAloud	Die Sonne geht über dem Nordmeer auf. Heute brechen wir auf, erkunden neue Länder und bauen eine Festung.
+FocusPrivacy	Das Profil bleibt auf diesem Computer. Der Filter erhöht CPU-Last und Verzögerung und kann fremde Stimmen durchlassen.

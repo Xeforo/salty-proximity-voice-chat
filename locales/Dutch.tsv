@@ -13,10 +13,12 @@ OpenHint	Alle audio wordt verzonden terwijl luisteraars in de buurt zijn.
 On	Ingeschakeld
 Off	Uitgeschakeld
 Title	Voicechat
+TextSize	Tekstgrootte
 Done	Opslaan en sluiten
 Source	Invoerapparaat
 Default	Standaardmicrofoon
 Gain	Microfoonversterking
+Noise	Ruisonderdrukking
 Level	Automatisch microfoonniveau
 Threshold	Stemdrempel
 Tail	Uitlooptijd na spreken
@@ -90,3 +92,17 @@ Acoustics	Akoestiek
 Advanced	Geavanceerd
 Bindings	Toetstoewijzing
 Display	Weergave
+Special	Speciaal
+Isolation	Stemisolatie (experimenteel)
+OnlyMe	Alleen mijn stem
+Strictness	Strengheid van controle
+RecordVoice	Stem opnemen
+CancelVoice	Annuleren
+DeleteVoice	Profiel verwijderen
+NoVoice	Geen stemprofiel
+VoiceReady	Stemprofiel gereed
+FocusError	Isolatie mislukt. Controleer het profiel via F8.
+RetryVoice	Probeer het opnieuw in stilte zonder oversturing.
+FocusHint	Start de opname en lees 6 seconden hardop in een stille ruimte. Test voor gebruik.
+ReadAloud	De zon komt op boven de noordelijke zee. Vandaag gaan we op reis om nieuwe landen te ontdekken en een fort te bouwen.
+FocusPrivacy	Het profiel blijft op deze computer. Het filter belast de processor, geeft vertraging en kan andere stemmen doorlaten.

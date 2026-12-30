@@ -13,10 +13,12 @@ OpenHint	Sav zvuk se šalje dok su slušatelji u blizini.
 On	Uključeno
 Off	Isključeno
 Title	Glasovni chat
+TextSize	Veličina teksta
 Done	Spremi i zatvori
 Source	Ulazni uređaj
 Default	Zadani mikrofon
 Gain	Pojačanje mikrofona
+Noise	Smanjenje šuma
 Level	Automatsko ujednačavanje
 Threshold	Glasovni prag
 Tail	Zadržavanje nakon govora
@@ -90,3 +92,17 @@ Acoustics	Akustika
 Advanced	Napredno
 Bindings	Tipke
 Display	Prikaz
+Special	Posebno
+Isolation	Izolacija glasa (probno)
+OnlyMe	Samo moj glas
+Strictness	Strogost provjere
+RecordVoice	Snimi uzorak
+CancelVoice	Odustani
+DeleteVoice	Izbriši profil
+NoVoice	Nema glasovnog profila
+VoiceReady	Glasovni profil je spreman
+FocusError	Pogreška izolacije. Provjeri profil u F8.
+RetryVoice	Pokušaj ponovno u tišini bez preopterećenja mikrofona.
+FocusHint	Pokreni snimanje i čitaj naglas 6 sekundi u tišini. Isprobaj prije uključivanja.
+ReadAloud	Sunce izlazi nad sjevernim morem. Danas krećemo na put da istražimo nove zemlje i izgradimo tvrđavu.
+FocusPrivacy	Profil ostaje na ovom računalu. Filtar opterećuje procesor, dodaje kašnjenje i može propustiti tuđe glasove.

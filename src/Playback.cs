@@ -6,9 +6,11 @@ namespace SaltyProximityVoiceChat
     // One producer on the game thread, one consumer on Unity's mixer thread.
     public sealed class Playback : MonoBehaviour
     {
-        const int Capacity = 4096;
+        // 80 ms maximum prebuffer, 20 ms adaptive headroom and up to
+        // four 40 ms isolation blocks delivered by one game update.
+        const int Burst = 160 * 24, Capacity = 100 * 24 + Burst;
         readonly short[] samples = new short[Capacity];
-        int head, count, startup;
+        int head, count, startup, waited;
         int target, fade, fadeLength;
         RoomSound sound;
         StereoVoice stereo;
@@ -51,9 +53,14 @@ namespace SaltyProximityVoiceChat
             lock (samples)
             {
                 if (reset) { playing = false; count = 0; phase = 0; drainedAt = 0; target = startup; }
-                if (measure && count == 0) firstPush = Diagnostics.Tick;
-                // Discard stale audio after a game or network stall.
-                if (count + frame.Length > target + 1440)
+                if (count == 0)
+                {
+                    waited = 0;
+                    if (measure) firstPush = Diagnostics.Tick;
+                }
+                // Allow a capture batch without raising the startup delay.
+                // Trim stale audio after a longer game or network stall.
+                if (count + frame.Length > Math.Min(Capacity, target + Burst))
                 {
                     // Dropping straight to the startup threshold used to trigger repeated
                     // starvation when microphone frames arrived in 40–60 ms bursts.
@@ -110,7 +117,9 @@ namespace SaltyProximityVoiceChat
                     if (lastMix != 0) maxInterval = Math.Max(maxInterval, Diagnostics.Us(begin - lastMix));
                     lastMix = begin;
                 }
-                if (!playing && count >= target && count > 0)
+                // A short final burst can be smaller than the prebuffer. Play
+                // it once the normal wait has elapsed even if no more arrives.
+                if (!playing && count > 0 && (count >= target || waited * step >= target))
                 {
                     playing = true;
                     primed = true;
@@ -122,6 +131,7 @@ namespace SaltyProximityVoiceChat
                         maxStart = Math.Max(maxStart, Diagnostics.Since(firstPush));
                     }
                 }
+                if (!playing && count > 0) waited += data.Length / channels;
                 while (playing && i < data.Length)
                 {
                     int a = samples[head], b = count > 1 ? samples[(head + 1) % Capacity] : a;

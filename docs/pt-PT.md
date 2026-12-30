@@ -10,7 +10,7 @@ Feche o jogo. No r2modman, instale o BepInExPack Valheim e o mod. Importe o fich
 
 Ao atualizar, remova primeiro o plugin antigo. Mantenha o seu ficheiro de configuração: `BepInEx/config/salty.proximitychat.cfg`
 
-**A interface segue a linguagem do jogo. O microfone está aberto por defeito. Todos os sons, incluindo o ruído de fundo, são enviados automaticamente para os ouvintes próximos num raio de 60 metros.**
+**A interface segue a linguagem do jogo. O microfone está aberto por defeito. Todos os sons, incluindo o ruído de fundo, são enviados automaticamente para os ouvintes próximos num raio de 120 metros.**
 
 ## Teclas predefinidas
 
@@ -20,7 +20,7 @@ Ao atualizar, remova primeiro o plugin antigo. Mantenha o seu ficheiro de config
 - **V** — Conversar
 - **B** — Chamamento mundial · Mantenha a tecla premida até 10 segundos.
 
-Prima F8 no mundo. Desloque o conteúdo do separador para ver todas as definições. Em «Controlos → Atalhos», clique na tecla atual e prima a nova tecla. Selecione «Guardar e fechar».
+Prima F8 no mundo. Em «Controlos → Atalhos», clique na tecla atual e prima a nova tecla. Selecione «Guardar e fechar».
 
 ## Modos de microfone
 
@@ -33,9 +33,25 @@ Prima F8 no mundo. Desloque o conteúdo do separador para ver todas as definiç�
 
 O ajuste automático do volume aumenta a fala silenciosa e limita os picos. Reduza o ganho se o ruído de fundo for demasiado elevado.
 
+**F8 → Microfone → Redução de ruído** · Atenua ruídos constantes, como o de uma ventoinha. Valor predefinido: 60%. Selecione 0% para desativar.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Especial** · Isolamento de voz (experimental). Inicia a gravação e lê em voz alta durante 6 segundos em silêncio. Testa antes de ativar. **Gravar amostra** → **Testar microfone** → **Só a minha voz**. O perfil fica neste computador. O filtro exige mais do processador, aumenta a latência e pode deixar passar outras vozes. `BepInEx/SaltyVoicePrivate/` · **Eliminar perfil**.
+
+- **Thunderstore** · `speaker-v1.bin` · Ao mudares da versão 0.9.x, grava uma nova amostra. O filtro não separa as vozes de pessoas que falam ao mesmo tempo.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Só a minha voz** → **Redução de ruído** · **Rigor da verificação**: 60%
+
+**F8 → Tamanho do texto** · − / + · 90–120%
+
 **Calibrar limiar** · Para ativação por voz, inicie a calibração e mantenha-se em silêncio durante 2,5 segundos. Ajuste o limite e o atraso após a fala, se necessário.
 
 ## Áudio e jogadores
+
+Se ambos usarem a versão 0.9.6 ou posterior, podes falar com os jogadores perto da tua sepultura até renasceres. O microfone aberto continua ativo. Prime F9 para o silenciar.
 
 Aplica-se o menor dos dois alcances de voz. As vozes desvanecem com a distância. Rode a câmara para mudar a direção de audição. Paredes, água e salas afetam o som.
 
@@ -64,11 +80,11 @@ Instale o mesmo pacote com o BepInEx no servidor para definir regras comuns. Ini
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` define um limite de 3 a 60 m para a voz de proximidade. `AllowShout = false` desativa o envio e a receção de chamamentos mundiais nos clientes compatíveis.
+`MaxRadius` define um limite de 3 a 240 m para a voz de proximidade. `AllowShout = false` desativa o envio e a receção de chamamentos mundiais nos clientes compatíveis.
 
 Os clientes compatíveis aplicam estas regras sem alterar as definições guardadas. Os clientes mais antigos ou modificados podem ignorá-los. As regras do servidor foram testadas apenas com ligações simuladas.
 
@@ -79,7 +95,7 @@ Saia do jogo antes de editar este ficheiro. Os valores seguintes são os predefi
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ No Linux, instale as seguintes ferramentas e utilize os comandos abaixo. Defina 
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

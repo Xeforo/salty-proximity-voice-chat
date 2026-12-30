@@ -10,7 +10,7 @@ Oyunu kapatın. r2modman’da BepInExPack Valheim’i ve modu kurun. Yerel `*-Th
 
 Yükseltme yaparken öncelikle eski eklentiyi kaldırın. Yapılandırma dosyanızı saklayın: `BepInEx/config/salty.proximitychat.cfg`
 
-**Arayüz oyun dilini takip eder. Mikrofon varsayılan olarak açıktır. Arka plan gürültüsü de dahil olmak üzere tüm sesler, 60 metre mesafedeki yakındaki dinleyicilere otomatik olarak gönderilir.**
+**Arayüz oyun dilini takip eder. Mikrofon varsayılan olarak açıktır. Arka plan gürültüsü de dahil olmak üzere tüm sesler, 120 metre mesafedeki yakındaki dinleyicilere otomatik olarak gönderilir.**
 
 ## Varsayılan tuşlar
 
@@ -20,7 +20,7 @@ Yükseltme yaparken öncelikle eski eklentiyi kaldırın. Yapılandırma dosyan�
 - **V** — Konuşma
 - **B** — Dünya çağrısı · Çağrı için tuşu en fazla 10 saniye basılı tutun.
 
-Oyun dünyasında F8’e basın. Tüm ayarları görmek için sekmeyi kaydırın. “Kontroller → Tuş atamaları” bölümünde mevcut tuşa tıklayın ve yeni tuşa basın. “Kaydet ve kapat” seçeneğini seçin.
+Oyun dünyasında F8’e basın. “Kontroller → Tuş atamaları” bölümünde mevcut tuşa tıklayın ve yeni tuşa basın. “Kaydet ve kapat” seçeneğini seçin.
 
 ## Mikrofon modları
 
@@ -33,9 +33,25 @@ Oyun dünyasında F8’e basın. Tüm ayarları görmek için sekmeyi kaydırın
 
 Otomatik seviye ayarı, alçak sesle konuşmayı güçlendirir ve ani ses yükselmelerini sınırlar. Arka plan gürültüsü çok yüksekse kazancı azaltın.
 
+**F8 → Mikrofon → Gürültü bastırma** · Fan sesi gibi sürekli arka plan gürültülerini azaltır. Varsayılan: %60. Kapatmak için %0 seçin.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Özel** · Ses yalıtımı (deneysel). Kaydı başlat ve sessiz bir yerde 6 saniye sesli oku. Etkinleştirmeden önce dene. **Ses örneği kaydet** → **Mikrofonu test et** → **Yalnızca benim sesim**. Profil bu bilgisayarda kalır. Filtre işlemci yükünü ve gecikmeyi artırır, başka sesleri de geçirebilir. `BepInEx/SaltyVoicePrivate/` · **Profili sil**.
+
+- **Thunderstore** · `speaker-v1.bin` · 0.9.x sürümünden geçiş yaptıktan sonra yeni bir ses örneği kaydet. Filtre aynı anda konuşan kişilerin seslerini ayıramaz.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Yalnızca benim sesim** → **Gürültü bastırma** · **Doğrulama hassasiyeti**: 60%
+
+**F8 → Metin boyutu** · − / + · %90–120
+
 **Eşiği kalibre et** · Sesli aktivasyon için kalibrasyonu başlatın ve 2,5 saniye sessiz kalın. Gerekirse eşiği ve konuşma sonrası gecikmeyi ayarlayın.
 
 ## Ses ve oyuncular
+
+İkiniz de 0.9.6 veya daha yeni bir sürüm kullanıyorsanız yeniden doğana kadar mezarınızın yakınındaki oyuncularla konuşabilirsiniz. Açık mikrofon etkin kalır. Susturmak için F9'a basın.
 
 İki ses aralığından kısa olanı geçerlidir. Uzaklaştıkça sesler kaybolur. Dinleme yönünü değiştirmek için kamerayı çevirin. Duvarlar, su ve odalar sesi etkiler.
 
@@ -64,11 +80,11 @@ Ortak kuralları belirlemek için BepInEx ile aynı paketi sunucuya yükleyin. S
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` normal konuşma menziline 3–60 m arasında üst sınır koyar. `AllowShout = false`, uyumlu istemcilerde dünya çağrılarının gönderilmesini ve alınmasını kapatır.
+`MaxRadius` normal konuşma menziline 3–240 m arasında üst sınır koyar. `AllowShout = false`, uyumlu istemcilerde dünya çağrılarının gönderilmesini ve alınmasını kapatır.
 
 Uyumlu istemciler, kayıtlı ayarlarını değiştirmeden bu kuralları uygular. Daha eski veya değiştirilmiş istemciler bunları göz ardı edebilir. Sunucu kuralları yalnızca simüle edilmiş bağlantılarla test edilmiştir.
 
@@ -79,7 +95,7 @@ Bu dosyayı düzenlemeden önce oyundan çıkın. Aşağıdaki değerler yeni pr
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ Linux üzerinde aşağıdaki araçları kurun ve aşağıdaki komutları kullan�
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

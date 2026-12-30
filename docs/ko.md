@@ -10,7 +10,7 @@
 
 업그레이드할 때 먼저 이전 플러그인을 제거하세요. 구성 파일을 유지하십시오. `BepInEx/config/salty.proximitychat.cfg`
 
-**인터페이스는 게임 언어를 따릅니다. 마이크는 기본적으로 열려 있습니다. 배경 소음을 포함한 모든 소리는 60m 이내에 있는 근처 청취자에게 자동으로 전송됩니다.**
+**인터페이스는 게임 언어를 따릅니다. 마이크는 기본적으로 열려 있습니다. 배경 소음을 포함한 모든 소리는 120m 이내에 있는 근처 청취자에게 자동으로 전송됩니다.**
 
 ## 기본 키
 
@@ -20,7 +20,7 @@
 - **V** — 말하기 / 전환
 - **B** — 월드 외침 · 키를 누르고 있으면 최대 10초 동안 외칠 수 있습니다.
 
-월드에 들어가 F8을 누르세요. 탭 안에서 스크롤하면 나머지 설정을 볼 수 있습니다. ‘컨트롤 → 키 지정’에서 현재 키를 클릭한 뒤 새 키를 누르세요. ‘저장하고 닫기’를 선택하세요.
+월드에 들어가 F8을 누르세요. ‘컨트롤 → 키 지정’에서 현재 키를 클릭한 뒤 새 키를 누르세요. ‘저장하고 닫기’를 선택하세요.
 
 ## 마이크 모드
 
@@ -33,9 +33,25 @@
 
 자동 볼륨 조정은 조용한 음성을 강화하고 최대치를 제한합니다. 배경 소음이 너무 크면 게인을 줄이십시오.
 
+**F8 → 마이크 → 소음 억제** · 팬 소리처럼 일정하게 들리는 배경 소음을 줄입니다. 기본값은 60%이며 0%로 설정하면 꺼집니다.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → 특수** · 목소리 분리 (실험 기능). 조용한 곳에서 녹음을 시작하고 6초 동안 소리 내어 읽으세요. 켜기 전에 테스트하세요. **음성 샘플 녹음** → **마이크 테스트** → **내 목소리만**. 프로필은 이 컴퓨터에만 저장됩니다. CPU 부하와 지연이 늘어나며 다른 사람의 목소리가 들릴 수 있습니다. `BepInEx/SaltyVoicePrivate/` · **프로필 삭제**.
+
+- **Thunderstore** · `speaker-v1.bin` · 0.9.x에서 업그레이드한 후 샘플을 다시 녹음하세요. 여러 사람이 동시에 말하면 목소리를 분리할 수 없습니다.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**내 목소리만** → **소음 억제** · **검증 엄격도**: 60%
+
+**F8 → 글자 크기** · − / + · 90–120%
+
 **임계값 보정** · 음성 활성화를 위해 보정을 시작하고 2.5초 동안 침묵을 유지하세요. 필요한 경우 임계값과 음성 후 지연을 조정합니다.
 
 ## 오디오와 플레이어
+
+두 플레이어 모두 0.9.6 이상을 사용하면 사망 후 부활할 때까지 자신의 무덤 근처에 있는 플레이어와 대화할 수 있습니다. 열린 마이크는 계속 켜져 있습니다. 음소거하려면 F9를 누르세요.
 
 두 음성 범위 중 더 짧은 범위가 적용됩니다. 거리가 멀어지면 목소리가 희미해집니다. 카메라를 돌려 청취 방향을 바꾸세요. 벽, 물, 방이 소리에 영향을 미칩니다.
 
@@ -64,11 +80,11 @@ Enabled = false
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius`는 일반 음성 대화의 최대 범위를 3~60 m 사이로 제한합니다. `AllowShout = false`는 호환 클라이언트에서 월드 외침 송신과 수신을 끕니다.
+`MaxRadius`는 일반 음성 대화의 최대 범위를 3~240 m 사이로 제한합니다. `AllowShout = false`는 호환 클라이언트에서 월드 외침 송신과 수신을 끕니다.
 
 호환되는 클라이언트는 저장된 설정을 변경하지 않고 이러한 규칙을 적용합니다. 이전 또는 수정된 클라이언트는 이를 무시할 수 있습니다. 서버 규칙은 시뮬레이션된 연결로만 테스트되었습니다.
 
@@ -79,7 +95,7 @@ AllowShout = true
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ Linux에서는 다음 도구를 설치하고 아래 명령을 사용합니다. �
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

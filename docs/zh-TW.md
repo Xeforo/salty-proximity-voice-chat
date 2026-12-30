@@ -10,7 +10,7 @@
 
 升級時，先刪除舊插件。保留您的設定檔： `BepInEx/config/salty.proximitychat.cfg`
 
-**介面遵循遊戲語言。麥克風預設開啟。所有聲音（包括背景噪音）都會自動發送至 60 公尺範圍內的附近聽眾。**
+**介面遵循遊戲語言。麥克風預設開啟。所有聲音（包括背景噪音）都會自動發送至 120 公尺範圍內的附近聽眾。**
 
 ## 預設按鍵
 
@@ -20,7 +20,7 @@
 - **V** — 說話／切換
 - **B** — 全世界喊話 · 按住喊話鍵，最多 10 秒。
 
-進入世界後按 F8。捲動分頁內容即可查看所有設定。在「控制 → 按鍵設定」中點擊目前按鍵，再按下新鍵。選擇「儲存並關閉」。
+進入世界後按 F8。在「控制 → 按鍵設定」中點擊目前按鍵，再按下新鍵。選擇「儲存並關閉」。
 
 ## 麥克風模式
 
@@ -33,9 +33,25 @@
 
 自動音量調整可增強安靜的語音並限制尖峰。如果背景噪音太大，請降低增益。
 
+**F8 → 麥克風 → 麥克風降噪** · 減弱風扇聲等持續的背景噪音。預設為 60%，設為 0% 即可關閉降噪。
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → 特殊** · 人聲分離（實驗性）. 開始錄音後，在安靜的環境中朗讀 6 秒。啟用前請先測試。 **錄製樣本** → **測試麥克風** → **只保留我的聲音**. 聲紋只儲存在本機。此功能會增加處理器負載和延遲，其他人的聲音仍有可能傳出。 `BepInEx/SaltyVoicePrivate/` · **刪除聲紋**.
+
+- **Thunderstore** · `speaker-v1.bin` · 從 0.9.x 升級後，請重新錄製樣本。多人同時說話時，濾波器無法分離各自的聲音。
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**只保留我的聲音** → **麥克風降噪** · **驗證嚴格度**: 60%
+
+**F8 → 文字大小** · − / + · 90–120%
+
 **校準閾值** · 對於語音激活，開始校準並保持安靜 2.5 秒。如果需要，調整閾值和語音後的延遲。
 
 ## 語音與玩家
+
+雙方都使用 0.9.6 或更新版本時，死亡後直到重生前，你都可以與自己墓碑附近的玩家交談。開放式麥克風會保持開啟。按 F9 可將麥克風靜音。
 
 雙方設定與伺服器限制中，以最短的語音範圍為準。聲音隨著距離而減弱。轉動攝影機改變聆聽方向。牆壁、水和房間都會影響聲音。
 
@@ -64,11 +80,11 @@ Enabled = false
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` 為一般語音設定 3–60 公尺的範圍上限。`AllowShout = false` 會在相容的用戶端停用全世界喊話的傳送和接收。
+`MaxRadius` 為一般語音設定 3–240 公尺的範圍上限。`AllowShout = false` 會在相容的用戶端停用全世界喊話的傳送和接收。
 
 相容的用戶端會套用規則，保留原本儲存的設定。舊版或修改過的用戶端可能不遵守。伺服器規則目前只用模擬連線測試過。
 
@@ -79,7 +95,7 @@ AllowShout = true
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ python3 analyze.py SESSION_A SESSION_B
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

@@ -10,7 +10,7 @@ Zatvorte hru. V r2modmane nainštalujte BepInExPack Valheim a mod. Miestny balí
 
 Pri inovácii najskôr odstráňte starý doplnok. Ponechajte si konfiguračný súbor: `BepInEx/config/salty.proximitychat.cfg`
 
-**Rozhranie sa riadi jazykom hry. Mikrofón je štandardne otvorený. Všetky zvuky, vrátane hluku na pozadí, sa automaticky odosielajú poslucháčom v okolí do 60 metrov.**
+**Rozhranie sa riadi jazykom hry. Mikrofón je štandardne otvorený. Všetky zvuky, vrátane hluku na pozadí, sa automaticky odosielajú poslucháčom v okolí do 120 metrov.**
 
 ## Predvolené klávesy
 
@@ -20,7 +20,7 @@ Pri inovácii najskôr odstráňte starý doplnok. Ponechajte si konfiguračný 
 - **V** — Hovorte
 - **B** — Volanie do celého sveta · Pri volaní držte kláves až 10 sekúnd.
 
-Vo svete hry stlačte F8. Posúvaním obsahu karty zobrazíte všetky nastavenia. V časti „Ovládanie → Klávesy“ kliknite na aktuálnu klávesu a stlačte novú. Vyberte „Uložiť a zavrieť“.
+Vo svete hry stlačte F8. V časti „Ovládanie → Klávesy“ kliknite na aktuálnu klávesu a stlačte novú. Vyberte „Uložiť a zavrieť“.
 
 ## Režimy mikrofónu
 
@@ -33,9 +33,25 @@ Vo svete hry stlačte F8. Posúvaním obsahu karty zobrazíte všetky nastavenia
 
 Automatické nastavenie hlasitosti zosilňuje tichú reč a obmedzuje špičky. Znížte zisk, ak je šum pozadia príliš hlasný.
 
+**F8 → Mikrofón → Potlačenie šumu** · Tlmí stály hluk v pozadí, napríklad hučanie ventilátora. Predvolená hodnota: 60 %. Nastavením na 0 % filter vypnete.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Špeciálne** · Izolácia hlasu (experimentálna). Spustite záznam a čítajte nahlas 6 sekúnd v tichej miestnosti. Pred zapnutím vyskúšajte. **Nahrať vzorku** → **Vyskúšať mikrofón** → **Iba môj hlas**. Profil zostáva v tomto počítači. Filter zaťažuje procesor, zvyšuje oneskorenie a môže prepustiť cudzie hlasy. `BepInEx/SaltyVoicePrivate/` · **Odstrániť profil**.
+
+- **Thunderstore** · `speaker-v1.bin` · Po prechode z verzie 0.9.x nahrajte novú vzorku. Filter nedokáže oddeliť hlasy ľudí, ktorí hovoria súčasne.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Iba môj hlas** → **Potlačenie šumu** · **Prísnosť overenia**: 60%
+
+**F8 → Veľkosť textu** · − / + · 90–120%
+
 **Kalibrovať prah** · Ak chcete aktivovať hlas, spustite kalibráciu a zostaňte ticho na 2,5 sekundy. V prípade potreby upravte prah a dobeh po dohovorení.
 
 ## Zvuk a hráči
+
+Ak máte obaja verziu 0.9.6 alebo novšiu, až do oživenia sa môžete rozprávať s hráčmi pri svojom hrobe. Otvorený mikrofón zostáva aktívny. Stlmíte ho klávesom F9.
 
 Platí kratší z dvoch hlasových rozsahov. Hlasy slabnú s diaľkou. Otočením kamery zmeníte smer počúvania. Steny, voda a miestnosti ovplyvňujú zvuk.
 
@@ -64,11 +80,11 @@ Nainštalujte rovnaký balík s BepInEx na server a nastavte spoločné pravidl�
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` nastavuje horný limit 3 až 60 m pre bežný hovor. `AllowShout = false` vypína vysielanie aj príjem volaní do celého sveta na kompatibilných klientoch.
+`MaxRadius` nastavuje horný limit 3 až 240 m pre bežný hovor. `AllowShout = false` vypína vysielanie aj príjem volaní do celého sveta na kompatibilných klientoch.
 
 Kompatibilní klienti uplatňujú tieto pravidlá bez zmeny svojich uložených nastavení. Starší alebo upravení klienti ich môžu ignorovať. Pravidlá servera boli testované iba so simulovanými pripojeniami.
 
@@ -79,7 +95,7 @@ Pred úpravou tohto súboru ukončite hru. Nasledujúce hodnoty sú predvolené 
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ V systéme Linux nainštalujte nasledujúce nástroje a použite nižšie uveden
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

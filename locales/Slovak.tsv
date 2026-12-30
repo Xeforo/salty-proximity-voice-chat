@@ -13,10 +13,12 @@ OpenHint	Všetok zvuk sa odosiela, keď sú poslucháči nablízku.
 On	Povolené
 Off	Zakázané
 Title	Hlasový rozhovor
+TextSize	Veľkosť textu
 Done	Uložiť a zavrieť
 Source	Vstupné zariadenie
 Default	Predvolený mikrofón
 Gain	Zosilnenie mikrofónu
+Noise	Potlačenie šumu
 Level	Automatická úroveň mikrofónu
 Threshold	Hlasový prah
 Tail	Dobeh po dohovorení
@@ -90,3 +92,17 @@ Acoustics	Akustika
 Advanced	Pokročilé
 Bindings	Klávesy
 Display	Zobrazenie
+Special	Špeciálne
+Isolation	Izolácia hlasu (experimentálna)
+OnlyMe	Iba môj hlas
+Strictness	Prísnosť overenia
+RecordVoice	Nahrať vzorku
+CancelVoice	Zrušiť
+DeleteVoice	Odstrániť profil
+NoVoice	Chýba hlasový profil
+VoiceReady	Hlasový profil je pripravený
+FocusError	Chyba izolácie. Skontrolujte profil v F8.
+RetryVoice	Skúste to znova v tichu bez preťaženia mikrofónu.
+FocusHint	Spustite záznam a čítajte nahlas 6 sekúnd v tichej miestnosti. Pred zapnutím vyskúšajte.
+ReadAloud	Nad severným morom vychádza slnko. Dnes sa vydáme na cestu, preskúmame nové krajiny a postavíme pevnosť.
+FocusPrivacy	Profil zostáva v tomto počítači. Filter zaťažuje procesor, zvyšuje oneskorenie a môže prepustiť cudzie hlasy.

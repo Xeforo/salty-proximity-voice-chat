@@ -10,7 +10,7 @@ Lokaðu leiknum. Settu upp BepInExPack Valheim og viðbótina í r2modman. Flytt
 
 Þegar þú uppfærir skaltu fjarlægja gamla viðbótina fyrst. Haltu stillingarskránni þinni: `BepInEx/config/salty.proximitychat.cfg`
 
-**Viðmótið fylgir leiktungumálinu. Hljóðneminn er sjálfgefið opinn. Öll hljóð, þar á meðal bakgrunnshljóð, eru send sjálfkrafa til nálægra hlustenda innan 60 metra.**
+**Viðmótið fylgir leiktungumálinu. Hljóðneminn er sjálfgefið opinn. Öll hljóð, þar á meðal bakgrunnshljóð, eru send sjálfkrafa til nálægra hlustenda innan 120 metra.**
 
 ## Sjálfgefnir takkar
 
@@ -20,7 +20,7 @@ Lokaðu leiknum. Settu upp BepInExPack Valheim og viðbótina í r2modman. Flytt
 - **V** — Talaðu
 - **B** — Heimskall · Haltu takkanum inni í allt að 10 sekúndur.
 
-Ýttu á F8 í leikheiminum. Flettu innan flipans til að sjá allar stillingar. Undir „Stýringar → Lyklastillingar“ skaltu smella á núverandi takka og ýta á þann nýja. Veldu „Vista og loka“.
+Ýttu á F8 í leikheiminum. Undir „Stýringar → Lyklastillingar“ skaltu smella á núverandi takka og ýta á þann nýja. Veldu „Vista og loka“.
 
 ## Hljóðnemastillingar
 
@@ -33,9 +33,25 @@ Lokaðu leiknum. Settu upp BepInExPack Valheim og viðbótina í r2modman. Flytt
 
 Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Dragðu úr styrkingu ef bakgrunnshljóð er of hátt.
 
+**F8 → Hljóðnemi → Suðdeyfing** · Dregur úr stöðugum bakgrunnshljóðum, til dæmis frá viftu. Sjálfgefið: 60%. Veldu 0% til að slökkva á síunni.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Sérstakt** · Raddsíun (tilraun). Byrjaðu upptöku og lestu upphátt í 6 sekúndur í kyrrð. Prófaðu áður en þú virkjar síuna. **Taka upp raddsýni** → **Prófa hljóðnema** → **Aðeins mín rödd**. Raddsniðið er á þessari tölvu. Sían eykur álag á örgjörva og töf og getur hleypt öðrum röddum í gegn. `BepInEx/SaltyVoicePrivate/` · **Eyða raddsniði**.
+
+- **Thunderstore** · `speaker-v1.bin` · Taktu upp nýtt raddsýni eftir uppfærslu úr 0.9.x. Sían getur ekki aðskilið raddir þegar fleiri en einn tala í einu.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Aðeins mín rödd** → **Suðdeyfing** · **Nákvæmni greiningar**: 60%
+
+**F8 → Textastærð** · − / + · 90–120%
+
 **Kvarða þröskuld** · Fyrir raddvirkjun, byrjaðu kvörðun og vertu hljóður í 2,5 sekúndur. Stilltu þröskuldinn og seinkun eftir ræðu ef þörf krefur.
 
 ## Hljóð og leikmenn
+
+Ef báðir leikmenn eru með útgáfu 0.9.6 eða nýrri geturðu talað við leikmenn nálægt gröfinni þinni þar til þú lifnar við. Opinn hljóðnemi er áfram virkur. Ýttu á F9 til að slökkva á honum.
 
 Stærsta raddsviðið af tveimur á við. Raddir dofna með fjarlægð. Snúðu myndavélinni til að breyta hlustunarstefnu. Veggir, vatn og herbergi hafa áhrif á hljóðið.
 
@@ -64,11 +80,11 @@ Settu upp sama pakka með BepInEx á þjóninum til að setja algengar reglur. R
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` setur hámarksdrægi venjulegs tals, 3–60 m. `AllowShout = false` slekkur á sendingu og móttöku heimskalla í samhæfum biðlurum.
+`MaxRadius` setur hámarksdrægi venjulegs tals, 3–240 m. `AllowShout = false` slekkur á sendingu og móttöku heimskalla í samhæfum biðlurum.
 
 Samhæfðir viðskiptavinir nota þessar reglur án þess að breyta vistuðum stillingum þeirra. Eldri eða breyttir viðskiptavinir geta hunsað þá. Netþjónareglur hafa aðeins verið prófaðar með hermuðum tengingum.
 
@@ -79,7 +95,7 @@ Lokaðu leiknum áður en þú breytir þessari skrá. Eftirfarandi gildi eru sj
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ Pakkanúmer endurtaka hverja 65536 ramma. Bil geta stafað af síun eða breytin
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

@@ -13,10 +13,12 @@ OpenHint	Al lyd sendes, mens lytterne er i nærheden.
 On	Aktiveret
 Off	Deaktiveret
 Title	Stemmechat
+TextSize	Tekststørrelse
 Done	Gem og luk
 Source	Inputenhed
 Default	Standardmikrofon
 Gain	Mikrofonforstærkning
+Noise	Støjreduktion
 Level	Automatisk mikrofonniveau
 Threshold	Stemmetærskel
 Tail	Efterløb efter tale
@@ -90,3 +92,17 @@ Acoustics	Akustik
 Advanced	Avanceret
 Bindings	Tastebindinger
 Display	Visning
+Special	Særligt
+Isolation	Stemmeisolering (forsøg)
+OnlyMe	Kun min stemme
+Strictness	Kontrolniveau
+RecordVoice	Optag stemmeprøve
+CancelVoice	Annuller
+DeleteVoice	Slet profil
+NoVoice	Ingen stemmeprofil
+VoiceReady	Stemmeprofil klar
+FocusError	Isolering mislykkedes. Tjek profilen i F8.
+RetryVoice	Prøv igen i ro uden overstyring.
+FocusHint	Start optagelsen, og læs højt i 6 sekunder i et stille rum. Test før aktivering.
+ReadAloud	Solen står op over havet mod nord. I dag drager vi ud for at udforske nye lande og bygge en fæstning.
+FocusPrivacy	Profilen bliver på computeren. Filteret belaster processoren, giver forsinkelse og kan lade andre stemmer slippe igennem.

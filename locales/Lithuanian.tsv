@@ -13,10 +13,12 @@ OpenHint	Visas garsas siunčiamas, kol klausytojai yra netoliese.
 On	Įjungta
 Off	Išjungta
 Title	Balso pokalbis
+TextSize	Teksto dydis
 Done	Išsaugokite ir uždarykite
 Source	Įvesties įrenginys
 Default	Numatytasis mikrofonas
 Gain	Mikrofono stiprinimas
+Noise	Triukšmo slopinimas
 Level	Automatinis mikrofono lygis
 Threshold	Balso slenkstis
 Tail	Perdavimas baigus kalbėti
@@ -90,3 +92,17 @@ Acoustics	Akustika
 Advanced	Išplėstiniai nustatymai
 Bindings	Klavišų priskyrimas
 Display	Rodymas
+Special	Specialūs
+Isolation	Balso išskyrimas (bandomasis)
+OnlyMe	Tik mano balsas
+Strictness	Patikros griežtumas
+RecordVoice	Įrašyti pavyzdį
+CancelVoice	Atšaukti
+DeleteVoice	Ištrinti profilį
+NoVoice	Nėra balso profilio
+VoiceReady	Balso profilis paruoštas
+FocusError	Išskirti nepavyko. Patikrink profilį F8 meniu.
+RetryVoice	Bandyk dar kartą tyloje neperkraudamas mikrofono.
+FocusHint	Pradėk įrašymą ir tylioje patalpoje garsiai skaityk 6 sekundes. Prieš įjungdamas išbandyk.
+ReadAloud	Virš šiaurės jūros teka saulė. Šiandien leidžiamės į kelionę tyrinėti naujų žemių ir statyti tvirtovės.
+FocusPrivacy	Profilis lieka šiame kompiuteryje. Filtras apkrauna procesorių, didina delsą ir gali praleisti kitų žmonių balsus.

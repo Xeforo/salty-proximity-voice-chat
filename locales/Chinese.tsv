@@ -13,10 +13,12 @@ OpenHint	附近有听众时，麦克风会传送所有声音。
 On	启用
 Off	关闭
 Title	语音聊天
+TextSize	文字大小
 Done	保存并关闭
 Source	输入设备
 Default	默认麦克风
 Gain	麦克风增益
+Noise	麦克风降噪
 Level	自动调节麦克风音量
 Threshold	声音阈值
 Tail	停说后继续发送
@@ -90,3 +92,17 @@ Acoustics	声学效果
 Advanced	高级
 Bindings	按键绑定
 Display	显示
+Special	特殊
+Isolation	人声分离（实验性）
+OnlyMe	仅保留我的声音
+Strictness	验证严格度
+RecordVoice	录制样本
+CancelVoice	取消
+DeleteVoice	删除声纹
+NoVoice	尚无声纹
+VoiceReady	声纹已就绪
+FocusError	分离失败，请按 F8 检查声纹。
+RetryVoice	请在安静的环境中重试，避免麦克风过载。
+FocusHint	开始录制后，在安静的环境中朗读 6 秒。启用前请先测试。
+ReadAloud	太阳从北方的海面升起。今天我们将扬帆远航，探索新的土地，建造一座坚固的堡垒。
+FocusPrivacy	声纹仅保存在本机。此功能会增加处理器负载和延迟，其他人的声音仍有可能传出。

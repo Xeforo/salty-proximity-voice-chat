@@ -19,7 +19,7 @@ using (var bridge = new DiscordInput(new byte[32], 0))
     var timer = System.Diagnostics.Stopwatch.StartNew();
     do {
         int budget = 32;
-        while (bridge.Read(frame, ref budget)) count++;
+        while (bridge.Read(frame, ref budget, false, out _)) count++;
         System.Threading.Thread.Sleep(1);
     } while ((!node.HasExited || timer.ElapsedMilliseconds < 150) && timer.ElapsedMilliseconds < 3000);
     if (!node.HasExited || node.ExitCode != 0 || count != 2 || !bridge.Connected || frame.Max() < .02f)
@@ -27,11 +27,12 @@ using (var bridge = new DiscordInput(new byte[32], 0))
     using var next = System.Diagnostics.Process.Start("node", $"\"{fixture}\" {bridge.Port} {Convert.ToBase64String(bytes, 0, size)}");
     next.WaitForExit();
     int remaining = 32;
-    if (!bridge.Read(frame, ref remaining, true)) throw new Exception("Missing route test packet");
+    if (!bridge.Read(frame, ref remaining, true, out bool tonePacket) || !tonePacket) throw new Exception("Missing route test packet");
     bridge.Reset();
-    if (bridge.Read(frame, ref remaining)) throw new Exception("Buffered Discord speech leaked after route change");
+    if (bridge.Read(frame, ref remaining, false, out _)) throw new Exception("Buffered Discord speech leaked after route change");
     Console.WriteLine("OK: Opus stereo 48 kHz -> Node -> two PCM frames; stale, preview, duplicate and wrong key rejected");
 }
+DiscordTests.Run();
 var language = new VoiceLanguage();
 var resources = typeof(VoiceLanguage).Assembly.GetManifestResourceNames().Where(n => n.StartsWith("voice.")).ToArray();
 if (resources.Length != 36) throw new Exception("Missing languages");
@@ -56,6 +57,7 @@ language.Select("Unknown");
 if (language["Title"] != "Voice chat" || language.Number(2.5f, "0.0") != "2.5") throw new Exception("English fallback");
 Console.WriteLine("OK: 36 embedded languages, switching, fallback, timed notices, thresholds and numeric formats");
 ServerTests.Run();
+GraveTests.Run();
 var encoder = OpusEncoder.Create(24000, 1, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);
 encoder.Bitrate = 40000;
 encoder.Complexity = 5;
@@ -182,12 +184,20 @@ for (int i = 0; i < twoChannel.Length; i += 4) twoChannel[i] = .04f;
 leveler.Process(twoChannel, autoPcm, 1, false);
 if (autoPcm.Any(x => x != 327)) throw new Exception("Stereo mic downmix");
 Console.WriteLine("OK: mic leveling, first-sample peak control, noise floor, manual bypass and stereo mic");
-float previous = 1;
-for (int i = 0; i <= 600; i++)
+NoiseTests.Run();
+FocusTests.Run();
+foreach (int radius in new[] { 3, 60, 120, 240 })
 {
-    float v = Acoustics.Falloff(i * .1f, 2, 60);
-    if (v > previous || v < 0 || (i <= 20 && v != 1) || i == 600 && v != 0) throw new Exception("Distance");
-    previous = v;
+    float previous = 1;
+    for (int i = 0; i <= radius * 10 + 1; i++)
+    {
+        float v = Acoustics.Falloff(i * .1f, 2, radius);
+        if (!float.IsFinite(v) || v > previous || v < 0 || (i <= 20 && v != 1) || (v > 0) != (i < radius * 10))
+            throw new Exception($"Distance: {i/10f} m, radius {radius}");
+        previous = v;
+    }
+    if (radius >= 60 && (Acoustics.Falloff(radius / 2, 3, radius) < .25f || Acoustics.Cutoff(0, radius / 2, false, radius) < 10000))
+        throw new Exception("Voice too faint or muffled halfway through extended range");
 }
 float wood = Acoustics.Obstruction(.53f, 0, 0), stone = Acoustics.Obstruction(.22f, 0, 0);
 float gap = Acoustics.Obstruction(.53f, 2, .5f);
@@ -249,6 +259,37 @@ render(block, 1);
 if (block[100] == 0) throw new Exception("Delay reset");
 Console.WriteLine("OK: 1024-sample DSP block, partial callback, adaptive headroom and reset");
 
+var shortBurst = new Playback();
+shortBurst.Configure(48000, 30);
+var renderShort = typeof(Playback).GetMethod("OnAudioFilterRead", BindingFlags.NonPublic | BindingFlags.Instance)
+    .CreateDelegate<Action<float[], int>>(shortBurst);
+var tenMs = new float[480];
+shortBurst.Push(pcm, true);
+for (int i = 0; i < 3; i++)
+{
+    renderShort(tenMs, 1);
+    if (tenMs.Any(x => x != 0)) throw new Exception("Prebuffer ended early");
+}
+renderShort(tenMs, 1);
+if (tenMs[200] == 0) throw new Exception("Short burst stranded");
+// Three frames already buffered, then 160 ms of speech arrive in one update.
+// An alternating signal catches both lost onsets and shifted frame boundaries.
+var gapFrame = new short[240];
+for (int batch = 0; batch < 3; batch++)
+{
+    for (int i = 0; i < 19; i++) shortBurst.Push(i % 2 == 0 ? pcm : gapFrame, i == 0);
+    for (int i = 0; i < 19; i++)
+    {
+        renderShort(tenMs, 1);
+        if ((Math.Abs(tenMs[200]) > .1f) != (i % 2 == 0)) throw new Exception("Trimmed or shifted capture batch");
+    }
+}
+// An unbounded backlog would make the voice increasingly late.
+for (int i = 0; i < 100; i++) shortBurst.Push(i < 60 ? pcm : gapFrame, i == 0);
+renderShort(tenMs, 1);
+if (tenMs[200] != 0) throw new Exception("Stale speech after extended stall");
+Console.WriteLine("OK: short burst timeout, 160 ms capture batches, ring wrap and stale speech trimming");
+
 // Render a steady source, using the same game-thread gain and audio-thread callback as in Valheim.
 var walk = new Playback();
 walk.Configure(48000, 30);
@@ -296,8 +337,11 @@ Console.WriteLine("OK: explicit press, 10 s / 1000 frames, release, mute, 60 s c
 
 packet[1] = 80; packet[2] = 67; packet[3] = Wire.Hello; packet[4] = 60;
 if (!Wire.Valid(packet, 5) || Wire.Valid(packet, 4) || Wire.Valid(packet, 6)) throw new Exception("Hello length");
-packet[4] = 61;
-if (Wire.Valid(packet, 5)) throw new Exception("Hello range");
+for (int metres = 0; metres <= byte.MaxValue; metres++)
+{
+    packet[4] = (byte)metres;
+    if (Wire.Valid(packet, 5) != (metres >= 3 && metres <= 240)) throw new Exception("Hello range");
+}
 packet[3] = Wire.Shout;
 Wire.Write(packet, 4, 65535);
 Wire.Write(packet, 6, 999);

@@ -56,13 +56,15 @@ def read(folder):
                     for label, value in zip(['Кадр игры', 'Весь Update мода', 'Поиск и опрос', 'Приём', 'Захват и отправка'], [a, b, c, d, e]):
                         metrics[label].append(value)
                 elif event == 'capture':
-                    metrics['Чтение и ресемплинг'].append(a)
+                    metrics['Чтение и обработка микрофона'].append(a)
                     metrics['Opus encode'].append(b)
                     metrics['Остаток в микрофоне'].append(c * 1000 / 48)
                     totals['silent_frames'] += d == 0
                     totals['clipped_samples'] += f
                 elif event == 'mic_level':
                     totals['auto_level_probes'] += int(e != 0)
+                    if a > 0 and f > 0:
+                        metrics['Изменение уровня после фильтра микрофона, дБ'].append(20000 * math.log10(f / a))
                     if a > 0 and b > 0:
                         metrics['Микрофон до обработки, дБFS'].append(20000 * math.log10(a / 32767))
                         metrics['Микрофон после обработки, дБFS'].append(20000 * math.log10(b / 32767))

@@ -13,10 +13,12 @@ OpenHint	Veškerý zvuk se odesílá, když jsou posluchači poblíž.
 On	Povoleno
 Off	Zakázáno
 Title	Hlasový chat
+TextSize	Velikost textu
 Done	Uložit a zavřít
 Source	Vstupní zařízení
 Default	Výchozí mikrofon
 Gain	Zisk mikrofonu
+Noise	Potlačení šumu
 Level	Automatické vyrovnání hlasitosti
 Threshold	Hlasový práh
 Tail	Doběh po domluvení
@@ -90,3 +92,17 @@ Acoustics	Akustika
 Advanced	Pokročilé
 Bindings	Klávesy
 Display	Zobrazení
+Special	Speciální
+Isolation	Izolace hlasu (experimentální)
+OnlyMe	Pouze můj hlas
+Strictness	Přísnost ověření
+RecordVoice	Nahrát vzorek
+CancelVoice	Zrušit
+DeleteVoice	Smazat profil
+NoVoice	Chybí hlasový profil
+VoiceReady	Hlasový profil je připraven
+FocusError	Chyba izolace. Zkontrolujte profil v F8.
+RetryVoice	Zkuste to znovu v tichu bez přebuzení mikrofonu.
+FocusHint	Spusťte nahrávání a čtěte nahlas 6 sekund v tiché místnosti. Před zapnutím vyzkoušejte.
+ReadAloud	Nad severním mořem vychází slunce. Dnes se vydáme na cestu, prozkoumáme nové země a postavíme pevnost.
+FocusPrivacy	Profil zůstává v tomto počítači. Filtr zatěžuje procesor, přidává zpoždění a může propustit cizí hlasy.

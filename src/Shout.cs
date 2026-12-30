@@ -6,8 +6,14 @@ namespace SaltyProximityVoiceChat
     // as a world-wide call. Coordinates only travel in an explicit shout.
     internal static class Wire
     {
-        internal const byte Hello = 2, Local = 3, Shout = 4;
+        internal const byte Hello = 2, Local = 3, Shout = 4, ByGrave = 5, AtGrave = 6;
         internal const int HelloSize = 5, LocalSize = 6, ShoutSize = 14;
+
+        // Same payload as Hello: just the configured radius, no grave coordinates.
+        internal static bool IsHello(byte kind) => kind == Hello || kind == ByGrave || kind == AtGrave;
+
+        internal static byte Presence(bool dead, bool otherDead, bool nearby)
+            => !nearby ? Hello : dead ? AtGrave : otherDead ? ByGrave : Hello;
 
         internal static bool InRange(bool call, float localGain, float readyUntil, float now)
             => readyUntil > now && (call || localGain > 0);
@@ -15,9 +21,9 @@ namespace SaltyProximityVoiceChat
         internal static bool Valid(byte[] data, int size)
         {
             if (size < 5 || size > data.Length || data[0] != 83 || data[1] != 80 || data[2] != 67) return false;
+            if (IsHello(data[3])) return size == HelloSize && VoiceRange.Valid(data[4]);
             switch (data[3])
             {
-                case Hello: return size == HelloSize && data[4] >= 3 && data[4] <= 60;
                 case Local: return size > LocalSize;
                 case Shout: return size > ShoutSize && Read(data, 6) < ShoutWindow.MaxFrames;
                 default: return false;

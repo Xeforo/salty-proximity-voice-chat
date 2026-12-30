@@ -10,7 +10,7 @@ Stäng spelet. Installera BepInExPack Valheim och modden i r2modman. Importera e
 
 När du uppgraderar, ta bort det gamla plugin-programmet först. Behåll din konfigurationsfil: `BepInEx/config/salty.proximitychat.cfg`
 
-**Gränssnittet följer spelspråket. Mikrofonen är öppen som standard. Alla ljud, inklusive bakgrundsljud, skickas automatiskt till närliggande lyssnare inom 60 meter.**
+**Gränssnittet följer spelspråket. Mikrofonen är öppen som standard. Alla ljud, inklusive bakgrundsljud, skickas automatiskt till närliggande lyssnare inom 120 meter.**
 
 ## Standardtangenter
 
@@ -20,7 +20,7 @@ När du uppgraderar, ta bort det gamla plugin-programmet först. Behåll din kon
 - **V** — Prata
 - **B** — Världsrop · Håll ned tangenten i upp till 10 sekunder.
 
-Tryck på F8 i spelvärlden. Bläddra i fliken för att se alla inställningar. Under ”Kontroller → Tangentbindningar” klickar du på den nuvarande tangenten och trycker på den nya. Välj ”Spara och stäng”.
+Tryck på F8 i spelvärlden. Under ”Kontroller → Tangentbindningar” klickar du på den nuvarande tangenten och trycker på den nya. Välj ”Spara och stäng”.
 
 ## Mikrofonlägen
 
@@ -33,9 +33,25 @@ Tryck på F8 i spelvärlden. Bläddra i fliken för att se alla inställningar. 
 
 Automatisk volymjustering ökar tyst tal och begränsar toppar. Minska förstärkningen om bakgrundsljudet är för högt.
 
+**F8 → Mikrofon → Brusreducering** · Dämpar jämnt bakgrundsljud från till exempel en fläkt. Standard: 60 %. Välj 0 % för att stänga av.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Special** · Röstisolering (experimentell). Starta inspelningen och läs högt i 6 sekunder i ett tyst rum. Testa innan du aktiverar. **Spela in röstprov** → **Testa mikrofonen** → **Bara min röst**. Profilen sparas på datorn. Filtret belastar processorn, ger fördröjning och kan släppa igenom andras röster. `BepInEx/SaltyVoicePrivate/` · **Ta bort profil**.
+
+- **Thunderstore** · `speaker-v1.bin` · Spela in ett nytt röstprov efter bytet från 0.9.x. Filtret kan inte skilja röster åt när flera talar samtidigt.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Bara min röst** → **Brusreducering** · **Kontrollens strikthet**: 60%
+
+**F8 → Textstorlek** · − / + · 90–120%
+
 **Kalibrera tröskeln** · För röstaktivering, starta kalibreringen och håll tyst i 2,5 sekunder. Justera tröskeln och fördröjningen efter tal om det behövs.
 
 ## Ljud och spelare
+
+Om båda har version 0.9.6 eller senare kan du prata med spelare nära din grav tills du återuppstår. En öppen mikrofon förblir aktiv. Stäng av den med F9.
 
 Det kortare av de två röstområdena gäller. Röster bleknar med avståndet. Vrid kameran för att ändra lyssningsriktning. Väggar, vatten och rum påverkar ljudet.
 
@@ -64,11 +80,11 @@ Installera samma paket med BepInEx på servern för att ställa in vanliga regle
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` sätter en övre gräns på 3–60 m för vanligt tal. `AllowShout = false` stänger av sändning och mottagning av världsrop hos kompatibla klienter.
+`MaxRadius` sätter en övre gräns på 3–240 m för vanligt tal. `AllowShout = false` stänger av sändning och mottagning av världsrop hos kompatibla klienter.
 
 Kompatibla klienter tillämpar dessa regler utan att ändra sina sparade inställningar. Äldre eller modifierade klienter kan ignorera dem. Serverregler har endast testats med simulerade anslutningar.
 
@@ -79,7 +95,7 @@ Avsluta spelet innan du redigerar den här filen. Följande värden är standard
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ På Linux, installera följande verktyg och använd kommandona nedan. Ställ in 
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

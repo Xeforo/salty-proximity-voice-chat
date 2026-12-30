@@ -10,7 +10,7 @@ Instalați modul pe computerul fiecărui jucător. Utilizați versiunea Steam a 
 
 Când faceți upgrade, eliminați mai întâi vechiul plugin. Păstrați fișierul de configurare: `BepInEx/config/salty.proximitychat.cfg`
 
-**Interfața urmează limbajul jocului. Microfonul este deschis implicit. Toate sunetele, inclusiv zgomotul de fundal, sunt trimise automat ascultătorilor din apropiere pe o rază de 60 de metri.**
+**Interfața urmează limbajul jocului. Microfonul este deschis implicit. Toate sunetele, inclusiv zgomotul de fundal, sunt trimise automat ascultătorilor din apropiere pe o rază de 120 de metri.**
 
 ## Taste implicite
 
@@ -20,7 +20,7 @@ Când faceți upgrade, eliminați mai întâi vechiul plugin. Păstrați fișier
 - **V** — Vorbește
 - **B** — Chemare în toată lumea · Ține apăsată tasta până la 10 secunde.
 
-Apăsați F8 în lumea jocului. Derulați fila pentru a vedea toate setările. În „Setări control → Taste”, faceți clic pe tasta actuală și apăsați pe cea nouă. Alegeți „Salvați și închideți”.
+Apăsați F8 în lumea jocului. În „Setări control → Taste”, faceți clic pe tasta actuală și apăsați pe cea nouă. Alegeți „Salvați și închideți”.
 
 ## Moduri de microfon
 
@@ -33,9 +33,25 @@ Apăsați F8 în lumea jocului. Derulați fila pentru a vedea toate setările. �
 
 Reglarea automată a volumului sporește vorbirea liniștită și limitează vârfurile. Reduceți câștigul dacă zgomotul de fundal este prea puternic.
 
+**F8 → Microfon → Reducerea zgomotului** · Atenuează zgomotele constante, cum ar fi cel al unui ventilator. Valoare implicită: 60%. Alege 0% pentru dezactivare.
+
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+
+**F8 → Special** · Izolarea vocii (experimentală). Pornește înregistrarea și citește cu voce tare 6 secunde în liniște. Testează înainte de activare. **Înregistrează o mostră** → **Testează microfonul** → **Doar vocea mea**. Profilul rămâne pe acest computer. Filtrul solicită procesorul, introduce întârziere și poate lăsa să treacă alte voci. `BepInEx/SaltyVoicePrivate/` · **Șterge profilul**.
+
+- **Thunderstore** · `speaker-v1.bin` · După trecerea de la versiunea 0.9.x, înregistrează o mostră nouă. Filtrul nu poate separa vocile persoanelor care vorbesc simultan.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Doar vocea mea** → **Reducerea zgomotului** · **Rigoarea verificării**: 60%
+
+**F8 → Mărimea textului** · − / + · 90–120%
+
 **Calibrează pragul** · Pentru activarea vocală, începeți calibrarea și rămâneți tăcut timp de 2,5 secunde. Ajustați pragul și întârzierea după vorbire, dacă este necesar.
 
 ## Sunet și jucători
+
+Dacă amândoi folosiți versiunea 0.9.6 sau una mai nouă, poți vorbi cu jucătorii din apropierea mormântului tău până când reînvii. Microfonul deschis rămâne activ. Apasă F9 pentru a-l opri.
 
 Se aplică cel mai scurt dintre cele două intervale de voce. Vocile se estompează odată cu distanța. Rotiți camera pentru a schimba direcția de ascultare. Pereții, apa și încăperile afectează sunetul.
 
@@ -64,11 +80,11 @@ Instalați același pachet cu BepInEx pe server pentru a stabili reguli comune. 
 
 ```ini
 [Server]
-MaxRadius = 60
+MaxRadius = 240
 AllowShout = true
 ```
 
-`MaxRadius` stabilește o limită de 3–60 m pentru conversația obișnuită. `AllowShout = false` dezactivează trimiterea și primirea chemărilor în toată lumea pe clienții compatibili.
+`MaxRadius` stabilește o limită de 3–240 m pentru conversația obișnuită. `AllowShout = false` dezactivează trimiterea și primirea chemărilor în toată lumea pe clienții compatibili.
 
 Clienții compatibili aplică aceste reguli fără a modifica setările lor salvate. Clienții mai vechi sau modificați le pot ignora. Regulile serverului au fost testate doar cu conexiuni simulate.
 
@@ -79,7 +95,7 @@ Ieșiți din joc înainte de a edita acest fișier. Următoarele valori sunt val
 ```ini
 [Voice]
 Mode = Open
-Radius = 60
+Radius = 120
 FullVolumeMeters = 3
 Volume = 1
 Gain = 4
@@ -129,7 +145,16 @@ Pe Linux, instalați următoarele instrumente și utilizați comenzile de mai jo
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```
