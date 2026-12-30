@@ -1,8 +1,8 @@
 """Build and validate the manual and Thunderstore archives from an explicit file list."""
+import argparse
 import json
 import re
 import struct
-import sys
 import unicodedata
 import zipfile
 from pathlib import Path
@@ -94,7 +94,8 @@ def guides(root):
             if current[key] not in text:
                 raise ValueError(f'Missing UI label in guide: {page}: {key}')
         if not all(token in text for token in ('F8', 'F9', 'F10', 'MaxRadius', 'AllowShout', 'Enabled = false',
-                   'BepInEx/config/salty.proximitychat.cfg', 'BepInEx/SaltyProximityVoiceChatLogs/', 'BepInEx/LogOutput.log')):
+                   'BepInEx/config/salty.proximitychat.cfg', 'BepInEx/SaltyProximityVoiceChatLogs/', 'BepInEx/LogOutput.log',
+                   'speaker-v1.bin', 'voice-v1.bin', './build.sh --thunderstore')):
             raise ValueError(f'Incomplete guide: {page}')
         if code != 'ru' and re.findall(r'^```(?:ini|sh)\n(.*?)^```$', text, flags=re.M | re.S) != examples:
             raise ValueError(f'Config or command example differs from English: {page}')
@@ -119,7 +120,41 @@ def guides(root):
     return [index] + [docs / name for name in pages]
 
 
-def build():
+def check_managed(path):
+    # PE32 / PE32+: directory 14 points at IMAGE_COR20_HEADER. Reject native
+    # and mixed-mode code even if it is copied under an allowed DLL name.
+    data = path.read_bytes()
+    def word(offset): return struct.unpack_from('<H', data, offset)[0]
+    def dword(offset): return struct.unpack_from('<I', data, offset)[0]
+    error = f'Expected an IL-only .NET assembly: {path}'
+    if len(data) < 64 or data[:2] != b'MZ':
+        raise ValueError(error)
+    pe = dword(60)
+    optional = pe + 24
+    if optional + 2 > len(data) or data[pe:pe+4] != b'PE\0\0':
+        raise ValueError(error)
+    start = {0x10b: 96, 0x20b: 112}.get(word(optional))
+    sections = optional + word(pe + 20)
+    if not start or start + 15 * 8 > word(pe + 20) or sections + word(pe + 6) * 40 > len(data):
+        raise ValueError(error)
+    directory = optional + start
+    cli = dword(directory + 14 * 8)
+    if dword(directory - 4) <= 14 or not cli or dword(directory + 14 * 8 + 4) < 72:
+        raise ValueError(error)
+    for i in range(word(pe + 6)):
+        section = sections + i * 40
+        offset = cli - dword(section + 12)
+        if 0 <= offset <= dword(section + 16) - 72:
+            header = dword(section + 20) + offset
+            if header + 72 <= len(data) and dword(header) >= 72 and dword(header + 16) & 1:
+                symbols = ('LoadLibraryW', 'dlopen', 'focus_process', 'rnnoise_process_frame', 'salty_ort')
+                if any(name.encode(enc) in data for name in symbols for enc in ('ascii', 'utf-16le')):
+                    raise ValueError(f'Native audio loader in Thunderstore assembly: {path}')
+                return
+    raise ValueError(error)
+
+
+def build(store_only=False):
     root = Path(__file__).resolve().parent
     dist = root / 'dist'
     store = root / 'thunderstore'
@@ -137,25 +172,32 @@ def build():
         raise ValueError('icon.png must be a 256x256 PNG')
     for doc in ('README.md', 'CHANGELOG.md'):
         (store / doc).read_text(encoding='utf-8')
-    common = {plugin / name: dist / plugin / name for name in ('SaltyProximityVoiceChat.dll', 'Concentus.dll', 'LICENSE', 'LICENSE-Concentus.txt')}
-    for name in ('salty_rnnoise.dll', 'libsalty_rnnoise.so', 'LICENSE-RNNoise.txt'):
-        common[plugin / name] = dist / plugin / name
-    for name in ('salty_focus.dll', 'libsalty_focus.so', 'salty_ort.dll', 'libsalty_ort.so',
-                 'enroll.onnx', 'chunk_int8.onnx', 'camp.onnx', 'LICENSE-Apache.txt',
-                 'LICENSE-ONNXRuntime.txt', 'ThirdPartyNotices.txt', 'FOCUS.txt'):
-        common[plugin / 'Focus' / name] = dist / plugin / 'Focus' / name
+    dll = 'SaltyProximityVoiceChat.dll'
+    common = {plugin / name: root / name for name in ('LICENSE', 'LICENSE-Concentus.txt')}
     common.update({plugin / 'docs' / path.name: path for path in guides(root)})
-    archives = {
-        'SaltyProximityVoiceChat.zip': {
-            plugin / 'README.md': root / 'README.md',
-            plugin / 'thunderstore' / 'CHANGELOG.md': store / 'CHANGELOG.md',
-        },
-        f'SaltyProximityVoiceChat-{version}-Thunderstore.zip': {
-            Path(name): store / name for name in ('manifest.json', 'icon.png', 'README.md', 'CHANGELOG.md')
-        },
-    }
-    for name, extra in archives.items():
-        files = {**common, **extra}
+    # The store build must be independent of native files left in dist/.
+    public = {Path(name): store / name for name in ('manifest.json', 'icon.png', 'README.md', 'CHANGELOG.md')}
+    public.update(common)
+    for name in (dll, 'Concentus.dll'):
+        public[plugin / name] = root / 'obj/thunderstore' / name
+    for dest, source in public.items():
+        if dest in (plugin / dll, plugin / 'Concentus.dll'):
+            check_managed(source)
+        elif dest not in (Path('icon.png'), Path('manifest.json'), plugin / 'LICENSE', plugin / 'LICENSE-Concentus.txt') and dest.suffix != '.md':
+            raise ValueError(f'Unexpected Thunderstore file: {dest}')
+    archives = {f'SaltyProximityVoiceChat-{version}-Thunderstore.zip': public}
+    if not store_only:
+        manual = dict(common)
+        manual[plugin / 'README.md'] = root / 'README.md'
+        manual[plugin / 'thunderstore' / 'CHANGELOG.md'] = store / 'CHANGELOG.md'
+        for name in (dll, 'Concentus.dll', 'salty_rnnoise.dll', 'libsalty_rnnoise.so', 'LICENSE-RNNoise.txt'):
+            manual[plugin / name] = dist / plugin / name
+        for name in ('salty_focus.dll', 'libsalty_focus.so', 'salty_ort.dll', 'libsalty_ort.so',
+                     'enroll.onnx', 'chunk_int8.onnx', 'camp.onnx', 'LICENSE-Apache.txt',
+                     'LICENSE-ONNXRuntime.txt', 'ThirdPartyNotices.txt', 'FOCUS.txt'):
+            manual[plugin / 'Focus' / name] = dist / plugin / 'Focus' / name
+        archives['SaltyProximityVoiceChat.zip'] = manual
+    for name, files in archives.items():
         with zipfile.ZipFile(dist / name, 'w', zipfile.ZIP_DEFLATED) as archive:
             for dest, source in files.items():
                 archive.write(source, dest.as_posix())
@@ -166,7 +208,11 @@ def build():
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--check-localization']:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check-localization', action='store_true')
+    parser.add_argument('--thunderstore', action='store_true', help='Package only the managed build')
+    args = parser.parse_args()
+    if args.check_localization:
         guides(Path(__file__).resolve().parent)
     else:
-        build()
+        build(args.thunderstore)

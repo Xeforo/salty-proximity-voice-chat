@@ -35,9 +35,15 @@ Az automatikus hangerő-beállítás növeli a halk beszédet és korlátozza a 
 
 **F8 → Mikrofon → Zajszűrés** · Csökkenti az állandó háttérzajt, például a ventilátor zúgását. Alapérték: 60%. A kikapcsoláshoz állítsd 0%-ra.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Speciális** · Hang elkülönítése (kísérleti) (VoxLock + CAM++). Indítsd el a felvételt, és olvass fel hangosan 6 másodpercig csendes helyen. Bekapcsolás előtt teszteld. **Hangminta felvétele** → **Mikrofon kipróbálása** → **Csak a saját hangom**. A profil ezen a gépen marad. A szűrő terheli a processzort, növeli a késést, és mások hangját is átengedheti. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Profil törlése**.
+**F8 → Speciális** · Hang elkülönítése (kísérleti). Indítsd el a felvételt, és olvass fel hangosan 6 másodpercig csendes helyen. Bekapcsolás előtt teszteld. **Hangminta felvétele** → **Mikrofon kipróbálása** → **Csak a saját hangom**. A profil ezen a gépen marad. A szűrő terheli a processzort, növeli a késést, és mások hangját is átengedheti. `BepInEx/SaltyVoicePrivate/` · **Profil törlése**.
+
+- **Thunderstore** · `speaker-v1.bin` · A 0.9.x verzióról váltva rögzíts új hangmintát. A szűrő nem tudja szétválasztani az egyszerre beszélők hangját.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Csak a saját hangom** → **Zajszűrés** · **Ellenőrzés szigorúsága**: 60%
 
 **F8 → Szövegméret** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ A csomagszámok 65536 képkockánként ismétlődnek. A hézagokat szűrés vagy
 
 Linux rendszeren telepítse a következő eszközöket, és használja az alábbi parancsokat. Állítsa be a két környezeti változót, ha a játék és a profil különböző útvonalakat használ. A tesztek szimulált adatokat használnak.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

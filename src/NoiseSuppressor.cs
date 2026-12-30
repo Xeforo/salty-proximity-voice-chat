@@ -7,8 +7,8 @@ namespace SaltyProximityVoiceChat
     internal sealed class NoiseSuppressor
     {
         const int Hop = 120, Size = 256, Half = Size / 2, VoiceBins = 24;
-        static readonly float[] window = new float[Hop], cos = new float[Half], sin = new float[Half];
-        static readonly int[] reverse = new int[Size];
+        static readonly float[] window = new float[Hop];
+        static readonly AudioFft transform = new AudioFft(Size);
         readonly float[] history = new float[Hop], overlap = new float[Hop];
         readonly float[] real = new float[Size], imag = new float[Size];
         readonly float[] power = new float[Half + 1], smooth = new float[Half + 1];
@@ -23,12 +23,6 @@ namespace SaltyProximityVoiceChat
         static NoiseSuppressor()
         {
             for (int i = 0; i < Hop; i++) window[i] = (float)Math.Sin((i + .5) * Math.PI / (2 * Hop));
-            for (int i = 0; i < Half; i++)
-            {
-                cos[i] = (float)Math.Cos(i * 2 * Math.PI / Size);
-                sin[i] = (float)Math.Sin(i * 2 * Math.PI / Size);
-            }
-            for (int i = 1; i < Size; i++) reverse[i] = (reverse[i >> 1] >> 1) | ((i & 1) * Half);
         }
 
         internal void Reset()
@@ -73,9 +67,9 @@ namespace SaltyProximityVoiceChat
                 for (int i = 0; i < Hop; i++) real[Hop + i] = history[i] * window[Hop - 1 - i];
                 Array.Clear(real, 2 * Hop, Size - 2 * Hop);
                 Array.Clear(imag, 0, Size);
-                Transform(false);
+                transform.Run(real, imag, false);
                 Filter(floor);
-                Transform(true);
+                transform.Run(real, imag, true);
                 for (int i = 0; i < Hop; i++)
                 {
                     samples[offset + i] = overlap[i] + real[i] * window[i] / Size;
@@ -195,11 +189,29 @@ namespace SaltyProximityVoiceChat
                 imag[Size - k] = -imag[k];
             }
         }
+    }
 
-        // In-place radix-2 FFT. Scaling is folded into the synthesis window.
-        void Transform(bool inverse)
+    // In-place radix-2 FFT. Scaling is left to the caller.
+    internal sealed class AudioFft
+    {
+        readonly float[] cos, sin;
+        readonly int[] reverse;
+
+        internal AudioFft(int size)
         {
-            for (int i = 0; i < Size; i++)
+            cos = new float[size/2]; sin = new float[size/2]; reverse = new int[size];
+            for (int i = 0; i < size/2; i++)
+            {
+                cos[i] = (float)Math.Cos(i * 2 * Math.PI / size);
+                sin[i] = (float)Math.Sin(i * 2 * Math.PI / size);
+            }
+            for (int i = 1; i < size; i++) reverse[i] = (reverse[i >> 1] >> 1) | ((i & 1) * (size/2));
+        }
+
+        internal void Run(float[] real, float[] imag, bool inverse)
+        {
+            int size = reverse.Length;
+            for (int i = 0; i < size; i++)
             {
                 int j = reverse[i];
                 if (j <= i) continue;
@@ -207,10 +219,10 @@ namespace SaltyProximityVoiceChat
                 real[i] = real[j]; imag[i] = imag[j];
                 real[j] = r; imag[j] = im;
             }
-            for (int half = 1; half < Size; half *= 2)
+            for (int half = 1; half < size; half *= 2)
             {
-                int step = Half / half;
-                for (int start = 0; start < Size; start += 2 * half)
+                int step = size / (2 * half);
+                for (int start = 0; start < size; start += 2 * half)
                 for (int i = start, k = 0; i < start + half; i++, k += step)
                 {
                     int j = i + half;

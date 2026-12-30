@@ -35,9 +35,15 @@ Automaattinen äänenvoimakkuuden säätö lisää hiljaista puhetta ja rajoitta
 
 **F8 → Mikrofoni → Kohinanvaimennus** · Vaimentaa tasaista taustamelua, kuten tuulettimen huminaa. Oletus: 60 %. Poista käytöstä valitsemalla 0 %.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Erikoiset** · Äänen eristys (kokeellinen) (VoxLock + CAM++). Aloita tallennus ja lue ääneen 6 sekuntia hiljaisessa tilassa. Testaa ennen käyttöönottoa. **Tallenna ääninäyte** → **Testaa mikrofonia** → **Vain oma ääneni**. Profiili säilyy tällä tietokoneella. Suodatin lisää suorittimen kuormaa ja viivettä ja voi päästää muita ääniä läpi. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Poista profiili**.
+**F8 → Erikoiset** · Äänen eristys (kokeellinen). Aloita tallennus ja lue ääneen 6 sekuntia hiljaisessa tilassa. Testaa ennen käyttöönottoa. **Tallenna ääninäyte** → **Testaa mikrofonia** → **Vain oma ääneni**. Profiili säilyy tällä tietokoneella. Suodatin lisää suorittimen kuormaa ja viivettä ja voi päästää muita ääniä läpi. `BepInEx/SaltyVoicePrivate/` · **Poista profiili**.
+
+- **Thunderstore** · `speaker-v1.bin` · Tallenna uusi ääninäyte, kun siirryt versiosta 0.9.x. Suodatin ei voi erottaa samanaikaisesti puhuvien ihmisten ääniä.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Vain oma ääneni** → **Kohinanvaimennus** · **Tunnistuksen tiukkuus**: 60%
 
 **F8 → Tekstin koko** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ Pakettinumerot toistuvat 65536 kehyksen välein. Aukot voivat johtua suodatukses
 
 Asenna Linuxissa seuraavat työkalut ja käytä alla olevia komentoja. Aseta kaksi ympäristömuuttujaa, jos pelisi ja profiilisi käyttävät eri polkuja. Testit käyttävät simuloitua dataa.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

@@ -35,9 +35,15 @@ Le réglage automatique du volume amplifie les voix faibles et limite les pics. 
 
 **F8 → Micro → Réduction du bruit** · Atténue les bruits constants, comme celui d’un ventilateur. Réglage par défaut : 60 %. Choisissez 0 % pour désactiver le filtre.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Spécial** · Isolation de la voix (expérimental) (VoxLock + CAM++). Lancez l’enregistrement et lisez à voix haute pendant 6 secondes au calme. Testez avant d’activer. **Enregistrer ma voix** → **Tester le micro** → **Ma voix uniquement**. Le profil reste sur cet ordinateur. Le filtre sollicite le processeur, ajoute de la latence et peut laisser passer d’autres voix. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Supprimer le profil**.
+**F8 → Spécial** · Isolation de la voix (expérimental). Lancez l’enregistrement et lisez à voix haute pendant 6 secondes au calme. Testez avant d’activer. **Enregistrer ma voix** → **Tester le micro** → **Ma voix uniquement**. Le profil reste sur cet ordinateur. Le filtre sollicite le processeur, ajoute de la latence et peut laisser passer d’autres voix. `BepInEx/SaltyVoicePrivate/` · **Supprimer le profil**.
+
+- **Thunderstore** · `speaker-v1.bin` · Après la mise à jour depuis la version 0.9.x, enregistrez un nouvel échantillon. Le filtre ne sépare pas les voix qui se chevauchent.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Ma voix uniquement** → **Réduction du bruit** · **Rigueur du contrôle**: 60%
 
 **F8 → Taille du texte** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ Les numéros de paquets se répètent toutes les 65 536 images. Des écarts pe
 
 Sous Linux, installez les outils suivants et utilisez les commandes ci-dessous. Définissez les deux variables d'environnement si votre jeu et votre profil utilisent des chemins différents. Les tests utilisent des données simulées.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

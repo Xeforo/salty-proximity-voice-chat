@@ -35,9 +35,15 @@ Sjálfvirk hljóðstyrksstilling eykur hljóðlátt tal og takmarkar toppa. Drag
 
 **F8 → Hljóðnemi → Suðdeyfing** · Dregur úr stöðugum bakgrunnshljóðum, til dæmis frá viftu. Sjálfgefið: 60%. Veldu 0% til að slökkva á síunni.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Sérstakt** · Raddsíun (tilraun) (VoxLock + CAM++). Byrjaðu upptöku og lestu upphátt í 6 sekúndur í kyrrð. Prófaðu áður en þú virkjar síuna. **Taka upp raddsýni** → **Prófa hljóðnema** → **Aðeins mín rödd**. Raddsniðið er á þessari tölvu. Sían eykur álag á örgjörva og töf og getur hleypt öðrum röddum í gegn. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Eyða raddsniði**.
+**F8 → Sérstakt** · Raddsíun (tilraun). Byrjaðu upptöku og lestu upphátt í 6 sekúndur í kyrrð. Prófaðu áður en þú virkjar síuna. **Taka upp raddsýni** → **Prófa hljóðnema** → **Aðeins mín rödd**. Raddsniðið er á þessari tölvu. Sían eykur álag á örgjörva og töf og getur hleypt öðrum röddum í gegn. `BepInEx/SaltyVoicePrivate/` · **Eyða raddsniði**.
+
+- **Thunderstore** · `speaker-v1.bin` · Taktu upp nýtt raddsýni eftir uppfærslu úr 0.9.x. Sían getur ekki aðskilið raddir þegar fleiri en einn tala í einu.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Aðeins mín rödd** → **Suðdeyfing** · **Nákvæmni greiningar**: 60%
 
 **F8 → Textastærð** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ Pakkanúmer endurtaka hverja 65536 ramma. Bil geta stafað af síun eða breytin
 
 Í Linux skaltu setja upp eftirfarandi verkfæri og nota skipanirnar hér að neðan. Stilltu umhverfisbreyturnar tvær ef leikurinn þinn og prófíllinn nota mismunandi leiðir. Prófin nota hermagögn.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

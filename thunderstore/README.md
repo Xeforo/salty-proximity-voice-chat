@@ -6,7 +6,7 @@ Talk to nearby Vikings in Steam Valheim. Voices follow camera direction and fade
 
 ## Installation
 
-When upgrading, keep `BepInEx/config/salty.proximitychat.cfg`. Keep only one copy of the mod in `BepInEx/plugins`, including any copy under the old name `SaltyProximityChat`.
+When upgrading, keep `BepInEx/config/salty.proximitychat.cfg`. Remove the old plugin folder, including any copy named `SaltyProximityChat`. This clears obsolete libraries and models. Keep one copy of the mod in `BepInEx/plugins`.
 
 Install with r2modman or Thunderstore Mod Manager on **each player's PC**. For manual installation, install [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/) and copy the ZIP's `BepInEx` folder into your game directory. Remove previous manual copies of the plugin before installing via a manager.
 
@@ -24,9 +24,11 @@ Steam players only. Use a world with crossplay disabled. Voice travels directly 
 
 Use **F8 → Microphone → Transmission → Push to talk** to use **V** only while held. In **Audio**, adjust volume, range and acoustics, or run the stereo test with headphones. Use **Players** for individual volume and mute, and **Controls** for key bindings and indicators.
 
-**F8 → Microphone → Noise suppression** uses local RNNoise by default (60%, 20 ms delay, Windows/Proton and Linux x86-64). Uncheck RNNoise for the original filter (5 ms). Set it to 0% to bypass both. Recalibrate voice activation after adjusting the filter. Use **− / +** at the top of the panel to adjust text size (90–120%).
+**F8 → Microphone → Noise suppression** uses the built-in spectral filter (60% by default, 5 ms delay). Set it to 0% to turn it off. Recalibrate voice activation after adjusting the filter. Use **− / +** at the top of the panel to adjust text size (90–120%).
 
-**F8 → Special → Only my voice** (experimental, off by default). Record a six-second sample in a quiet room and test with headphones. Isolation adds CPU load and delay and can miss words or pass other voices. Keep `BepInEx/SaltyVoicePrivate/` private. Delete your profile from Special.
+**F8 → Special → Only my voice** (experimental, off by default). Record six seconds of normal speech in a quiet room and test with headphones. Start at 60% strictness. Lower it if you lose words. This version compares pitch and timbre on your PC. It can reduce other speakers between your turns, but cannot separate overlapping voices. It adds 80 ms of lookahead plus processing time. Other voices may still be audible.
+
+**Upgrading from 0.9.x?** Record a new sample. This edition uses `BepInEx/SaltyVoicePrivate/speaker-v1.bin`. If isolation is enabled without a valid profile, transmission stops until you record one or disable isolation. **Delete profile** removes this edition’s file. Keep the entire folder private, including any previous `voice-v1.bin`.
 
 ## Privacy
 
@@ -52,14 +54,16 @@ AllowShout = true
 
 Мод нужен каждому участнику разговора. **По умолчанию микрофон открыт**: F9 отключает передачу, F10 заглушает собеседников, F8 открывает настройки. Чтобы передавать звук, только пока удерживаете V, выберите **Микрофон → Передача голоса → По удержанию**. Удерживайте B для дальнего зова. Зов передаёт примерные координаты, даже если вы скрыты на карте. Выделенный сервер с модом может ограничить радиус и отключить зов для совместимых клиентов.
 
-**F8 → Особое → Только мой голос** — экспериментальный режим, по умолчанию выключен. Запишите 6 секунд речи в тихой комнате и проверьте результат в наушниках. Изоляция увеличивает нагрузку на процессор и задержку, иногда пропускает чужой голос или обрезает слова. Не публикуйте файлы из `BepInEx/SaltyVoicePrivate/`. Удалить профиль можно на вкладке «Особое».
+**F8 → Особое → Только мой голос** — экспериментальный режим, по умолчанию выключен. Запишите 6 секунд обычной речи в тишине и проверьте результат в наушниках. Начните со строгости 60%. Если пропадают слова, уменьшите её. Фильтр сравнивает тембр и высоту голоса и приглушает чужие реплики в паузах. Одновременную речь двух людей он разделить не может. Для анализа нужно 80 мс звука плюс время обработки.
+
+**После перехода с 0.9.x запишите образец заново.** Пока изоляция включена и нет подходящего профиля, передача блокируется. Кнопка «Удалить профиль» удаляет `speaker-v1.bin` этой сборки. Не публикуйте файлы из `BepInEx/SaltyVoicePrivate/`, включая прежний `voice-v1.bin`.
 
 [Русская инструкция и исходники](https://github.com/Xeforo/salty-proximity-voice-chat) · [Report an issue](https://github.com/Xeforo/salty-proximity-voice-chat/issues)
 
-**F8 → Микрофон → Шумоподавление** использует локальную нейросеть RNNoise (60%, задержка 20 мс). Снимите флажок для прежнего фильтра (5 мс). При 0% оба фильтра отключены. Кнопки **− / +** вверху окна меняют размер текста от 90 до 120%.
+**F8 → Микрофон → Шумоподавление** использует встроенный спектральный фильтр (60%, задержка 5 мс). При 0% он отключён. Кнопки **− / +** вверху окна меняют размер текста от 90 до 120%.
 
 ## License
 
 SaltyProximityVoiceChat is distributed under the [GNU Affero General Public License v3.0 only](https://github.com/Xeforo/salty-proximity-voice-chat/blob/main/LICENSE) (`AGPL-3.0-only`). [Source code and build scripts](https://github.com/Xeforo/salty-proximity-voice-chat).
 
-Uses [Concentus](https://github.com/lostromb/concentus) for Opus audio and [RNNoise](https://github.com/xiph/rnnoise) for noise reduction. Local voice isolation uses VoxLock, CAM++ and ONNX Runtime. See the included licenses and `Focus/FOCUS.txt`. Code and icon created with AI assistance.
+This package contains two managed .NET assemblies: the mod and [Concentus for Opus audio](https://github.com/lostromb/concentus/tree/0043b77835c7e9d75aacb426fdb39f4ce5c5cc89/CSharp/Concentus). [The build script](https://github.com/Xeforo/salty-proximity-voice-chat/blob/main/build.sh) builds both from source with `./build.sh --thunderstore`. The mod uses `src/*.cs` and `src/managed/*.cs`. On Unix it calls the system `chmod` to make your voice profile readable and writable only by you. There are no bundled native libraries, model files or runtime downloads. See `LICENSE` and `LICENSE-Concentus.txt` next to the DLLs. Code and icon created with AI assistance.

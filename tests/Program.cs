@@ -239,10 +239,23 @@ for (int i = 0; i < 3; i++)
 }
 renderShort(tenMs, 1);
 if (tenMs[200] == 0) throw new Exception("Short burst stranded");
-for (int i = 0; i < 11; i++) shortBurst.Push(i == 0 ? pcm : new short[240], i == 0);
+// Three frames already buffered, then 160 ms of speech arrive in one update.
+// An alternating signal catches both lost onsets and shifted frame boundaries.
+var gapFrame = new short[240];
+for (int batch = 0; batch < 3; batch++)
+{
+    for (int i = 0; i < 19; i++) shortBurst.Push(i % 2 == 0 ? pcm : gapFrame, i == 0);
+    for (int i = 0; i < 19; i++)
+    {
+        renderShort(tenMs, 1);
+        if ((Math.Abs(tenMs[200]) > .1f) != (i % 2 == 0)) throw new Exception("Trimmed or shifted capture batch");
+    }
+}
+// An unbounded backlog would make the voice increasingly late.
+for (int i = 0; i < 100; i++) shortBurst.Push(i < 60 ? pcm : gapFrame, i == 0);
 renderShort(tenMs, 1);
-if (tenMs[200] == 0) throw new Exception("Burst trimmed first syllable");
-Console.WriteLine("OK: short burst timeout and onset preservation across 40 ms packet batches");
+if (tenMs[200] != 0) throw new Exception("Stale speech after extended stall");
+Console.WriteLine("OK: short burst timeout, 160 ms capture batches, ring wrap and stale speech trimming");
 
 // Render a steady source, using the same game-thread gain and audio-thread callback as in Valheim.
 var walk = new Playback();

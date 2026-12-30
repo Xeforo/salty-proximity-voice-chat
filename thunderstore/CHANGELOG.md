@@ -1,3 +1,10 @@
+## 0.10.0
+
+- The Thunderstore package now ships two managed assemblies built from source: SaltyProximityVoiceChat and Concentus. Noise suppression uses the built-in 5 ms spectral filter. Native libraries and ONNX models are excluded.
+- **Only my voice** on Thunderstore now compares pitch and timbre locally. Record a new six-second sample in **F8 → Special** when switching from 0.9.x. Overlapping voices cannot be separated in this edition. An enabled filter with a missing or invalid profile blocks transmission.
+- Both editions identify the speaker before applying noise suppression. Buffered microphone frames survive short game stalls, and changing between a world call and local chat clears the buffer.
+- The separate manual archive retains RNNoise, VoxLock and CAM++. It supports existing profiles and can use more of a new recording for verification. A brief mismatch during a word no longer silences the entire signal. For quiet phrases the verifier also checks the microphone signal and can restore some volume to the separated voice.
+
 ## 0.9.6
 
 - Keep talking to players near your grave until you respawn. Both sides need 0.9.6 or later. Proximity, mute controls and server limits still apply. An open microphone stays open near listeners during the death screen.

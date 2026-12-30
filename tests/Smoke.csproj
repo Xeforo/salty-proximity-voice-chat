@@ -2,9 +2,11 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
+    <DefineConstants Condition="'$(Thunderstore)' == 'true'">$(DefineConstants);THUNDERSTORE</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityVoiceChat/Concentus.dll" />
+    <Reference Include="Concentus" HintPath="../obj/thunderstore/Concentus.dll" Condition="'$(Thunderstore)' == 'true'" />
+    <Reference Include="Concentus" HintPath="../dist/BepInEx/plugins/SaltyProximityVoiceChat/Concentus.dll" Condition="'$(Thunderstore)' != 'true'" />
     <Compile Include="../src/Playback.cs" />
     <Compile Include="../src/VoiceLanguage.cs" />
     <EmbeddedResource Include="../locales/*.tsv" LogicalName="voice.%(Filename)" />
@@ -13,7 +15,8 @@
     <Compile Include="../src/Diagnostics.cs" />
     <Compile Include="../src/Speech.cs" />
     <Compile Include="../src/NoiseSuppressor.cs" />
-    <Compile Include="../src/NeuralFilter.cs" />
+    <Compile Include="../src/native/*.cs" Condition="'$(Thunderstore)' != 'true'" />
+    <Compile Include="../src/managed/*.cs" Condition="'$(Thunderstore)' == 'true'" />
     <Compile Include="../src/VoiceFocus.cs" />
     <Compile Include="../src/VoicePoint.cs" />
     <Compile Include="../src/Shout.cs" />

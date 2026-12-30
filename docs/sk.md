@@ -35,9 +35,15 @@ Automatické nastavenie hlasitosti zosilňuje tichú reč a obmedzuje špičky. 
 
 **F8 → Mikrofón → Potlačenie šumu** · Tlmí stály hluk v pozadí, napríklad hučanie ventilátora. Predvolená hodnota: 60 %. Nastavením na 0 % filter vypnete.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Špeciálne** · Izolácia hlasu (experimentálna) (VoxLock + CAM++). Spustite záznam a čítajte nahlas 6 sekúnd v tichej miestnosti. Pred zapnutím vyskúšajte. **Nahrať vzorku** → **Vyskúšať mikrofón** → **Iba môj hlas**. Profil zostáva v tomto počítači. Filter zaťažuje procesor, zvyšuje oneskorenie a môže prepustiť cudzie hlasy. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Odstrániť profil**.
+**F8 → Špeciálne** · Izolácia hlasu (experimentálna). Spustite záznam a čítajte nahlas 6 sekúnd v tichej miestnosti. Pred zapnutím vyskúšajte. **Nahrať vzorku** → **Vyskúšať mikrofón** → **Iba môj hlas**. Profil zostáva v tomto počítači. Filter zaťažuje procesor, zvyšuje oneskorenie a môže prepustiť cudzie hlasy. `BepInEx/SaltyVoicePrivate/` · **Odstrániť profil**.
+
+- **Thunderstore** · `speaker-v1.bin` · Po prechode z verzie 0.9.x nahrajte novú vzorku. Filter nedokáže oddeliť hlasy ľudí, ktorí hovoria súčasne.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Iba môj hlas** → **Potlačenie šumu** · **Prísnosť overenia**: 60%
 
 **F8 → Veľkosť textu** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ python3 analyze.py SESSION_A SESSION_B
 
 V systéme Linux nainštalujte nasledujúce nástroje a použite nižšie uvedené príkazy. Nastavte dve premenné prostredia, ak vaša hra a profil používajú rôzne cesty. Testy využívajú simulované dáta.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

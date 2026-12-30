@@ -8,7 +8,7 @@ Install the mod on each player's computer. Use the Steam version of Valheim with
 
 Close the game. In r2modman, install BepInExPack Valheim, then install the mod from the catalogue or import the `*-Thunderstore.zip` package through **Settings → Import local mod**. Use **Start modded**. For a manual installation, install BepInEx first, then extract `SaltyProximityVoiceChat.zip` into the game directory or the modded profile root.
 
-Keep `BepInEx/config/salty.proximitychat.cfg` when upgrading. Keep only one copy of the mod in `BepInEx/plugins`, including any copy under the old name `SaltyProximityChat`.
+Keep `BepInEx/config/salty.proximitychat.cfg` when upgrading. Delete the old mod folder from `BepInEx/plugins`, including any copy named `SaltyProximityChat`, to clear obsolete libraries and models. Install only one edition.
 
 **The interface follows Valheim’s language. The microphone is open by default:** it sends microphone audio, including background noise, when a compatible player is in range (up to 60 m by default). Press **F9** to stop transmitting.
 
@@ -35,11 +35,14 @@ Automatic volume adjustment boosts quiet speech and limits peaks. Reduce the gai
 
 **F8 → Microphone → Noise suppression** · Reduces steady background noise, especially during pauses, and softens some keyboard clicks. Default: 60%. Set to 0% to turn it off.
 
-**RNNoise** (default, 20 ms) runs locally on Windows/Proton and Linux x86-64. Uncheck it for the original filter (5 ms). A disabled checkbox indicates fallback to that filter. At 0% both are bypassed. Recalibrate voice activation after changing filters.
+Thunderstore uses the built-in spectral filter (5 ms). The full manual archive also offers **RNNoise** (default, 20 ms) on Windows/Proton and Linux x86-64. Uncheck it for the spectral filter. A disabled checkbox indicates fallback to that filter. Recalibrate voice activation after changing filters.
 
-**F8 → Special → Only my voice** (experimental, off by default). Select **Record sample** and read aloud for 6 seconds in a quiet room. Use **Test microphone** with headphones before enabling. The local test on this tab always uses isolation. A successful recording replaces the profile. A lower strictness helps with missing words. At 0% CAM++ verification is off and VoxLock still separates voices. Noise suppression is a separate control.
+**F8 → Special → Only my voice** (experimental, off by default). Select **Record sample** and speak naturally for 6 seconds in a quiet room. A successful recording replaces the profile. Use **Test microphone** with headphones before enabling. The local test on this tab always uses isolation. Start at 60% strictness and lower it if you lose words. Both editions identify the speaker locally before applying noise suppression.
 
-Isolation increases CPU use and latency and may let other voices through. It applies to world calls too. Transmission stops on model failure or if isolation is enabled without a profile. Record again or turn off isolation to resume. **Delete profile** removes `BepInEx/SaltyVoicePrivate/voice-v1.bin`. This unencrypted file contains sensitive voice features including spectral information. Keep it private. No raw recording is saved.
+- **Thunderstore** (`*-Thunderstore.zip`): record a new sample after switching from 0.9.x or the full edition. The filter compares pitch and timbre with `speaker-v1.bin` and uses 80 ms of lookahead. It can reduce other speakers during pauses but cannot separate overlapping voices. At 0% it uses the most permissive matching threshold.
+- **Full manual archive** (`SaltyProximityVoiceChat.zip`): keep the `Focus` folder next to the mod DLL. VoxLock separates voices with 24 ms of model delay. CAM++ verifies the speaker over multiple windows. At 0% strictness only CAM++ is disabled. Your old `voice-v1.bin` still works. Record again to let verification use more of your sample.
+
+Both editions process 40 ms blocks, increasing CPU use and delay. Isolation applies to world calls too. It can miss words or pass other voices. With isolation enabled, a missing or invalid profile or filter failure blocks transmission. Record again or turn off isolation to resume. **Delete profile** removes only this edition’s file in `BepInEx/SaltyVoicePrivate/`. Keep the entire folder private. It contains unencrypted voice features. No raw recording is saved.
 
 **F8 → Text size** · − / + · 90–120%
 
@@ -137,11 +140,20 @@ Packet numbers repeat every 65536 frames. Gaps can be caused by filtering or cha
 
 Run the commands below from the project directory on Linux. `./build.sh` uses the normal Steam path and the r2modman **Default** profile unless you override them. The tests use simulated data outside Unity.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+Thunderstore only, including the managed Opus codec built from pinned source:
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+Both archives and the tests for the full edition (also requires Zig 0.13.0 and tar):
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

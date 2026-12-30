@@ -35,9 +35,15 @@
 
 **F8 → 麥克風 → 麥克風降噪** · 減弱風扇聲等持續的背景噪音。預設為 60%，設為 0% 即可關閉降噪。
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → 特殊** · 人聲分離（實驗性） (VoxLock + CAM++). 開始錄音後，在安靜的環境中朗讀 6 秒。啟用前請先測試。 **錄製樣本** → **測試麥克風** → **只保留我的聲音**. 聲紋只儲存在本機。此功能會增加處理器負載和延遲，其他人的聲音仍有可能傳出。 `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **刪除聲紋**.
+**F8 → 特殊** · 人聲分離（實驗性）. 開始錄音後，在安靜的環境中朗讀 6 秒。啟用前請先測試。 **錄製樣本** → **測試麥克風** → **只保留我的聲音**. 聲紋只儲存在本機。此功能會增加處理器負載和延遲，其他人的聲音仍有可能傳出。 `BepInEx/SaltyVoicePrivate/` · **刪除聲紋**.
+
+- **Thunderstore** · `speaker-v1.bin` · 從 0.9.x 升級後，請重新錄製樣本。多人同時說話時，濾波器無法分離各自的聲音。
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**只保留我的聲音** → **麥克風降噪** · **驗證嚴格度**: 60%
 
 **F8 → 文字大小** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ python3 analyze.py SESSION_A SESSION_B
 
 在 Linux 上，安裝以下工具並使用以下命令。如果您的遊戲和設定檔使用不同的路徑，請設定兩個環境變數。測試使用模擬數據。
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

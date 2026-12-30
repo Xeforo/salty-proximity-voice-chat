@@ -21,7 +21,7 @@ namespace SaltyProximityVoiceChat
         int strictness;
         VoiceFocus focus;
         string FocusDirectory => Path.Combine(Path.GetDirectoryName(Info.Location), "Focus");
-        string ProfilePath => Path.Combine(BepInEx.Paths.BepInExRootPath, "SaltyVoicePrivate", "voice-v1.bin");
+        string ProfilePath => Path.Combine(BepInEx.Paths.BepInExRootPath, "SaltyVoicePrivate", FocusModel.ProfileName);
         bool neural;
         ConfigEntry<bool> wallSetting, reverbSetting, hudSetting, markerSetting, muteSetting, deafSetting, autoLevelSetting;
         Mode mode;
@@ -55,10 +55,13 @@ namespace SaltyProximityVoiceChat
             gainSetting = Config.Bind("Voice", "Gain", 4f, "Input multiplier");
             autoLevelSetting = Config.Bind("Voice", "AutoLevel", true, "Lift soft speech and control microphone peaks before encoding");
             suppressionSetting = Config.Bind("Voice", "NoiseSuppression", 60, "Microphone noise reduction, 0 (off) to 100 percent");
-            neuralSetting = Config.Bind("Voice", "RNNoise", true, "Use local RNNoise (20 ms) instead of the spectral filter (5 ms)");
-            neural = neuralSetting.Value;
+            if (FocusModel.HasNeuralFilter)
+            {
+                neuralSetting = Config.Bind("Voice", "RNNoise", true, "Use local RNNoise (20 ms) instead of the spectral filter (5 ms)");
+                neural = neuralSetting.Value;
+            }
             focusSetting = Config.Bind("Voice", "VoiceIsolation", false, "Experimental local voice isolation. Requires a personal profile in F8.");
-            strictSetting = Config.Bind("Voice", "VoiceStrictness", 60, "Additional speaker verification, 0 (off) to 100 percent");
+            strictSetting = Config.Bind("Voice", "VoiceStrictness", 60, "Speaker verification, 0 (most permissive) to 100 percent");
             focusEnabled = focusSetting.Value;
             strictness = Mathf.Clamp(strictSetting.Value, 0, 100);
             textSizeSetting = Config.Bind("Voice", "TextSize", 100, "Voice UI text size in percent, 90 to 120");
@@ -103,7 +106,7 @@ namespace SaltyProximityVoiceChat
                 volumeSetting.Value = volume; gainSetting.Value = gain;
                 autoLevelSetting.Value = autoLevel;
                 suppressionSetting.Value = suppression; textSizeSetting.Value = textSize;
-                neuralSetting.Value = neural;
+                if (neuralSetting != null) neuralSetting.Value = neural;
                 focusSetting.Value = focusEnabled; strictSetting.Value = strictness;
                 bufferSetting.Value = buffer; thresholdSetting.Value = threshold; tailSetting.Value = tail;
                 wallSetting.Value = walls; reverbSetting.Value = reverb;

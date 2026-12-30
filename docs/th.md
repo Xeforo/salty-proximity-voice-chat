@@ -35,9 +35,15 @@
 
 **F8 → ไมโครโฟน → ลดเสียงรบกวน** · ลดเสียงรบกวนที่ดังต่อเนื่อง เช่น เสียงพัดลม ค่าเริ่มต้นคือ 60% ตั้งเป็น 0% เพื่อปิด
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → พิเศษ** · แยกเสียงพูด (ทดลอง) (VoxLock + CAM++). เริ่มบันทึกแล้วอ่านออกเสียงในที่เงียบ 6 วินาที ทดสอบก่อนเปิดใช้ **บันทึกตัวอย่าง** → **ทดสอบไมโครโฟน** → **เฉพาะเสียงของฉัน**. โปรไฟล์จะอยู่ในคอมพิวเตอร์เครื่องนี้เท่านั้น ตัวกรองเพิ่มภาระให้ซีพียูและเพิ่มความหน่วง เสียงคนอื่นอาจยังลอดเข้ามาได้ `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **ลบโปรไฟล์**.
+**F8 → พิเศษ** · แยกเสียงพูด (ทดลอง). เริ่มบันทึกแล้วอ่านออกเสียงในที่เงียบ 6 วินาที ทดสอบก่อนเปิดใช้ **บันทึกตัวอย่าง** → **ทดสอบไมโครโฟน** → **เฉพาะเสียงของฉัน**. โปรไฟล์จะอยู่ในคอมพิวเตอร์เครื่องนี้เท่านั้น ตัวกรองเพิ่มภาระให้ซีพียูและเพิ่มความหน่วง เสียงคนอื่นอาจยังลอดเข้ามาได้ `BepInEx/SaltyVoicePrivate/` · **ลบโปรไฟล์**.
+
+- **Thunderstore** · `speaker-v1.bin` · เมื่ออัปเกรดจาก 0.9.x ให้บันทึกตัวอย่างเสียงใหม่ ตัวกรองไม่สามารถแยกเสียงของคนที่พูดพร้อมกันได้
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**เฉพาะเสียงของฉัน** → **ลดเสียงรบกวน** · **ความเข้มงวดในการตรวจสอบ**: 60%
 
 **F8 → ขนาดข้อความ** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ python3 analyze.py SESSION_A SESSION_B
 
 บน Linux ให้ติดตั้งเครื่องมือต่อไปนี้และใช้คำสั่งด้านล่าง ตั้งค่าตัวแปรสภาพแวดล้อมทั้งสองหากเกมและโปรไฟล์ของคุณใช้เส้นทางต่างกัน การทดสอบใช้ข้อมูลจำลอง
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

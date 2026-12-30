@@ -7,10 +7,58 @@ static class NoiseTests
 {
     static double Db(double power) => 10 * Math.Log10(power);
 
+    static void CheckIsolationPath(INoiseFilter neural)
+    {
+        var leveler = new MicLeveler { Neural = neural };
+        var stereo = new float[960];
+        for (int i = 0; i < stereo.Length; i += 4)
+        {
+            stereo[i] = .08f; stereo[i + 1] = -.02f;
+            stereo[i + 2] = .12f; stereo[i + 3] = .02f;
+        }
+        leveler.Downmix(stereo);
+        if (stereo.Take(240).Any(x => Math.Abs(x - .05f) > 1e-6f) || Math.Abs(leveler.InputRms - .05f) > 1e-6f)
+            throw new Exception("Enrollment did not get raw mono");
+
+        // Exactly the 24 kHz mono frames returned by VoiceFocus.Pop.
+        var frame = new float[240];
+        var pcm = new short[240];
+        int lag = neural == null ? 120 : 480;
+        for (int n = 0; n < 4; n++)
+        {
+            Array.Clear(frame);
+            if (n == 0) frame[30] = .2f;
+            leveler.Suppress(frame, 5);
+            leveler.Level(frame, pcm, 1, false);
+            if (!float.IsFinite(leveler.FilteredRms)) throw new Exception("Invalid isolated audio");
+            if (n == lag / 240 ? pcm[30 + lag % 240] < 3500 : leveler.Peak > 500)
+                throw new Exception("Post-isolation filter alignment");
+        }
+        Array.Fill(frame, .12f);
+        leveler.Suppress(frame, 60);
+        Array.Fill(frame, .06f);
+        leveler.Suppress(frame, 0);
+        if (frame.Any(x => x != .06f)) throw new Exception("Post-isolation bypass");
+        for (int i = 0; i < 4; i++)
+        {
+            Array.Clear(frame);
+            leveler.Suppress(frame, 60);
+            if (frame.Any(x => x != 0)) throw new Exception("Stale isolated audio on re-enable");
+        }
+        leveler.Reset();
+        Console.WriteLine($"OK: raw stereo downmix, post-isolation filter at 24 kHz, {lag / 24} ms, bypass and reset");
+    }
+
     static void CheckNeural()
     {
         string directory = System.IO.Path.Combine(AppContext.BaseDirectory, "../../../../dist/BepInEx/plugins/SaltyProximityVoiceChat");
-        using var neural = new NeuralFilter(directory);
+        using var neural = FocusModel.CreateFilter(directory);
+        CheckIsolationPath(neural);
+        if (!FocusModel.HasNeuralFilter)
+        {
+            if (neural != null) throw new Exception("Unexpected native audio dependency");
+            return;
+        }
         var leveler = new MicLeveler { Neural = neural };
         var frame = new float[480];
         var stereo = new float[960];

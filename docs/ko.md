@@ -35,9 +35,15 @@
 
 **F8 → 마이크 → 소음 억제** · 팬 소리처럼 일정하게 들리는 배경 소음을 줄입니다. 기본값은 60%이며 0%로 설정하면 꺼집니다.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → 특수** · 목소리 분리 (실험 기능) (VoxLock + CAM++). 조용한 곳에서 녹음을 시작하고 6초 동안 소리 내어 읽으세요. 켜기 전에 테스트하세요. **음성 샘플 녹음** → **마이크 테스트** → **내 목소리만**. 프로필은 이 컴퓨터에만 저장됩니다. CPU 부하와 지연이 늘어나며 다른 사람의 목소리가 들릴 수 있습니다. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **프로필 삭제**.
+**F8 → 특수** · 목소리 분리 (실험 기능). 조용한 곳에서 녹음을 시작하고 6초 동안 소리 내어 읽으세요. 켜기 전에 테스트하세요. **음성 샘플 녹음** → **마이크 테스트** → **내 목소리만**. 프로필은 이 컴퓨터에만 저장됩니다. CPU 부하와 지연이 늘어나며 다른 사람의 목소리가 들릴 수 있습니다. `BepInEx/SaltyVoicePrivate/` · **프로필 삭제**.
+
+- **Thunderstore** · `speaker-v1.bin` · 0.9.x에서 업그레이드한 후 샘플을 다시 녹음하세요. 여러 사람이 동시에 말하면 목소리를 분리할 수 없습니다.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**내 목소리만** → **소음 억제** · **검증 엄격도**: 60%
 
 **F8 → 글자 크기** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ python3 analyze.py SESSION_A SESSION_B
 
 Linux에서는 다음 도구를 설치하고 아래 명령을 사용합니다. 게임과 프로필이 다른 경로를 사용하는 경우 두 가지 환경 변수를 설정하세요. 테스트에서는 시뮬레이션된 데이터를 사용합니다.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

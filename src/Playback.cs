@@ -6,7 +6,9 @@ namespace SaltyProximityVoiceChat
     // One producer on the game thread, one consumer on Unity's mixer thread.
     public sealed class Playback : MonoBehaviour
     {
-        const int Capacity = 4096;
+        // 80 ms maximum prebuffer, 20 ms adaptive headroom and up to
+        // four 40 ms isolation blocks delivered by one game update.
+        const int Burst = 160 * 24, Capacity = 100 * 24 + Burst;
         readonly short[] samples = new short[Capacity];
         int head, count, startup, waited;
         int target, fade, fadeLength;
@@ -56,10 +58,9 @@ namespace SaltyProximityVoiceChat
                     waited = 0;
                     if (measure) firstPush = Diagnostics.Tick;
                 }
-                // Discard stale audio after a game or network stall.
-                // Two 40 ms isolation bursts may land between adjacent mixer
-                // callbacks. Allow that jitter without raising the startup delay.
-                if (count + frame.Length > Math.Min(Capacity, target + 2160))
+                // Allow a capture batch without raising the startup delay.
+                // Trim stale audio after a longer game or network stall.
+                if (count + frame.Length > Math.Min(Capacity, target + Burst))
                 {
                     // Dropping straight to the startup threshold used to trigger repeated
                     // starvation when microphone frames arrived in 40–60 ms bursts.

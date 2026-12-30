@@ -492,7 +492,7 @@ namespace SaltyProximityVoiceChat
                 var sample = mic?.Sample;
                 bool busy = enrolling || focus != null && !focus.Ready && focus.Failure == null;
                 status.text = sample != null ? T("Speak") + " · " + Measure((sample.Recording.Length - sample.Count) / 16000f, "Seconds", "0.0") :
-                    busy ? "VoxLock..." : T(!exists ? "NoVoice" : focusFailed ? "FocusError" : "VoiceReady");
+                    busy ? T("Isolation") + "…" : T(!exists ? "NoVoice" : focusFailed ? "FocusError" : "VoiceReady");
                 status.color = exists && !focusFailed ? Sage : Caption;
                 progress.rectTransform.sizeDelta = new Vector2(sample == null ? 0 : 720f * sample.Count / sample.Recording.Length, 10);
                 enable.interactable = !testing && !enrolling && (exists || focusEnabled);
@@ -527,14 +527,17 @@ namespace SaltyProximityVoiceChat
                 if (mic?.Calibration != null) StopTest();
                 suppression = (int)x;
             });
-            bool available = mic?.Filter != null;
-            var engine = CheckBox(736, 116, () => available && neural, () =>
+            if (FocusModel.HasNeuralFilter)
             {
-                StopTest();
-                neural = !neural;
-            });
-            engine.interactable = available;
-            Text(engine.transform, "RNNoise", 36, 0, 100, 40, 14, systemText: true).color = available ? Caption : Color.gray;
+                bool available = mic?.Filter != null;
+                var engine = CheckBox(736, 116, () => available && neural, () =>
+                {
+                    StopTest();
+                    neural = !neural;
+                });
+                engine.interactable = available;
+                Text(engine.transform, "RNNoise", 36, 0, 100, 40, 14, systemText: true).color = available ? Caption : Color.gray;
+            }
             Switch(T("Level"), 156, () => autoLevel, () => autoLevel = !autoLevel);
 
             Section("Tests", 196);
@@ -722,7 +725,7 @@ namespace SaltyProximityVoiceChat
             string incomingMuted = deaf ? "\n" + T("Deaf") : "";
             if (muted) return T("Muted") + incomingMuted;
             if (focusEnabled && focusFailed) return T("FocusError");
-            if (focusEnabled && (enrolling || focus?.Ready != true)) return "VoxLock...";
+            if (focusEnabled && (enrolling || focus?.Ready != true)) return T("Isolation") + "…";
             if (micFailed) return T("Signal") + incomingMuted;
             if (shout.Active)
                 return T("Call") + " · " + Measure(Mathf.Max(0, Mathf.CeilToInt(shout.EndsAt - now)), "Seconds") + "\n" + T("World") + ": " + worldListeners;

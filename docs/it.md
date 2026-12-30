@@ -35,9 +35,15 @@ La regolazione automatica del volume migliora il parlato a bassa voce e limita i
 
 **F8 → Microfono → Riduzione del rumore** · Attenua i rumori costanti, come quello di una ventola. Valore predefinito: 60%. Imposta 0% per disattivarla.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Speciale** · Isolamento vocale (sperimentale) (VoxLock + CAM++). Avvia la registrazione e leggi ad alta voce per 6 secondi in silenzio. Prova prima di attivare. **Registra campione** → **Prova il microfono** → **Solo la mia voce**. Il profilo resta sul computer. Il filtro aumenta il carico della CPU e la latenza e può lasciar passare altre voci. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Elimina profilo**.
+**F8 → Speciale** · Isolamento vocale (sperimentale). Avvia la registrazione e leggi ad alta voce per 6 secondi in silenzio. Prova prima di attivare. **Registra campione** → **Prova il microfono** → **Solo la mia voce**. Il profilo resta sul computer. Il filtro aumenta il carico della CPU e la latenza e può lasciar passare altre voci. `BepInEx/SaltyVoicePrivate/` · **Elimina profilo**.
+
+- **Thunderstore** · `speaker-v1.bin` · Dopo il passaggio dalla versione 0.9.x, registra un nuovo campione. Il filtro non può separare le voci sovrapposte.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Solo la mia voce** → **Riduzione del rumore** · **Rigore del controllo**: 60%
 
 **F8 → Dimensione testo** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ I numeri dei pacchetti si ripetono ogni 65536 frame. Gli spazi vuoti possono ess
 
 Su Linux, installa i seguenti strumenti e utilizza i comandi seguenti. Imposta le due variabili di ambiente se il tuo gioco e il tuo profilo utilizzano percorsi diversi. I test utilizzano dati simulati.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

@@ -35,9 +35,15 @@ Automatyczna regulacja głośności wzmacnia cichą mowę i ogranicza szczyty. Z
 
 **F8 → Mikrofon → Redukcja szumów** · Tłumi stałe odgłosy tła, np. szum wentylatora. Domyślnie: 60%. Ustaw 0%, aby wyłączyć filtr.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Specjalne** · Izolacja głosu (eksperymentalna) (VoxLock + CAM++). Rozpocznij nagrywanie i czytaj na głos przez 6 sekund w ciszy. Przetestuj przed włączeniem. **Nagraj próbkę** → **Sprawdź mikrofon** → **Tylko mój głos**. Profil pozostaje na tym komputerze. Filtr obciąża procesor, dodaje opóźnienie i może przepuszczać inne głosy. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Usuń profil**.
+**F8 → Specjalne** · Izolacja głosu (eksperymentalna). Rozpocznij nagrywanie i czytaj na głos przez 6 sekund w ciszy. Przetestuj przed włączeniem. **Nagraj próbkę** → **Sprawdź mikrofon** → **Tylko mój głos**. Profil pozostaje na tym komputerze. Filtr obciąża procesor, dodaje opóźnienie i może przepuszczać inne głosy. `BepInEx/SaltyVoicePrivate/` · **Usuń profil**.
+
+- **Thunderstore** · `speaker-v1.bin` · Po przejściu z wersji 0.9.x nagraj nową próbkę głosu. Filtr nie rozdziela głosów osób mówiących jednocześnie.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Tylko mój głos** → **Redukcja szumów** · **Rygor weryfikacji**: 60%
 
 **F8 → Rozmiar tekstu** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ Numery pakietów powtarzają się co 65536 ramek. Luki mogą być spowodowane fi
 
 W systemie Linux zainstaluj następujące narzędzia i użyj poniższych poleceń. Ustaw dwie zmienne środowiskowe, jeśli Twoja gra i profil korzystają z różnych ścieżek. W testach wykorzystywane są symulowane dane.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

@@ -17,7 +17,7 @@ namespace SaltyProximityVoiceChat
         int lastPosition;
         internal readonly Speech Speech = new Speech();
         readonly MicLeveler leveler = new MicLeveler();
-        internal NeuralFilter Filter { get; private set; }
+        internal INoiseFilter Filter { get; private set; }
         internal bool UseNeural;
         internal bool AutoLevel;
         internal int Suppression;
@@ -43,8 +43,8 @@ namespace SaltyProximityVoiceChat
 
         internal void LoadFilter(string directory)
         {
-            Filter = new NeuralFilter(directory);
-            log?.Log("rnnoise_ready");
+            Filter = FocusModel.CreateFilter(directory);
+            if (Filter != null) log?.Log("rnnoise_ready");
         }
 
         internal void Start(string name)
@@ -97,12 +97,14 @@ namespace SaltyProximityVoiceChat
             if (position < 0 || Time.realtimeSinceStartup - lastProgress > 2)
                 throw new InvalidOperationException("No microphone samples");
             int available = (position - cursor + clip.samples) % clip.samples;
-            if (available > 2880)
+            // A short Unity hitch must not reset the separator in mid-word.
+            int limit = Focus != null || Sample != null ? 7680 : 2880;
+            if (available > limit)
             {
-                log?.Log("capture_skip", a: available - 2880);
+                log?.Log("capture_skip", a: available - limit);
                 Focus?.Reset();
                 leveler.Reset();
-                available = 2880;
+                available = limit;
                 cursor = (position - available + clip.samples) % clip.samples;
             }
             while (available >= 480)
@@ -112,13 +114,22 @@ namespace SaltyProximityVoiceChat
                 if (!clip.GetData(input, cursor)) throw new InvalidOperationException("Microphone read failed");
                 cursor = (cursor + 480) % clip.samples;
                 available -= 480;
+                if (Sample != null || (Focus != null && Calibration == null))
+                {
+                    leveler.Downmix(input);
+                    if (Sample != null) Sample.Add(input);
+                    else Focus.Push(input, Strictness);
+                    continue;
+                }
                 leveler.Filter(input, Suppression);
-                if (Sample != null) { Sample.Add(input); continue; }
-                if (Focus != null && Calibration == null) { Focus.Push(input, Strictness); continue; }
                 Encode(input, packet, offset, send, read, available);
             }
             if (Sample != null || Calibration != null || Focus == null) return;
-            while (Focus.Pop(isolated)) Encode(isolated, packet, offset, send, Diagnostics.Tick, 0);
+            while (Focus.Pop(isolated))
+            {
+                leveler.Suppress(isolated, Suppression);
+                Encode(isolated, packet, offset, send, Diagnostics.Tick, 0);
+            }
         }
 
         void Encode(float[] frame, byte[] packet, int offset, Action<int> send, long read, int available)

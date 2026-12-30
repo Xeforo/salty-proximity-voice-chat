@@ -37,7 +37,7 @@ namespace SaltyProximityVoiceChat
         }
     }
 
-    internal sealed class NeuralFilter : IDisposable
+    internal sealed class NeuralFilter : INoiseFilter
     {
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int FrameSize();
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate IntPtr Create(IntPtr model);
@@ -76,7 +76,7 @@ namespace SaltyProximityVoiceChat
             catch { Dispose(); throw; }
         }
 
-        internal void Reset()
+        public void Reset()
         {
             if (!active) return;
             if (init(state, IntPtr.Zero) != 0) throw new InvalidOperationException("RNNoise reset failed");
@@ -89,19 +89,35 @@ namespace SaltyProximityVoiceChat
         }
 
         // RNNoise expects mono at 48 kHz in signed PCM units.
-        internal void Process(float[] input, int percent)
+        public void Process(float[] input, int percent)
         {
             int channels = input.Length / Frame;
-            if (state == IntPtr.Zero || channels == 0 || input.Length % Frame != 0)
+            if (state == IntPtr.Zero || (input.Length != Block && (channels == 0 || input.Length % Frame != 0)))
                 throw new InvalidOperationException("Invalid RNNoise capture frame");
-            for (int i = 0, k = 0; i < Frame; i++)
+            if (input.Length == Block)
             {
-                float sum = 0;
-                for (int c = 0; c < channels; c++) sum += input[k++];
-                mono[i] = sum * (32768f / channels);
+                // VoiceFocus returns 24 kHz mono. Interpolate continuously
+                // across blocks; the spectral branch already accepts 24 kHz.
+                float last = active ? mono[Frame-1] : 0;
+                for (int i = 0; i < Block; i++)
+                {
+                    float sample = input[i] * 32768;
+                    mono[2*i] = (last + sample) * .5f;
+                    mono[2*i+1] = last = sample;
+                    detail[i] = input[i];
+                }
+            }
+            else
+            {
+                for (int i = 0, k = 0; i < Frame; i++)
+                {
+                    float sum = 0;
+                    for (int c = 0; c < channels; c++) sum += input[k++];
+                    mono[i] = sum * (32768f / channels);
+                    if (i % 2 == 1) detail[i/2] = (mono[i-1] + mono[i]) / 65536f;
+                }
             }
             run(state, clean, mono);
-            for (int i = 0; i < Block; i++) detail[i] = (mono[2 * i] + mono[2 * i + 1]) / 65536f;
             spectral.Process(detail, percent);
 
             // Preserve consonants when the residual background is already very

@@ -2,44 +2,15 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using System.Text;
 using System.Threading;
 
 namespace SaltyProximityVoiceChat
 {
-    // VoxLock conditioning tensors include a magnitude spectrum. Treat the
-    // whole profile as sensitive, even though no PCM or WAV is persisted.
-    internal sealed class FocusModel : IDisposable
+    // Both editions store only local voice features. Keep the two formats
+    // separate; a missing or invalid profile must never open the microphone.
+    internal sealed partial class FocusModel : IDisposable
     {
-        [UnmanagedFunctionPointer(CallingConvention.Winapi)] delegate IntPtr Api();
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate IntPtr Create(IntPtr api, byte[] enroll, byte[] chunk, byte[] verify);
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Profile(IntPtr state, float[] sample, [In, Out] byte[] bytes, int size);
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Run(IntPtr state, float[] input, [Out] float[] output, int reset, int strict, out float score);
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate void Free(IntPtr state);
         [DllImport("libc", EntryPoint = "chmod")] static extern int Chmod(string path, uint mode);
-        const int Bytes = (257 * 376 + 2 * 32 * 2 * 64 * 298 + 192) * 4;
-        readonly PluginLibrary runtime, library;
-        readonly Profile profile;
-        readonly Run run;
-        readonly Free free;
-        IntPtr state;
-
-        internal FocusModel(string directory)
-        {
-            byte[] FileName(string file) => Encoding.UTF8.GetBytes(Path.GetFullPath(Path.Combine(directory, file)) + "\0");
-            try
-            {
-                runtime = new PluginLibrary(directory, "salty_ort");
-                library = new PluginLibrary(directory, "salty_focus");
-                free = library.Resolve<Free>("focus_free");
-                run = library.Resolve<Run>("focus_process");
-                profile = library.Resolve<Profile>("focus_profile");
-                state = library.Resolve<Create>("focus_create")(runtime.Resolve<Api>("OrtGetApiBase")(),
-                    FileName("enroll.onnx"), FileName("chunk_int8.onnx"), FileName("camp.onnx"));
-                if (state == IntPtr.Zero) throw new InvalidOperationException("Voice isolation model");
-            }
-            catch { Dispose(); throw; }
-        }
 
         internal void Load(string path)
         {
@@ -52,39 +23,31 @@ namespace SaltyProximityVoiceChat
                 for (int i = 0; i < digest.Length; i++)
                     if (bytes[Bytes + i] != digest[i]) throw new InvalidDataException();
             }
-            if (profile(state, null, bytes, Bytes) != 0) throw new InvalidDataException();
+            ReadProfile(bytes);
         }
 
         internal void Enroll(float[] recording, string temp)
         {
-            // Choose the loudest continuous 3 s, ignoring short clicks.
-            const int length = 48000;
-            if (recording.Length < length) throw new InvalidDataException();
-            double sum = 0, best = 0;
-            int start = 0, active = 0, clipped = 0;
-            for (int i = 0; i < recording.Length; i++)
-            {
-                double Power(float v) => Math.Min(.01, v * v);
-                sum += Power(recording[i]);
-                if (i >= length) sum -= Power(recording[i - length]);
-                if (i >= length - 1 && sum > best) { start = i - length + 1; best = sum; }
-            }
-            var sample = new float[length];
-            Array.Copy(recording, start, sample, 0, length);
-            for (int i = 0; i < length; i += 320)
+            const int frames = 300; // 6 s in 20 ms frames
+            if (recording.Length != frames * 320) throw new InvalidDataException();
+            int active = 0, clipped = 0;
+            var levels = new float[frames];
+            for (int i = 0; i < frames; i++)
             {
                 double energy = 0;
-                for (int j = i; j < i + 320; j++)
+                for (int j = i * 320; j < (i + 1) * 320; j++)
                 {
-                    energy += sample[j] * sample[j];
-                    if (Math.Abs(sample[j]) >= .99f) clipped++;
+                    float v = recording[j];
+                    if (float.IsNaN(v) || float.IsInfinity(v)) throw new InvalidDataException();
+                    energy += v * v;
+                    if (Math.Abs(v) >= .99f) clipped++;
                 }
-                if (energy > .002f) active++;
+                levels[i] = (float)Math.Sqrt(energy / 320);
+                if (levels[i] > .0025f) active++;
             }
-            if (active < 65 || clipped > length / 50) throw new InvalidDataException();
+            if (active < 65 || clipped > recording.Length / 50) throw new InvalidDataException();
             var bytes = new byte[Bytes + 32];
-            if (profile(state, sample, bytes, Bytes) != 0) throw new InvalidOperationException("Voice enrollment");
-            Array.Clear(sample, 0, sample.Length);
+            WriteProfile(recording, levels, bytes);
             using (var hash = SHA256.Create()) hash.ComputeHash(bytes, 0, Bytes).CopyTo(bytes, Bytes);
             Directory.CreateDirectory(Path.GetDirectoryName(temp));
             using (var f = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
@@ -94,21 +57,6 @@ namespace SaltyProximityVoiceChat
                 f.Write(bytes, 0, bytes.Length);
             }
         }
-
-        internal float Process(float[] input, float[] output, bool reset, int strict)
-        {
-            if (input.Length != 640 || output.Length != 640 || state == IntPtr.Zero ||
-                run(state, input, output, reset ? 1 : 0, strict, out float score) != 0)
-                throw new InvalidOperationException("Voice isolation");
-            return score;
-        }
-
-        public void Dispose()
-        {
-            if (state != IntPtr.Zero) free(state);
-            state = IntPtr.Zero;
-            library?.Dispose(); runtime?.Dispose();
-        }
     }
 
     // One background worker per enabled microphone. Only Update owns capture,
@@ -117,10 +65,14 @@ namespace SaltyProximityVoiceChat
     {
         readonly object sync = new object();
         readonly string directory, path;
-        readonly float[] partial = new float[640], pending = new float[640], ready = new float[1920];
+        // Absorb a 160 ms capture batch or a slow inference. A queue slot is
+        // one 40 ms block; consuming a slot always preserves the other slots.
+        const int Slots = 6, Block = 640;
+        readonly float[] partial = new float[Block], pending = new float[Slots * Block], ready = new float[Slots * Block];
+        readonly int[] strengths = new int[Slots];
         readonly FocusResampler converter = new FocusResampler();
-        int filled, remaining, head, generation, strict;
-        bool queued, disposed;
+        int filled, remaining, head, generation, first, queued;
+        bool disposed, discontinuity;
         internal volatile bool Ready;
         internal volatile Exception Failure;
         internal volatile int Dropped;
@@ -153,29 +105,38 @@ namespace SaltyProximityVoiceChat
                             temp = null;
                         }
                     }
-                    var input = new float[640]; var output = new float[640];
+                    var input = new float[Block]; var output = new float[Block];
                     int previous = -1;
                     lock (sync) { if (disposed) return; Ready = true; }
                     while (true)
                     {
                         int route, strength;
+                        bool reset;
                         lock (sync)
                         {
-                            while (!disposed && !queued) Monitor.Wait(sync);
+                            while (!disposed && queued == 0) Monitor.Wait(sync);
                             if (disposed) return;
-                            route = generation; strength = strict;
-                            pending.CopyTo(input, 0); queued = false;
+                            route = generation; strength = strengths[first];
+                            reset = previous != route || discontinuity;
+                            discontinuity = false;
+                            Array.Copy(pending, first * Block, input, 0, Block);
+                            first = (first + 1) % Slots;
+                            queued--;
                         }
                         long start = Diagnostics.Tick;
-                        model.Process(input, output, previous != route, strength);
+                        model.Process(input, output, reset, strength);
                         previous = route;
                         lock (sync)
                         {
                             if (disposed) return;
                             if (generation != route) continue;
-                            if (remaining + 640 > ready.Length) { Dropped++; continue; }
+                            if (remaining + Block > ready.Length)
+                            {
+                                head = (head + Block) % ready.Length;
+                                remaining -= Block; last = 0; Dropped++;
+                            }
                             LastUs = Diagnostics.Since(start);
-                            output.CopyTo(ready, (head + remaining) % ready.Length); remaining += 640;
+                            output.CopyTo(ready, (head + remaining) % ready.Length); remaining += Block;
                         }
                     }
                 }
@@ -193,11 +154,18 @@ namespace SaltyProximityVoiceChat
             if (!Ready) return;
             converter.Convert(frame, partial, filled);
             filled += 160;
-            if (filled != 640) return;
+            if (filled != Block) return;
             lock (sync)
             {
-                if (queued) { generation++; Dropped++; head = remaining = 0; last = 0; }
-                partial.CopyTo(pending, 0); filled = 0; queued = true; strict = strength;
+                if (queued == Slots)
+                {
+                    first = (first + 1) % Slots; queued--; Dropped++;
+                    discontinuity = true;
+                }
+                int slot = (first + queued) % Slots;
+                partial.CopyTo(pending, slot * Block);
+                strengths[slot] = strength;
+                filled = 0; queued++;
                 Monitor.Pulse(sync);
             }
         }
@@ -224,7 +192,8 @@ namespace SaltyProximityVoiceChat
         {
             lock (sync)
             {
-                generation++; filled = remaining = head = 0; queued = false; last = 0;
+                generation++; filled = remaining = head = first = queued = 0; last = 0;
+                discontinuity = false;
                 converter.Reset();
             }
         }

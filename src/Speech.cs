@@ -4,13 +4,19 @@ namespace SaltyProximityVoiceChat
 {
     internal enum Mode { Hold, Toggle, Voice, Open }
 
+    internal interface INoiseFilter : IDisposable
+    {
+        void Reset();
+        void Process(float[] input, int percent);
+    }
+
     // Work on the 10 ms block already captured for Opus, before quantization.
     // Both calibration and the voice gate see the filtered signal before auto gain.
     internal sealed class MicLeveler
     {
         float current;
         readonly NoiseSuppressor suppressor = new NoiseSuppressor();
-        internal NeuralFilter Neural;
+        internal INoiseFilter Neural;
         internal float InputRms { get; private set; }
         internal float FilteredRms { get; private set; }
         internal float OutputRms { get; private set; }
@@ -32,6 +38,14 @@ namespace SaltyProximityVoiceChat
 
         internal void Filter(float[] input, int suppression)
         {
+            Downmix(input, Neural == null || suppression <= 0);
+            Suppress(input, suppression);
+        }
+
+        // Enrollment and speaker recognition need the same unmasked spectrum.
+        // With isolation active, suppress noise only on the separated audio.
+        internal void Downmix(float[] input, bool writeMono = true)
+        {
             int stride = input.Length / 240;
             double energy = 0;
             for (int i = 0, k = 0; i < 240; i++)
@@ -39,10 +53,14 @@ namespace SaltyProximityVoiceChat
                 float sum = 0;
                 for (int c = 0; c < stride; c++) sum += input[k++];
                 float sample = sum / stride;
-                if (Neural == null || suppression <= 0) input[i] = sample;
+                if (writeMono) input[i] = sample;
                 energy += sample * sample;
             }
             InputRms = (float)Math.Sqrt(energy / 240);
+        }
+
+        internal void Suppress(float[] input, int suppression)
+        {
             if (Neural != null && suppression > 0) Neural.Process(input, suppression);
             else
             {

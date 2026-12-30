@@ -35,9 +35,15 @@ Automatinis garsumo reguliavimas sustiprina tylią kalbą ir apriboja garsumo š
 
 **F8 → Mikrofonas → Triukšmo slopinimas** · Slopina nuolatinį foninį triukšmą, pvz., ventiliatoriaus ūžesį. Numatytoji vertė – 60 %. Norėdami išjungti, pasirinkite 0 %.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Specialūs** · Balso išskyrimas (bandomasis) (VoxLock + CAM++). Pradėk įrašymą ir tylioje patalpoje garsiai skaityk 6 sekundes. Prieš įjungdamas išbandyk. **Įrašyti pavyzdį** → **Išbandyti mikrofoną** → **Tik mano balsas**. Profilis lieka šiame kompiuteryje. Filtras apkrauna procesorių, didina delsą ir gali praleisti kitų žmonių balsus. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Ištrinti profilį**.
+**F8 → Specialūs** · Balso išskyrimas (bandomasis). Pradėk įrašymą ir tylioje patalpoje garsiai skaityk 6 sekundes. Prieš įjungdamas išbandyk. **Įrašyti pavyzdį** → **Išbandyti mikrofoną** → **Tik mano balsas**. Profilis lieka šiame kompiuteryje. Filtras apkrauna procesorių, didina delsą ir gali praleisti kitų žmonių balsus. `BepInEx/SaltyVoicePrivate/` · **Ištrinti profilį**.
+
+- **Thunderstore** · `speaker-v1.bin` · Pereidamas iš 0.9.x versijos įrašyk naują balso pavyzdį. Filtras negali atskirti vienu metu kalbančių žmonių balsų.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Tik mano balsas** → **Triukšmo slopinimas** · **Patikros griežtumas**: 60%
 
 **F8 → Teksto dydis** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ Paketų numeriai kartojasi kas 65536 kadrus. Spragas gali sukelti filtravimas ar
 
 Linux sistemoje įdiekite šiuos įrankius ir naudokite toliau pateiktas komandas. Jei žaidime ir profilyje naudojami skirtingi keliai, nustatykite du aplinkos kintamuosius. Testuose naudojami imituoti duomenys.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

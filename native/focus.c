@@ -12,12 +12,13 @@
 #include <onnxruntime_c_api.h>
 
 enum { N=512, HOP=128, BLOCK=640, HISTORY=N-HOP, STATE=6*32*256,
-       SPEC=257*376, KV=32*2*64*298, DIM=192, REF=48000, WINDOW=8960 };
+       SPEC=257*376, KV=32*2*64*298, DIM=192, REF=48000, WINDOW=24*BLOCK };
 typedef struct { float spectrum[SPEC], k[KV], v[KV], speaker[DIM]; } Profile;
 typedef struct {
     float wav[HISTORY+BLOCK], h[STATE], c[STATE], ola[N], norm[N];
-    float recent[WINDOW], gain, score;
-    int blocks, quiet, verified, recheck;
+    float recent[WINDOW], mic[WINDOW], gain, score;
+    int soft_match;
+    int blocks, quiet, verified, recheck, misses;
 } Stream;
 typedef struct {
     const OrtApi *api;
@@ -68,7 +69,8 @@ EXPORT Engine *focus_create(const OrtApiBase *base,const char *enroll,const char
     if (failed(e,a->CreateEnv(ORT_LOGGING_LEVEL_ERROR,"SaltyFocus",&e->env)) ||
         failed(e,a->DisableTelemetryEvents(e->env)) ||
         failed(e,a->CreateSessionOptions(&e->opts)) ||
-        failed(e,a->SetIntraOpNumThreads(e->opts,1)) ||
+        failed(e,a->SetIntraOpNumThreads(e->opts,2)) ||
+        failed(e,a->AddSessionConfigEntry(e->opts,"session.intra_op.allow_spinning","0")) ||
         failed(e,a->SetSessionGraphOptimizationLevel(e->opts,ORT_ENABLE_ALL)) ||
         failed(e,a->CreateCpuMemoryInfo(OrtArenaAllocator,OrtMemTypeDefault,&e->memory)) ||
         load(e,enroll,&e->enroll) || load(e,chunk,&e->extract) || load(e,camp,&e->verify)) {
@@ -162,17 +164,42 @@ EXPORT int focus_profile(Engine *e,float *sample,void *data,int size) {
     return 0;
 }
 
+// Pool two consistent normalized embeddings. Don't enrol a second person
+// if the remainder of the recording sounds unlike the primary speaker.
+EXPORT int focus_extend(Engine *e,float *sample,void *data,int size) {
+    float other[DIM],dot=0;
+    if (size!=sizeof(Profile) || !sample || embedding(e,sample,REF,other)) return 1;
+    float *speaker=e->profile.speaker;
+    for (int i=0;i<DIM;i++) dot+=speaker[i]*other[i];
+    if (dot>=.25f) {
+        float norm=sqrtf(2+2*dot);
+        for (int i=0;i<DIM;i++) speaker[i]=(speaker[i]+other[i])/norm;
+        memcpy(data,&e->profile,size);
+    }
+    return 0;
+}
+
+static int similarity(Engine *e,const float *audio,int length,float *score) {
+    float vector[DIM];
+    if (embedding(e,audio,length,vector)) return 1;
+    *score=0;
+    for (int i=0;i<DIM;i++) *score+=vector[i]*e->profile.speaker[i];
+    return 0;
+}
+
 EXPORT int focus_process(Engine *e,const float *input,float *out,int reset,int strict,float *score) {
     Stream *s=&e->stream; Profile *p=&e->profile;
     if (reset) { memset(s,0,sizeof(*s)); s->gain=1; }
     memcpy(s->wav+HISTORY,input,BLOCK*sizeof(float));
+    // The overlap-add output starts HISTORY samples behind the microphone.
+    float input_energy=0;
+    for (int i=0;i<BLOCK;i++) input_energy+=s->wav[i]*s->wav[i];
     Tensor t[]={{"wav",s->wav,{1,HISTORY+BLOCK}},{"enroll_n",p->spectrum,{257,376}},
         {"k",p->k,{32,2,64,298}},{"v",p->v,{32,2,298,64}},
         {"h",s->h,{6,32,256}},{"c",s->c,{6,32,256}},{"frames",e->frames,{1,5,N}},
         {"h_out",e->nextH,{6,32,256}},{"c_out",e->nextC,{6,32,256}}};
     if (run(e,e->extract,6,9,t)) return 1;
     memcpy(s->h,e->nextH,sizeof(s->h)); memcpy(s->c,e->nextC,sizeof(s->c));
-    memcpy(s->wav,s->wav+BLOCK,HISTORY*sizeof(float));
     for(int j=0;j<5;j++) {
         for(int i=0;i<N;i++) { s->ola[i]+=e->frames[j*N+i]; s->norm[i]+=e->hann2[i]; }
         for(int i=0;i<HOP;i++) out[j*HOP+i]=reset && j<3 ? 0 : -.5f*s->ola[i]/s->norm[i];
@@ -187,30 +214,62 @@ EXPORT int focus_process(Engine *e,const float *input,float *out,int reset,int s
     if (energy>BLOCK*6.4e-7f) s->quiet=0;
     else if (s->quiet<6) s->quiet++;
     if (!strict || s->quiet>=6) {
-        s->blocks=s->verified=s->recheck=0;
+        s->blocks=s->verified=s->recheck=s->misses=s->soft_match=0;
     } else if (s->blocks || !s->quiet) {
         memmove(s->recent,s->recent+BLOCK,(WINDOW-BLOCK)*sizeof(float));
         memcpy(s->recent+WINDOW-BLOCK,out,BLOCK*sizeof(float));
-        // Use only this utterance for the first check. No extra buffering:
-        // VoxLock keeps separating voices while CAM++ collects evidence.
+        memmove(s->mic,s->mic+BLOCK,(WINDOW-BLOCK)*sizeof(float));
+        memcpy(s->mic+WINDOW-BLOCK,s->wav,BLOCK*sizeof(float));
+        // A single short phoneme isn't reliable evidence against the speaker.
+        // Use 320–960 ms of this phrase, with no additional audio delay.
         if (s->blocks<WINDOW/BLOCK) s->blocks++;
         if (s->recheck) s->recheck--;
-        if (!s->quiet && s->blocks>=4 && !s->recheck) {
+        if (!s->quiet && s->blocks>=8 && !s->recheck) {
             int length=s->blocks*BLOCK;
-            float vector[DIM];
-            if (embedding(e,s->recent+WINDOW-length,length,vector)) return 1;
-            s->score=0;
-            for(int i=0;i<DIM;i++) s->score+=vector[i]*p->speaker[i];
-            if (s->verified<2) s->verified++;
-            s->recheck=4;
+            if (similarity(e,s->recent+WINDOW-length,length,&s->score)) return 1;
+            float threshold=.003f*strict-.06f;
+            // VoxLock can attenuate quiet syllables enough to lose the voice
+            // signature. Cross-check the aligned microphone window with a
+            // higher confidence requirement. Never mix raw audio into output.
+            float power=0;
+            for (int i=WINDOW-length;i<WINDOW;i++) power+=s->mic[i]*s->mic[i];
+            int soft=power<length*.015f*.015f;
+            s->soft_match=0;
+            if (s->score<threshold || soft) {
+                float raw_score;
+                if (similarity(e,s->mic+WINDOW-length,length,&raw_score)) return 1;
+                if (raw_score>=threshold+.20f) {
+                    s->score=fmaxf(s->score,raw_score);
+                    s->soft_match=soft;
+                }
+            }
+            // Count consecutive mismatches, with a small recovery margin.
+            // Once rejected, recheck a shorter window so a change of speaker
+            // can be picked up quickly even when there is no intervening gap.
+            if (s->misses && s->score<threshold && length>8*BLOCK) {
+                float short_score=0;
+                if (similarity(e,s->recent+WINDOW-8*BLOCK,8*BLOCK,&short_score)) return 1;
+                if (short_score>threshold+.06f) s->score=short_score;
+            }
+            if (s->score>=threshold) s->misses=0;
+            else if (s->misses<3) s->misses++;
+            s->verified=1;
+            s->recheck=s->misses ? 3 : 4;
         }
     }
+    memcpy(s->wav,s->wav+BLOCK,HISTORY*sizeof(float));
     *score=s->verified?s->score:-2;
-    // The first 160 ms often contain just a consonant. Attenuate a doubtful
-    // match, but require a second check before muting the rest of the word.
-    float target=1;
-    if (s->verified && s->score<(.003f*strict-.06f))
-        target=s->verified==1 ? .35f : 0;
+    // Keep VoxLock's isolated signal intact on one bad check. A long verifier
+    // window can still describe the previous speaker when the player starts
+    // talking. If the separator now passes nearly all the signal, let that
+    // onset through at reduced gain while the short check catches up.
+    float target=s->misses>=3 ? 0 : s->misses==2 ? .4f : 1;
+    if (s->misses>=2 && !s->quiet && energy>.64f*input_energy)
+        target=fmaxf(target,.8f*(1-.01f*strict));
+    // Restore some level only on a verified quiet phrase. Cap the boost
+    // and leave silence, loud onsets and near-total rejections alone.
+    if (s->soft_match && !s->quiet && input_energy<BLOCK*.02f*.02f && energy>.005f*input_energy)
+        target=fmaxf(1,fminf(2.5f,.65f*sqrtf(input_energy/energy)));
     for(int i=0;i<BLOCK;i++) {
         if (!isfinite(out[i])) return 1;
         out[i]*=s->gain+(target-s->gain)*(i+1)/BLOCK;

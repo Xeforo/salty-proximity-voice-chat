@@ -35,9 +35,15 @@
 
 **F8 → マイク → ノイズ抑制** · ファンの音など、持続する雑音を抑えます。初期値は 60% です。0% にすると無効になります。
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → 特殊** · 音声分離（試験機能） (VoxLock + CAM++). 静かな場所で録音を開始し、6 秒間声に出して読んでください。有効にする前にテストしてください。 **サンプルを録音** → **マイクをテスト** → **自分の声のみ**. プロファイルはこの端末にのみ保存されます。CPU 負荷と遅延が増え、他の人の声が混ざる場合があります。 `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **プロファイルを削除**.
+**F8 → 特殊** · 音声分離（試験機能）. 静かな場所で録音を開始し、6 秒間声に出して読んでください。有効にする前にテストしてください。 **サンプルを録音** → **マイクをテスト** → **自分の声のみ**. プロファイルはこの端末にのみ保存されます。CPU 負荷と遅延が増え、他の人の声が混ざる場合があります。 `BepInEx/SaltyVoicePrivate/` · **プロファイルを削除**.
+
+- **Thunderstore** · `speaker-v1.bin` · 0.9.x から移行したら、サンプルを録音し直してください。複数の人が同時に話すと、声を分離できません。
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**自分の声のみ** → **ノイズ抑制** · **判定の厳しさ**: 60%
 
 **F8 → 文字サイズ** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ python3 analyze.py SESSION_A SESSION_B
 
 Linux では、次のツールをインストールし、以下のコマンドを使用します。ゲームとプロファイルで異なるパスを使用する場合は、2 つの環境変数を設定します。テストではシミュレートされたデータが使います。
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

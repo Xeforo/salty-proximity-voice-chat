@@ -35,9 +35,15 @@
 
 **F8 → माइक्रोफ़ोन → शोर कम करें** · पंखे की आवाज़ जैसे लगातार होने वाले शोर को कम करता है। डिफ़ॉल्ट: 60%। बंद करने के लिए 0% चुनें।
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → विशेष** · आवाज़ अलग करना (प्रायोगिक) (VoxLock + CAM++). रिकॉर्डिंग शुरू करें और शांत जगह पर 6 सेकंड तक बोलकर पढ़ें। चालू करने से पहले जाँचें। **नमूना रिकॉर्ड करें** → **माइक्रोफ़ोन जाँचें** → **सिर्फ़ मेरी आवाज़**. प्रोफ़ाइल इसी कंप्यूटर पर रहती है। फ़िल्टर से प्रोसेसर पर भार और देरी बढ़ती है। दूसरी आवाज़ें भी सुनाई दे सकती हैं। `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **प्रोफ़ाइल हटाएँ**.
+**F8 → विशेष** · आवाज़ अलग करना (प्रायोगिक). रिकॉर्डिंग शुरू करें और शांत जगह पर 6 सेकंड तक बोलकर पढ़ें। चालू करने से पहले जाँचें। **नमूना रिकॉर्ड करें** → **माइक्रोफ़ोन जाँचें** → **सिर्फ़ मेरी आवाज़**. प्रोफ़ाइल इसी कंप्यूटर पर रहती है। फ़िल्टर से प्रोसेसर पर भार और देरी बढ़ती है। दूसरी आवाज़ें भी सुनाई दे सकती हैं। `BepInEx/SaltyVoicePrivate/` · **प्रोफ़ाइल हटाएँ**.
+
+- **Thunderstore** · `speaker-v1.bin` · 0.9.x से अपग्रेड करने के बाद नया नमूना रिकॉर्ड करें। फ़िल्टर एक साथ बोल रहे लोगों की आवाज़ें अलग नहीं कर सकता।
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**सिर्फ़ मेरी आवाज़** → **शोर कम करें** · **जाँच की सख्ती**: 60%
 
 **F8 → अक्षरों का आकार** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ python3 analyze.py SESSION_A SESSION_B
 
 लिनक्स पर, निम्नलिखित टूल इंस्टॉल करें और नीचे दिए गए कमांड का उपयोग करें। यदि आपका गेम और प्रोफ़ाइल अलग-अलग पथों का उपयोग करते हैं तो दो पर्यावरण चर सेट करें। परीक्षण सिम्युलेटेड डेटा का उपयोग करते हैं।
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```

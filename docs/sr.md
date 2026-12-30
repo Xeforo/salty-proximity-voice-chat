@@ -35,9 +35,15 @@
 
 **F8 → Микрофон → Смањење шума** · Пригушује сталну позадинску буку, попут шума вентилатора. Подразумевано: 60%. Подесите на 0% да бисте искључили филтер.
 
-**RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
+- **Thunderstore** · 5 ms · 0% → 0 ms
+- **`SaltyProximityVoiceChat.zip`** · **RNNoise** ☑ 20 ms · ☐ 5 ms · 0% → 0 ms
 
-**F8 → Посебно** · Изолација гласа (пробно) (VoxLock + CAM++). Покрени снимање и читај наглас 6 секунди у тишини. Испробај пре укључивања. **Сними узорак** → **Провери микрофон** → **Само мој глас**. Профил остаје на овом рачунару. Филтер оптерећује процесор, додаје кашњење и може пропустити туђе гласове. `BepInEx/SaltyVoicePrivate/voice-v1.bin` · **Обриши профил**.
+**F8 → Посебно** · Изолација гласа (пробно). Покрени снимање и читај наглас 6 секунди у тишини. Испробај пре укључивања. **Сними узорак** → **Провери микрофон** → **Само мој глас**. Профил остаје на овом рачунару. Филтер оптерећује процесор, додаје кашњење и може пропустити туђе гласове. `BepInEx/SaltyVoicePrivate/` · **Обриши профил**.
+
+- **Thunderstore** · `speaker-v1.bin` · После преласка са верзије 0.9.x сними нови узорак. Филтер не може да раздвоји гласове људи који говоре истовремено.
+- **`SaltyProximityVoiceChat.zip`** · `voice-v1.bin` · VoxLock + CAM++
+
+**Само мој глас** → **Смањење шума** · **Строгост провере**: 60%
 
 **F8 → Величина текста** · − / + · 90–120%
 
@@ -135,11 +141,20 @@ python3 analyze.py SESSION_A SESSION_B
 
 На Линук-у, инсталирајте следеће алате и користите наредбе у наставку. Подесите две променљиве окружења ако ваша игра и профил користе различите путање. Тестови користе симулиране податке.
 
-.NET SDK 8 · Zig 0.13.0 · tar · Python 3.9+ · curl · unzip
+.NET SDK 8 · Python 3.9+ · curl · unzip
 
 `MANAGED` → `Valheim/valheim_Data/Managed` · `BEPINEX_CORE` → `BepInEx/core`
 
+**Thunderstore**
+
+```sh
+./build.sh --thunderstore
+dotnet run --project tests/Smoke.csproj -c Release -p:Thunderstore=true
+```
+
+**Thunderstore + `SaltyProximityVoiceChat.zip`** · + Zig 0.13.0 · tar
+
 ```sh
 ./build.sh
-dotnet run --project tests/Smoke.csproj
+dotnet run --project tests/Smoke.csproj -c Release
 ```
